@@ -1,0 +1,17 @@
+--- a/public/sitemap.xml
++++ b/public/sitemap.xml
+@@ -145,4 +145,14 @@
+     <xhtml:link rel="alternate" hreflang="en-US" href="https://caegis.club/us/pricing"/>
+     <xhtml:link rel="alternate" hreflang="en-GB" href="https://caegis.club/uk/pricing"/>
+   </url>
++  <url>
++    <loc>https://caegis.club/blog/asci-influencer-guidelines-checklist</loc>
++    <lastmod>PUBLISH_DATE</lastmod>
++    <priority>0.7</priority>
++  </url>
++  <url>
++    <loc>https://caegis.club/blog</loc>
++    <lastmod>PUBLISH_DATE</lastmod>
++    <priority>0.6</priority>
++  </url>
+ </urlset>

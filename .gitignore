@@ -1,0 +1,44 @@
+# Local environments and caches
+.venv-lead/
+.venv/
+.local-data/
+.pytest_cache/
+.cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Secrets — never commit real env or keys
+.env
+.env.*
+!.env.example
+deploy/.env
+*.pem
+*.key
+*.p12
+
+# Leads data, databases, dumps and backups
+leads.csv
+leads.sqlite3
+leads.sqlite3-*
+*.sqlite3
+*.sqlite
+*.dump
+backups/
+*.bak
+
+# Build output
+public/
+dist/
+build/
+out/
+coverage/
+target/
+lead-magnet/build/
+
+# Generated lead-magnet PDFs (canonical copies live in src/static/downloads/)
+lead-magnet/*.pdf
+
+# Large generated screenshots
+screenshots/
+shots/

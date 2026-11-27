@@ -1,0 +1,64 @@
+# Caegis marketing site + lead API behind Caddy (automatic HTTPS).
+#   cp .env.example .env && edit
+#   docker compose up -d --build
+# Caddy is the only service that publishes ports. The CreatorShield app joins the `caegis_edge`
+# network separately (see creatorshield.edge.yml) so Caddy can reach it as cs-api / cs-frontend.
+name: caegis
+
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+      ANALYTICS_ORIGIN: ${ANALYTICS_ORIGIN:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../public:/srv/site:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [edge]
+    depends_on:
+      lead-api:
+        condition: service_healthy
+
+  lead-api:
+    build: ../lead-api
+    restart: unless-stopped
+    environment:
+      DATA_DIR: /data
+      ALLOWED_ORIGINS: https://${SITE_DOMAIN},https://www.${SITE_DOMAIN}
+      THANKS_URL: /thanks
+      RATE_LIMIT_PER_HOUR: ${RATE_LIMIT_PER_HOUR:-5}
+      IP_HASH_SALT: ${IP_HASH_SALT:?set IP_HASH_SALT in .env}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      SMTP_SSL: ${SMTP_SSL:-false}
+      NOTIFY_FROM: ${NOTIFY_FROM:-}
+      NOTIFY_TO: ${NOTIFY_TO:-}
+    volumes:
+      - leads:/data
+    networks: [edge]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits: { cpus: "0.5", memory: 256m }
+
+networks:
+  edge:
+    name: caegis_edge
+
+volumes:
+  caddy_data:
+  caddy_config:
+  leads:

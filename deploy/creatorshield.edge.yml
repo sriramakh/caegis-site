@@ -1,0 +1,30 @@
+# Override for the CreatorShield repo's compose.pilot.yml so the app is served at app.caegis.club
+# through the Caegis edge Caddy instead of its own gateway (only one process can own ports 80/443).
+#
+#   cd /opt/caegis/creatorshield          # clone of github.com/sriramakh/creatorshield
+#   docker compose -p caegis_app --env-file /opt/caegis/secrets/app.compose.env \
+#     -f compose.pilot.yml -f /opt/caegis/site/deploy/creatorshield.edge.yml up -d --build
+#
+# app.compose.env must define AGENCY_ID, PILOT_DOMAIN=app.caegis.club, PILOT_ENV_FILE, PILOT_DB_PASSWORD
+# (see the repo's deploy/README.md). The repo's own gateway service is disabled via a profile.
+services:
+  gateway:
+    profiles: ["standalone-gateway"]   # never started unless explicitly requested
+  api:
+    networks:
+      default: {}
+      caegis_edge:
+        aliases: [cs-api]
+  frontend:
+    networks:
+      default: {}
+      caegis_edge:
+        aliases: [cs-frontend]
+  worker:
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 6g }
+
+networks:
+  caegis_edge:
+    external: true

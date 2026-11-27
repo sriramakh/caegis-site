@@ -1,0 +1,102 @@
+<!--meta {"title": "Book a demo or pilot — Caegis", "description": "Tell us about your agency and we’ll set up a demo or a 30-day pilot of Caegis, pre-publish compliance for YouTube and Instagram.", "path": "/demo", "nav": "demo", "priority": "0.8", "body_class": "page-demo"} -->
+    <section class="section demo-section" aria-labelledby="demo-title">
+      <div class="container demo-grid">
+        <div class="demo-copy">
+          <p class="kicker">Book a demo or pilot</p>
+          <h1 id="demo-title">See Caegis on your own content.</h1>
+          <p class="lead">{{c.demo_lead}}</p>
+          <ol class="mini-steps" role="list">
+            <li><strong>Intro call.</strong> How your team reviews uploads today and where it hurts.</li>
+            <li><strong>Live demo.</strong> We run sample videos — or a few of yours — through Caegis.</li>
+            <li><strong>Pilot.</strong> A dedicated instance for your agency for 30 days.</li>
+          </ol>
+          <p class="muted small">Prefer email? Write to <a href="mailto:hello@caegis.club">hello@caegis.club</a>.</p>
+        </div>
+
+        <div class="form-card">
+          <form class="lead-form" action="/api/lead" method="post" novalidate data-lead-form>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120">
+              </div>
+              <div class="field">
+                <label for="f-email">Work email <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" inputmode="email">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-company">Agency / company <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-company" name="company" type="text" autocomplete="organization" required maxlength="160">
+              </div>
+              <div class="field">
+                <label for="f-role">Your role</label>
+                <input id="f-role" name="role" type="text" autocomplete="organization-title" maxlength="120">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-country">Country <span class="req" aria-hidden="true">*</span></label>
+                <select id="f-country" name="country" required>
+                  <option value="">Select…</option>
+                  <option value="IN"{{c.demo_country_in_sel}}>India</option>
+                  <option value="US"{{c.demo_country_us_sel}}>United States</option>
+                  <option value="GB"{{c.demo_country_gb_sel}}>United Kingdom</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-creators">Creators you manage</label>
+                <select id="f-creators" name="creators">
+                  <option value="">Select…</option>
+                  <option>1–10</option>
+                  <option>11–50</option>
+                  <option>51–200</option>
+                  <option>200+</option>
+                  <option>We’re a brand</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>Platforms</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="platforms" value="youtube"> YouTube</label>
+                <label class="chip"><input type="checkbox" name="platforms" value="instagram"> Instagram</label>
+                <label class="chip"><input type="checkbox" name="platforms" value="other"> Other</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="f-interest">I’m interested in</label>
+              <select id="f-interest" name="interest" data-plan-select>
+                <option value="demo">A demo</option>
+                <option value="pilot">A 30-day pilot</option>
+                <option value="creator">Individual Creator</option>
+                <option value="starter">Agency Starter</option>
+                <option value="pro">Agency Pro</option>
+                <option value="enterprise">Enterprise / brand</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-message">What would you like to check before publishing?</label>
+              <textarea id="f-message" name="message" rows="4" maxlength="4000" placeholder="{{c.demo_placeholder}}"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Leave this field empty</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="source_page" value="{{prefix}}/demo" data-source-page>
+            <div class="field check">
+              <input id="f-consent" name="consent" type="checkbox" value="yes" required>
+              <label for="f-consent">I agree that Caegis may store these details and contact me about this request, as described in the <a href="{{prefix}}/privacy">privacy policy</a>. <span class="req" aria-hidden="true">*</span></label>
+            </div>
+            <div class="field check">
+              <input id="f-updates" name="updates" type="checkbox" value="yes">
+              <label for="f-updates">Also send me occasional product updates (optional, unsubscribe any time).</label>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit" data-track="lead_submit">Request a demo</button>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </section>

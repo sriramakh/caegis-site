@@ -1,0 +1,152 @@
+<!--meta {"title": "Pricing — Caegis plans for individual creators and agencies", "description": "An individual creator plan at a launch price, plus a 30-day design-partner pilot and agency plans. Book a demo to get a proposal.", "path": "/pricing", "nav": "pricing", "priority": "0.9", "body_class": "page-pricing"} -->
+    <section class="page-hero" aria-labelledby="pricing-title">
+      <div class="container narrow center">
+        <p class="kicker">Pricing</p>
+        <h1 id="pricing-title">Plans for individual creators and agencies.</h1>
+        <p class="lead">{{c.pricing_lead}}</p>
+      </div>
+    </section>
+
+    <section class="section pt-0" aria-label="Plans">
+      <div class="container container-wide">
+        <div class="plans-group">
+          <h2 class="plans-group-title">Individual creators</h2>
+          <div class="plans plans-solo">
+            <article class="plan plan-creator" aria-labelledby="p-creator">
+              <p class="plan-badge">Launch price</p>
+              <h2 id="p-creator">Individual Creator</h2>
+              <p class="price">
+                <span class="was"><span class="sr-only">Was </span><s>{{c.price_creator_was}}</s></span>
+                <span class="amt">{{c.price_creator_amt}}</span>
+                <span class="per">{{c.price_creator_per}}</span>
+              </p>
+              <p class="usd">{{c.price_creator_alt}}</p>
+              <p class="plan-desc">For individual creators who want their own videos checked before they go live.</p>
+              <ul class="plan-list" role="list">
+                <li>Up to 30 video reviews a month</li>
+                <li>A dedicated workspace with a single login</li>
+                <li>{{c.price_cg_li}}</li>
+                <li>{{c.price_creator_li3}}</li>
+                <li>Extra reviews can be added in your proposal</li>
+                <li>Email support</li>
+              </ul>
+              <a class="btn btn-outline btn-block" href="{{prefix}}/demo?plan=creator" data-track="cta_pricing_creator">Talk to us</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="plans-group">
+          <h2 class="plans-group-title">Agencies and brands</h2>
+          <div class="plans">
+            <article class="plan plan-featured" aria-labelledby="p-pilot">
+              <p class="plan-badge">Start here</p>
+              <h2 id="p-pilot">Design-partner pilot</h2>
+              <p class="price"><span class="amt">{{c.price_pilot_amt}}</span> <span class="per">{{c.price_pilot_per}}</span></p>
+              <p class="usd">{{c.price_pilot_alt}}</p>
+              <p class="plan-desc">For the first few agencies. Free in exchange for weekly feedback and a case study, or a small fixed fee.</p>
+              <ul class="plan-list" role="list">
+                <li>Dedicated instance for your agency</li>
+                <li>All features: community-guidelines risk flags, policy &amp; disclosure checks, repost matching, rights ledger, evidence packs</li>
+                <li>{{c.price_cg_li}}</li>
+                <li>Hands-on onboarding of your first creators</li>
+                <li>Weekly review call with the founder</li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="{{prefix}}/demo?plan=pilot" data-track="cta_pricing_pilot">Book a pilot</a>
+            </article>
+
+            <article class="plan" aria-labelledby="p-starter">
+              <h2 id="p-starter">Agency Starter</h2>
+              <p class="price"><span class="amt">{{c.price_starter_amt}}</span> <span class="per">{{c.price_starter_per}}</span></p>
+              <p class="usd">{{c.price_starter_alt}}</p>
+              <p class="plan-desc">For agencies reviewing a steady flow of creator uploads.</p>
+              <ul class="plan-list" role="list">
+                <li>Up to ~300 video reviews a month</li>
+                <li>One dedicated agency instance</li>
+                <li>{{c.price_cg_li}}</li>
+                <li>{{c.price_starter_li3}}</li>
+                <li>Repost &amp; duplicate-footage matching across clients</li>
+                <li>Email support</li>
+              </ul>
+              <a class="btn btn-outline btn-block" href="{{prefix}}/demo?plan=starter" data-track="cta_pricing_starter">Talk to us</a>
+            </article>
+
+            <article class="plan" aria-labelledby="p-pro">
+              <h2 id="p-pro">Agency Pro</h2>
+              <p class="price"><span class="amt">{{c.price_pro_amt}}</span> <span class="per">{{c.price_pro_per}}</span></p>
+              <p class="usd">{{c.price_pro_alt}}</p>
+              <p class="plan-desc">For larger rosters that need the full rights workflow.</p>
+              <ul class="plan-list" role="list">
+                <li>Up to ~1,000 video reviews a month</li>
+                <li>Everything in Starter</li>
+                <li>{{c.price_cg_li}}</li>
+                <li>Rights &amp; licence ledger and appeal evidence packs</li>
+                <li>Priority support</li>
+              </ul>
+              <a class="btn btn-outline btn-block" href="{{prefix}}/demo?plan=pro" data-track="cta_pricing_pro">Talk to us</a>
+            </article>
+
+            <article class="plan" aria-labelledby="p-ent">
+              <h2 id="p-ent">Enterprise &amp; brands</h2>
+              <p class="price"><span class="amt">{{c.price_ent_amt}}</span> <span class="per">{{c.price_ent_per}}</span></p>
+              <p class="usd">{{c.price_ent_alt}}</p>
+              <p class="plan-desc">For networks, MCNs and in-house brand influencer teams.</p>
+              <ul class="plan-list" role="list">
+                <li>Volume and SLA to match your roster</li>
+                <li>{{c.price_cg_li}}</li>
+                <li>Deployment and data-retention options agreed with you</li>
+                <li>Annual agreement</li>
+              </ul>
+              <a class="btn btn-outline btn-block" href="{{prefix}}/demo?plan=enterprise" data-track="cta_pricing_enterprise">Contact us</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="pricing-notes">
+          <p>{{c.pricing_notes}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="pfaq-title">
+      <div class="container narrow">
+        <div class="section-head">
+          <h2 id="pfaq-title">Pricing questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>What counts as a review?</summary>
+            <p>One video analysed with its caption and hashtags — a Short, a Reel or a long-form video up to 30 minutes. Re-running a review after edits is part of the same piece of work; we agree the details in your proposal.</p>
+          </details>
+          <details>
+            <summary>What if I need more than 30 video reviews?</summary>
+            <p>The individual plan includes up to 30 video reviews a month. If you need more, we can add them in your proposal — or an agency plan may be a better fit.</p>
+          </details>
+          <details>
+            <summary>Why a pilot first?</summary>
+            <p>Every agency’s content mix is different. A 30-day pilot on real uploads shows you what Caegis catches, how much noise it produces and how much review time it saves — before you commit.</p>
+          </details>
+          <details>
+            <summary>{{c.pricing_faq_rules_q}}</summary>
+            <p>{{c.pricing_faq_rules_a}}</p>
+          </details>
+          <details>
+            <summary>Can multiple team members log in?</summary>
+            <p>Each instance currently has a single operator login. Individual accounts and roles are on the roadmap.</p>
+          </details>
+          <details>
+            <summary>How do I pay?</summary>
+            <p>By invoice, once your proposal is agreed. There is no card checkout on this site.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <div>
+          <h2 id="cta-title">Not sure which plan fits?</h2>
+          <p>Tell us how many videos you need checked, or how many creators you manage. We’ll suggest a setup.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="{{prefix}}/demo" data-track="cta_pricing_band">Book a demo</a>
+      </div>
+    </section>

@@ -1,0 +1,69 @@
+<!--meta {"title": "Free 2026 Influencer Disclosure Checklist — Caegis", "description": "A free two-page, pre-publish disclosure checklist for creator agencies.", "path": "/checklist", "priority": "0.7", "body_class": "page-checklist"} -->
+    <section class="section demo-section checklist-section" aria-labelledby="cl-title">
+      <div class="container demo-grid">
+        <div class="demo-copy">
+          <p class="kicker">{{c.checklist_kicker}}</p>
+          <h1 id="cl-title">The 2026 Influencer Disclosure Checklist.</h1>
+          <p class="lead">{{c.checklist_lead}}</p>
+          <ul class="check-list" role="list">
+            <li>{{c.checklist_li1}}</li>
+            <li>{{c.checklist_li2}}</li>
+            <li>{{c.checklist_li3}}</li>
+            <li>{{c.checklist_li4}}</li>
+          </ul>
+          <p class="muted small">Free PDF, two pages, print-ready. Every rule is cited to its official source. It’s a practical summary, not legal advice.</p>
+        </div>
+
+        <div class="form-card">
+          <form class="lead-form" action="/api/lead" method="post" novalidate data-checklist-form>
+            <h2 class="form-title">Get the PDF</h2>
+            <div class="field">
+              <label for="c-email">Work email <span class="req" aria-hidden="true">*</span></label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="254" inputmode="email">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="c-name">Name <span class="opt">(optional)</span></label>
+                <input id="c-name" name="name" type="text" autocomplete="name" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="c-company">Agency / company <span class="opt">(optional)</span></label>
+                <input id="c-company" name="company" type="text" autocomplete="organization" maxlength="160">
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-edition">Edition <span class="req" aria-hidden="true">*</span></label>
+              <select id="c-edition" name="edition" required>
+                <option value="us"{{c.checklist_ed_us_sel}}>United States — FTC</option>
+                <option value="uk"{{c.checklist_ed_uk_sel}}>United Kingdom — ASA/CAP &amp; CMA</option>
+{{c.checklist_ed_in_option}}              </select>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="c-website">Leave this field empty</label>
+              <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="interest" value="checklist">
+            <input type="hidden" name="source" value="checklist">
+            <input type="hidden" name="source_page" value="{{prefix}}/checklist" data-source-page>
+            <div class="field check">
+              <input id="c-consent" name="consent" type="checkbox" value="yes" required>
+              <label for="c-consent">I agree that Caegis may store my email and contact me about this checklist, as described in the <a href="{{prefix}}/privacy">privacy policy</a>. <span class="req" aria-hidden="true">*</span></label>
+            </div>
+            <div class="field check">
+              <input id="c-updates" name="updates" type="checkbox" value="yes">
+              <label for="c-updates">Also send me checklist updates when the rules change (optional, unsubscribe any time).</label>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit" data-track="checklist_submit">Get the free checklist</button>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+            <p class="muted small form-fine">This form sets no cookies. We’ll only email you about this checklist — and send updates only if you tick the box.</p>
+          </form>
+          <div class="download-ready" data-download-panel hidden>
+            <div class="success-mark" aria-hidden="true">✓</div>
+            <h2 class="form-title" tabindex="-1" data-download-title>Your checklist is ready.</h2>
+            <p>Thanks — here’s your copy. Save it, print it, and run it before the next post goes live.</p>
+            <p><a class="btn btn-primary btn-lg btn-block" href="{{c.checklist_pdf}}" download data-download-link data-track="checklist_download">Download the PDF</a></p>
+            <p class="muted small">Want to see these checks run automatically on your creators’ videos? <a href="{{prefix}}/demo">Book a demo or pilot</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>

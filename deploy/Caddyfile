@@ -1,0 +1,93 @@
+# Caegis edge proxy — serves caegis.club (+www redirect), the lead form API, and app.caegis.club.
+# Automatic HTTPS (Let's Encrypt/ZeroSSL) once DNS A records point at this server and ports 80/443 are open.
+# Env (from deploy/.env via docker-compose): SITE_DOMAIN, ACME_EMAIL, ANALYTICS_ORIGIN (optional)
+{
+	email {$ACME_EMAIL}
+}
+
+(security_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+}
+
+{$SITE_DOMAIN} {
+	import security_headers
+	header Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN}; connect-src 'self' {$ANALYTICS_ORIGIN}; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+	encode zstd gzip
+	root * /srv/site
+
+	# Lead form handler (FastAPI container)
+	handle /api/* {
+		request_body {
+			max_size 32KB
+		}
+		reverse_proxy lead-api:8080
+	}
+
+	handle {
+		redir /index.html / 308
+		@html path_regexp html ^(/.+)\.html$
+		redir @html {re.html.1} 308
+		try_files {path} {path}.html {path}/index.html
+		header /assets/* Cache-Control "public, max-age=604800"
+		header ?Cache-Control "public, max-age=300"
+		file_server
+	}
+
+	handle_errors {
+		@404 expression {err.status_code} == 404
+		handle @404 {
+			rewrite * /404.html
+			file_server
+		}
+		respond "{err.status_code} {err.status_text}"
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}
+
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+# ---------------------------------------------------------------------------
+# app.caegis.club — the CreatorShield app (agency pilot instance).
+# DEFAULT: placeholder page until the app stack is deployed.
+# To switch to the real app: start the app with deploy/creatorshield.edge.yml (see DEPLOY.md),
+# then replace the `respond` block below with the commented proxy block and `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
+# ---------------------------------------------------------------------------
+app.{$SITE_DOMAIN} {
+	import security_headers
+	header X-Robots-Tag "noindex, nofollow"
+	respond "Caegis app — private pilot access only. Request access at https://{$SITE_DOMAIN}/demo" 200
+
+	# forward_auth cs-api:8000 {
+	# 	uri /auth/verify
+	# }
+	# @csapi path /api/* /auth/*
+	# handle @csapi {
+	# 	request_body {
+	# 		max_size 5GB
+	# 	}
+	# 	reverse_proxy cs-api:8000
+	# }
+	# handle {
+	# 	reverse_proxy cs-frontend:3000
+	# }
+}
+
+# Optional: once trycaegis.com (outreach sending domain) is registered and its DNS A record points here,
+# uncomment so visitors to the sending domain land on the main site. Do NOT host mail-sensitive content here.
+trycaegis.com, www.trycaegis.com {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}

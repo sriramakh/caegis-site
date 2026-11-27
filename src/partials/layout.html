@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="{{lang}}" data-region="{{region}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="robots" content="{{robots}}">
+  <link rel="canonical" href="{{canonical}}">
+  {{hreflang}}
+  <meta name="theme-color" content="#0a0f1f">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta property="og:site_name" content="Caegis">
+  <meta property="og:type" content="{{og_type}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{site_url}}/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Caegis — pre-publish compliance for creator agencies">
+  <meta property="og:locale" content="{{locale}}">
+  {{og_locale_alts}}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="{{site_url}}/assets/img/og-image.png">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261126">
+  <script src="/assets/js/region.js?v=20261112"></script>
+  <script defer src="/assets/js/main.js?v=20261121"></script>
+  {{analytics}}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Caegis","url":"{{site_url}}/","logo":"{{site_url}}/assets/img/logo-mark.png"}</script>
+  {{jsonld}}
+</head>
+<body class="{{body_class}}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="{{prefix}}/" aria-label="Caegis home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa2ff"/><stop offset="1" stop-color="#2fd4b5"/></linearGradient></defs><path d="M16 2.5 4.5 6.8v8.4c0 7.2 4.9 12.6 11.5 14.3 6.6-1.7 11.5-7.1 11.5-14.3V6.8L16 2.5Z" fill="url(#bm)"/><path d="M20.6 11.6a6 6 0 1 0 0 8.8" fill="none" stroke="#0a0f1f" stroke-width="2.6" stroke-linecap="round"/><path d="m14.2 16.1 1.9 1.9 3.4-3.6" fill="none" stroke="#0a0f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">Caegis</span>
+      </a>
+      <div class="header-tools">
+        <nav class="region-switcher" aria-label="Region">
+          <a href="{{alt_in}}" hreflang="en-IN" lang="en" data-set-region="in"{{curr_in}}>IN</a>
+          <a href="{{alt_us}}" hreflang="en-US" lang="en" data-set-region="us"{{curr_us}}>US</a>
+          <a href="{{alt_uk}}" hreflang="en-GB" lang="en" data-set-region="uk"{{curr_uk}}>UK</a>
+        </nav>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <span class="sr-only">Menu</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <nav id="site-nav" class="site-nav" aria-label="Main" data-nav>
+        <ul>
+          <li><a href="{{prefix}}/#how"{{nav_how}}>How it works</a></li>
+          <li><a href="{{prefix}}/#features"{{nav_features}}>Features</a></li>
+          <li><a href="{{prefix}}/pricing"{{nav_pricing}}>Pricing</a></li>
+          <li><a href="{{prefix}}/#faq"{{nav_faq}}>FAQ</a></li>
+          <li><a class="btn btn-primary btn-sm" href="{{prefix}}/demo"{{nav_demo}} data-track="cta_nav_demo">Book a pilot</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+{{content}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="{{prefix}}/" aria-label="Caegis home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2.5 4.5 6.8v8.4c0 7.2 4.9 12.6 11.5 14.3 6.6-1.7 11.5-7.1 11.5-14.3V6.8L16 2.5Z" fill="#7aa2ff"/><path d="M20.6 11.6a6 6 0 1 0 0 8.8" fill="none" stroke="#0a0f1f" stroke-width="2.6" stroke-linecap="round"/><path d="m14.2 16.1 1.9 1.9 3.4-3.6" fill="none" stroke="#0a0f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="brand-name">Caegis</span>
+        </a>
+        <p>{{c.footer_blurb}}</p>
+        <p class="fine">{{c.footer_fine}}</p>
+      </div>
+      <nav aria-label="Product">
+        <h2 class="footer-h">Product</h2>
+        <ul>
+          <li><a href="{{prefix}}/#how">How it works</a></li>
+          <li><a href="{{prefix}}/#features">Features</a></li>
+          <li><a href="{{prefix}}/#built-for">{{c.footer_built_for}}</a></li>
+          <li><a href="{{prefix}}/pricing">Pricing</a></li>
+          <li><a href="{{prefix}}/checklist">Free disclosure checklist</a></li>
+          <li><a href="/blog">Blog</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2 class="footer-h">Company</h2>
+        <ul>
+          <li><a href="{{prefix}}/demo">Book a demo or pilot</a></li>
+          <li><a href="mailto:hello@caegis.club">hello@caegis.club</a></li>
+          <li><a href="{{prefix}}/privacy">Privacy policy</a></li>
+          <li><a href="{{prefix}}/terms">Terms of service</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-base">
+      <p>© {{year}} Caegis. All rights reserved.</p>
+      <p>{{c.footer_affiliate}}</p>
+      <p>{{c.geo_attribution}}</p>
+    </div>
+  </footer>
+</body>
+</html>

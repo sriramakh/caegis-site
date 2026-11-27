@@ -1,0 +1,31 @@
+# Local preview only: plain HTTP on :8080, same routing as deploy/Caddyfile. Run via scripts/serve-local.sh
+{
+	admin off
+	auto_https off
+}
+:8080 {
+	header Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+	header X-Content-Type-Options "nosniff"
+	encode zstd gzip
+	root * {$SITE_ROOT}
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8081
+	}
+	handle {
+		redir /index.html / 308
+		@html path_regexp html ^(/.+)\.html$
+		redir @html {re.html.1} 308
+		try_files {path} {path}.html {path}/index.html
+		header /assets/* Cache-Control "public, max-age=604800"
+		header ?Cache-Control "public, max-age=300"
+		file_server
+	}
+	handle_errors {
+		@404 expression {err.status_code} == 404
+		handle @404 {
+			rewrite * /404.html
+			file_server
+		}
+		respond "{err.status_code} {err.status_text}"
+	}
+}

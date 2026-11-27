@@ -1,0 +1,332 @@
+<!--meta {"title": "Caegis — pre-publish compliance for creator agencies", "description": "Caegis checks YouTube and Instagram videos before they go live: policy risks, missing ad disclosures, reused footage across clients. Hindi + English, ASCI-aligned, with timestamped findings and fixes.", "path": "/", "nav": "home", "priority": "1.0", "body_class": "page-home"} -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Now onboarding design-partner agencies</p>
+          <h1 id="hero-title">Catch the strike, the missing <span class="hl">#ad</span> and the borrowed clip <span class="nowrap">before Publish.</span></h1>
+          <p class="lead">{{c.hero_lead}}</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="{{prefix}}/demo" data-track="cta_hero_pilot">Book a pilot</a>
+            <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+          </div>
+          <ul class="hero-points" role="list">
+            <li>YouTube Shorts, long-form (up to 30 min) and Instagram Reels</li>
+            <li>{{c.hero_point_disclosure}}</li>
+            <li>YouTube and Instagram community-guidelines risk flags</li>
+            <li>Repost and duplicate-footage matching across your clients</li>
+          </ul>
+        </div>
+
+        <figure class="report-card" aria-labelledby="rc-cap">
+          <div class="rc-head">
+            <div>
+              <p class="rc-kicker" id="rc-cap">Illustrative example report</p>
+              <p class="rc-title">Morning routine with FitFuel</p>
+              <p class="rc-sub">Instagram Reel · 0:58 · English</p>
+            </div>
+            <div class="rc-score" role="img" aria-label="Risk indicator 72 of 100, high">
+              <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="ring-bg"/><circle cx="40" cy="40" r="34" class="ring-fg" stroke-dasharray="153.8 213.6"/></svg>
+              <span class="rc-num">72</span><span class="rc-lvl">High</span>
+            </div>
+          </div>
+          <ol class="rc-list">
+            <li><span class="ts">0:00</span><div><p class="tags"><span class="sev sev-high">High</span> Disclosure · <span class="muted">Rights ledger</span></p><p>Paid agreement with FitFuel: no disclosure in the opening caption</p><p class="fix">Fix: start the caption with “Ad:” and turn on the paid-partnership label.</p></div></li>
+            <li><span class="ts">0:21</span><div><p class="tags"><span class="sev sev-med">Medium</span> Licensing · <span class="muted">On-screen text</span></p><p>Broadcaster logo on screen: “Star Sports”</p></div></li>
+            <li><span class="ts">0:37</span><div><p class="tags"><span class="sev sev-med">Medium</span> Claims · <span class="muted">Speech</span></p><p>“Guaranteed to burn fat in 7 days”</p></div></li>
+            <li><span class="ts">0:44</span><div><p class="tags"><span class="sev sev-low">Low</span> Originality · <span class="muted">Catalogue</span></p><p>Footage also appears under another client</p></div></li>
+          </ol>
+          <figcaption class="rc-foot">
+            <span>{{c.report_cite}}</span>
+            <span class="pill-ok"><span class="dot" aria-hidden="true"></span> Evidence pack ready</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="stats" aria-labelledby="stats-title">
+      <div class="container">
+        <h2 id="stats-title" class="sr-only">Why this matters</h2>
+        <ul class="stat-grid" role="list">
+          <li><p class="stat-v">2.5B</p><p>Content ID copyright claims on YouTube in 2025 — almost all of them automated.</p><a class="src" href="https://torrentfreak.com/youtube-processed-2-5-billion-content-id-copyright-claims-in-2025/" rel="noopener" target="_blank">Source: TorrentFreak / YouTube transparency report</a></li>
+          <li><p class="stat-v">3 strikes</p><p>in 90 days and a YouTube channel is subject to termination, with every video on it.</p><a class="src" href="https://support.google.com/youtube/answer/2814000" rel="noopener" target="_blank">Source: YouTube Help</a></li>
+          <li><p class="stat-v">{{c.stat3_v}}</p><p>{{c.stat3_p}}</p><a class="src" href="{{c.stat3_href}}" rel="noopener" target="_blank">{{c.stat3_src}}</a></li>
+          <li><p class="stat-v">{{c.stat4_v}}</p><p>{{c.stat4_p}}</p><a class="src" href="{{c.stat4_href}}" rel="noopener" target="_blank">{{c.stat4_src}}</a></li>
+        </ul>
+        <p class="stat-note">Industry figures from the linked public sources, not Caegis customer data.</p>
+      </div>
+    </section>
+
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">The problem</p>
+          <h2 id="problem-title">Your agency carries the risk for every upload. Review doesn’t scale.</h2>
+          <p>An account manager checking 40 videos a week can’t read every caption against platform policy, spot a sponsor named on screen without a label, or remember that the same B-roll went out on another client’s channel last Tuesday.</p>
+        </div>
+        <div class="card-grid cols-4">
+          <article class="card">
+            <h3>Enforcement is automated</h3>
+            <p>{{c.problem_enforcement}}</p>
+          </article>
+          <article class="card">
+            <h3>Reposting now costs money</h3>
+            <p>In 2025 <a href="https://www.searchenginejournal.com/youtube-targets-mass-produced-content-in-monetization-update/550337/" rel="noopener" target="_blank">YouTube</a> and <a href="https://san.com/cc/meta-targets-spam-removes-10-million-facebook-impersonator-profiles/" rel="noopener" target="_blank">Meta</a> both stepped up action against reused, unoriginal content.</p>
+          </article>
+          <article class="card">
+            <h3>Regulators look at creators too</h3>
+            <p>{{c.problem_regulators}}</p>
+          </article>
+          <article class="card">
+            <h3>Strikes compound</h3>
+            <p>Deleting a video after the fact doesn’t remove the strike. Problems are cheapest to fix before the post goes live.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">From upload to a reviewed, cited report in one pass</h2>
+        </div>
+        <ol class="steps" role="list">
+          <li class="step">
+            <span class="step-n" aria-hidden="true">1</span>
+            <h3>Add the video</h3>
+            <p>Upload the final cut (up to 30 minutes) with its caption and hashtags, or import a post from a creator account you’ve connected through the official Instagram or YouTube APIs. No scraping.</p>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">2</span>
+            <h3>We read everything in it</h3>
+            <p>{{c.how_read}}</p>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">3</span>
+            <h3>Checked against real rules</h3>
+            <p>{{c.how_rules}}</p>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">4</span>
+            <h3>Fix, then publish</h3>
+            <p>Get timestamped findings with evidence, the policy citation and a suggested fix, plus a shareable HTML/JSON report and an evidence pack if you ever need to dispute or appeal.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Features</p>
+          <h2 id="features-title">Built for agencies that manage many creators</h2>
+          <p>Everything below is in the product today. Where something is optional, paid or on the roadmap, we say so. Just added: community-guidelines risk flags on speech, on-screen text, captions and hashtags.</p>
+        </div>
+        <div class="card-grid cols-3 features">
+          <article class="card feature">
+            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16"/><path d="M6 5h11l-2 3 2 3H6"/></svg></span>
+            <p class="feature-new">New</p>
+            <h3>Community guidelines risk flags</h3>
+            <p>Caegis flags YouTube Community Guidelines and Instagram/Meta Community Standards risks in a video’s speech, on-screen text, caption and hashtags — dangerous acts, hate or harassment, misinformation, regulated goods, scams and get-rich-quick or guaranteed-return claims, swearing that can limit ads, and copyright red flags. Each flag comes with a timestamp, a suggested fix and a link to the official policy.</p>
+          </article>
+          <article class="card feature">
+            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.1 8 9 4.6-.9 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Platform policy risk</h3>
+            <p>Advertiser-friendly and monetisation rules, spam and misleading metadata, medical misinformation and AI-content labels — for YouTube and Instagram.</p>
+          </article>
+          <article class="card feature">
+            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m15 16 2 2 4-4"/></svg></span>
+            <h3>Ad-disclosure checks</h3>
+            <p>{{c.feat_disclosure}}</p>
+          </article>
+          <article class="card feature">
+            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>Timestamped findings with fixes</h3>
+            <p>Each finding is pinned to the moment it happens, quotes the evidence (speech, caption or on-screen text) in the original script, and suggests a concrete edit.</p>
+          </article>
+          <article class="card feature">
+            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M11 7.5h3.5a2 2 0 0 1 2 2V13"/></svg></span>
+            <h3>Repost &amp; duplicate-footage matching</h3>
+            <p>Video and audio fingerprints flag footage that already exists in your catalogue — including mirrored copies and the same clip under two different clients.</p>
+          </article>
+          <article class="card feature">
+            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>
+            <h3>{{c.feat_ledger_title}}</h3>
+            <p>{{c.feat_ledger_body}}</p>
+          </article>
+          <article class="card feature">
+            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M8 8V5h8v3"/><path d="M10 13h4"/></svg></span>
+            <h3>Appeal evidence packs</h3>
+            <p>One zip with the report, the file’s SHA-256, every match, the ledger records it relies on with their proof, and a draft dispute note.</p>
+          </article>
+          <article class="card feature">
+            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H8l-3 3z"/><path d="M9 9h6"/></svg></span>
+            <h3>{{c.feat_lang_title}}</h3>
+            <p>{{c.feat_lang_body}}</p>
+          </article>
+          <article class="card feature">
+            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+            <h3>Private by default</h3>
+            <p>Uploaded media is deleted after 72 hours by default; only fingerprints are kept for matching. Connected-account tokens are encrypted. Each agency runs on its own dedicated instance.</p>
+          </article>
+          <article class="card feature">
+            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>
+            <h3>Optional deep lookups</h3>
+            <p>Music identification and web image search for stock, broadcast or film stills can be switched on when a signal calls for them. Off by default, with a monthly spend cap.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="built-for" aria-labelledby="built-title">
+      <div class="container split">
+        <div>
+          <p class="kicker kicker-light">{{c.built_kicker}}</p>
+          <h2 id="built-title">{{c.built_title}}</h2>
+          <p>{{c.built_body}}</p>
+          <ul class="checks" role="list">
+            <li>{{c.built_li1}}</li>
+            <li>{{c.built_li2}}</li>
+            <li>{{c.built_li3}}</li>
+            <li>{{c.built_li4}}</li>
+          </ul>
+        </div>
+        <div class="region-cards">
+          <article class="region">
+            <p class="region-flag" aria-hidden="true">IN</p>
+            <h3>India</h3>
+            <p>{{c.market_in_p}}</p>
+            <span class="{{c.market_in_class}}">{{c.market_in_badge}}</span>
+          </article>
+          <article class="region">
+            <p class="region-flag" aria-hidden="true">US</p>
+            <h3>United States</h3>
+            <p>{{c.market_us_p}}</p>
+            <span class="{{c.market_us_class}}">{{c.market_us_badge}}</span>
+          </article>
+          <article class="region">
+            <p class="region-flag" aria-hidden="true">UK</p>
+            <h3>United Kingdom</h3>
+            <p>{{c.market_uk_p}}</p>
+            <span class="{{c.market_uk_class}}">{{c.market_uk_badge}}</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Caegis vs. manual review</p>
+          <h2 id="compare-title">Keep your reviewers. Give them a first pass they can trust.</h2>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
+          <table class="compare">
+            <thead>
+              <tr><th scope="col">What gets checked</th><th scope="col">Manual review</th><th scope="col">With Caegis</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Every second of speech</th><td>Spot-checked, depends on the reviewer</td><td>{{c.compare_speech}}</td></tr>
+              <tr><th scope="row">On-screen text, handles, logos</th><td>Easy to miss in fast edits</td><td>Read from scene-aware key frames</td></tr>
+              <tr><th scope="row">Sponsorship disclosure</th><td>Checked against memory of the rules</td><td>{{c.compare_disclosure}}</td></tr>
+              <tr><th scope="row">Community-guidelines wording</th><td>Hard to watch every second of speech, captions and on-screen text</td><td>Flagged in speech, on-screen text, captions and hashtags, with a timestamp, a suggested fix and a link to the official policy</td></tr>
+              <tr><th scope="row">Same footage used for another client</th><td>Practically impossible to track</td><td>Fingerprint match across your whole catalogue</td></tr>
+              <tr><th scope="row">{{c.compare_licences_th}}</th><td>Scattered across email and drives</td><td>Rights ledger, linked to findings</td></tr>
+              <tr><th scope="row">Proof when a claim or strike lands</th><td>Assembled after the fact</td><td>Evidence pack generated per review</td></tr>
+              <tr><th scope="row">Judgement calls (satire, context, intent)</th><td>Your team</td><td>Still your team — Caegis flags, people decide</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="examples" aria-labelledby="examples-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">What it catches</p>
+          <h2 id="examples-title">Three illustrative scenarios</h2>
+          <p>These are made-up examples to show the kind of output you get — not customer stories.</p>
+        </div>
+        <div class="card-grid cols-3">
+          <article class="card scenario">
+            <p class="scn-who">Fitness creator, paid shake deal</p>
+            <p><strong>Risk:</strong> #ad is the 14th hashtag at the end of the caption. {{c.scn_buried}}</p>
+            <p class="scn-fix"><strong>Caegis:</strong> Flagged high — “Paid agreement with FitFuel: opening disclosure needs review.” Fix: start the caption with “Ad:”.</p>
+          </article>
+          <article class="card scenario">
+            <p class="scn-who">Agency managing 12 creators</p>
+            <p><strong>Risk:</strong> The same stock transition clip goes out on two clients’ channels in one week — one copy unlicensed.</p>
+            <p class="scn-fix"><strong>Caegis:</strong> “Footage also appears under Client B”, with both timestamps, before the second post.</p>
+          </article>
+          <article class="card scenario">
+            <p class="scn-who">Cricket edits page</p>
+            <p><strong>Risk:</strong> Highlights with a broadcaster’s scorebug visible from 0:12 to 0:41.</p>
+            <p class="scn-fix"><strong>Caegis:</strong> {{c.scn_licence_fix}}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="honest" aria-labelledby="honest-title">
+      <div class="container narrow">
+        <div class="callout">
+          <h2 id="honest-title">What Caegis won’t promise</h2>
+          <p>No tool can make a channel “ban-proof”. Platforms decide, their automated systems make mistakes, and rights-holders can claim content at any time. Caegis catches the problems it can see before you post, shows the evidence and cites the official rule, so your team decides with its eyes open. The risk indicator is a heuristic, not a probability, and nothing here is legal advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <div class="section-head">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Questions agencies ask us</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Can you guarantee my creators won’t get a strike or ban?</summary>
+            <p>No, and nobody honestly can. We catch what is visible in the video, caption and metadata before posting, and give you evidence and citations. Final decisions sit with the platforms — and with your team.</p>
+          </details>
+          <details>
+            <summary>Does this replace YouTube’s own Checks?</summary>
+            <p>{{c.faq_youtube}}</p>
+          </details>
+          <details>
+            <summary>Where do the policy citations come from?</summary>
+            <p>{{c.faq_citations}}</p>
+          </details>
+          <details>
+            <summary>Do the community-guidelines flags guarantee a video is safe to post?</summary>
+            <p>No. They are risk flags, not a clearance and not legal advice, and they are not a guarantee that a platform will leave the video up. Caegis looks for wording in speech, on-screen text, the caption and hashtags — for example dangerous acts, hate or harassment, misinformation, regulated goods, scams and get-rich-quick or guaranteed-return claims, swearing that can limit ads, and copyright red flags — and each flag includes a timestamp, a suggested fix and a link to the official policy. It does not classify imagery yet, so a weapon or nudity on screen is only flagged if the words mention it.</p>
+          </details>
+          <details>
+            <summary>Do you scrape or download our posts?</summary>
+            <p>No. You upload a file, or connect your own accounts through the official Instagram and YouTube APIs. YouTube’s API terms don’t allow downloading videos, so for YouTube you attach your own copy and we cross-check it against the title, description and captions.</p>
+          </details>
+          <details>
+            <summary>What happens to our videos?</summary>
+            <p>Uploaded media is deleted automatically after 72 hours by default, and you can delete it sooner. Large files are converted to a working copy with location metadata stripped. Only fingerprints are kept for repost matching, and you control how long.</p>
+          </details>
+{{c.faq_extra}}
+          <details>
+            <summary>How does a pilot work?</summary>
+            <p>We set up a dedicated Caegis instance for your agency, onboard a handful of your creators, and run real pre-publish reviews for 30 days. You tell us what was useful and what was noise. See <a href="{{prefix}}/pricing">pricing</a> for pilot terms.</p>
+          </details>
+          <details>
+            <summary>How many people on our team can log in?</summary>
+            <p>Today each agency instance has one shared operator login. Individual reviewer accounts and roles are on the roadmap; tell us how your team reviews and we’ll factor it in.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <div>
+          <h2 id="cta-title">Run your next 30 days of uploads through Caegis.</h2>
+          <p>{{c.cta_band_p}}</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="{{prefix}}/demo" data-track="cta_band_pilot">Book a pilot</a>
+      </div>
+    </section>
