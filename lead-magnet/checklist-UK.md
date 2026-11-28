@@ -84,7 +84,7 @@ No incentive and no connection? It isn't an ad and doesn't need a label.
 
 ## How Caegis helps
 
-Caegis reviews your creators' YouTube and Instagram videos **before** they go live. It reads speech, captions and on-screen text, flags missing or buried "Ad" labels and disclosures hidden among hashtags, and gives each finding a timestamp, the rule it relates to and a suggested fix. Disclosure checks are being aligned to the CAP Code and CMA guidance, with the ASA/CAP rule library rolling out with our design partners. See it on your own content at [caegis.club/uk](https://caegis.club/uk/).
+Caegis reviews YouTube and Instagram videos **before** they go live — for agencies and for creators checking their own. It reads speech, captions and on-screen text, flags missing, buried or unclear "Ad" labels, checks a sponsor's brief, and gives each finding its evidence (with a timestamp when it is in the video), the rule it relates to and a suggested fix, including a corrected caption. With the UK as an audience market, ad labels are checked against ASA, CAP and CMA guidance (recognising ads, the influencers' guide, CAP Code section 2) and cited to the official pages. It's guidance, not legal advice. See it on your own content at [caegis.club/uk](https://caegis.club/uk/).
 
 ## Sources
 

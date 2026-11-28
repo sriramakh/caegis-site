@@ -15,6 +15,8 @@
 		redir /index.html / 308
 		@html path_regexp html ^(/.+)\.html$
 		redir @html {re.html.1} 308
+		@oldblog path_regexp oldblog ^/blog(/.*)?$
+		redir @oldblog /in/blog{re.oldblog.1} 308
 		try_files {path} {path}.html {path}/index.html
 		header /assets/* Cache-Control "public, max-age=604800"
 		header ?Cache-Control "public, max-age=300"

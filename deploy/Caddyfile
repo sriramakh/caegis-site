@@ -1,4 +1,6 @@
-# Caegis edge proxy — serves caegis.club (+www redirect), the lead form API, and app.caegis.club.
+# ALTERNATIVE (standalone) deployment: Caddy in a container (deploy/docker-compose.yml) owns ports 80/443.
+# Production does NOT use this file: it runs the host Caddy with deploy/Caddyfile.host (see DEPLOY.md).
+# Serves caegis.club (+www redirect), the lead form API, and app.caegis.club.
 # Automatic HTTPS (Let's Encrypt/ZeroSSL) once DNS A records point at this server and ports 80/443 are open.
 # Env (from deploy/.env via docker-compose): SITE_DOMAIN, ACME_EMAIL, ANALYTICS_ORIGIN (optional)
 {
@@ -35,6 +37,9 @@
 		redir /index.html / 308
 		@html path_regexp html ^(/.+)\.html$
 		redir @html {re.html.1} 308
+		# The blog is India content and moved under /in/blog on 2026-11-28.
+		@oldblog path_regexp oldblog ^/blog(/.*)?$
+		redir @oldblog /in/blog{re.oldblog.1} 308
 		try_files {path} {path}.html {path}/index.html
 		header /assets/* Cache-Control "public, max-age=604800"
 		header ?Cache-Control "public, max-age=300"
@@ -51,6 +56,8 @@
 	}
 
 	log {
+		# stdout: Docker's log driver keeps it; set its rotation (e.g. max-size/max-file) so logs are kept for at
+		# most 30 days, as the privacy policy states.
 		output stdout
 		format json
 	}
@@ -88,6 +95,7 @@ app.{$SITE_DOMAIN} {
 
 # Optional: once trycaegis.com (outreach sending domain) is registered and its DNS A record points here,
 # uncomment so visitors to the sending domain land on the main site. Do NOT host mail-sensitive content here.
-trycaegis.com, www.trycaegis.com {
-	redir https://{$SITE_DOMAIN}{uri} permanent
-}
+# (Left commented: an active block makes Caddy retry certificates for a domain that may not point here.)
+# trycaegis.com, www.trycaegis.com {
+# 	redir https://{$SITE_DOMAIN}{uri} permanent
+# }

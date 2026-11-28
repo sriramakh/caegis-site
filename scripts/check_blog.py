@@ -10,13 +10,13 @@ from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8080"
 OUT = Path(__file__).resolve().parent.parent / "screenshots"
 OUT.mkdir(exist_ok=True)
-PAGES = {"blog-asci-article": "/blog/asci-influencer-guidelines-checklist", "blog-asci-index": "/blog"}
+PAGES = {"blog-asci-article": "/in/blog/asci-influencer-guidelines-checklist", "blog-asci-index": "/in/blog"}
 problems = []
 
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome")
     for label, vp in (("desktop", {"width": 1440, "height": 900}), ("mobile", {"width": 390, "height": 844})):
-        # Indian timezone + no stored region: proves region.js is not loaded / no bounce to /in/blog
+        # Indian timezone + no stored region: proves region.js is not loaded / no region bounce
         ctx = b.new_context(viewport=vp, device_scale_factor=1 if label == "desktop" else 2, timezone_id="Asia/Kolkata", locale="en-IN")
         page = ctx.new_page()
         errs = []

@@ -1,11 +1,27 @@
-"""Assert regional copy, pricing, hreflang and no leftover tokens."""
+"""Assert regional copy, pricing, hreflang, OG images and no leftover tokens.
+
+Content rule (README): Hindi, ASCI and INR prices appear only on /in/. Every built HTML page outside
+public/in/ is scanned for INDIA_ONLY terms; the neutral word "India" and the IN region-switcher label are allowed.
+"""
+import hashlib
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
+sys.path.insert(0, str(ROOT / "scripts"))
+from render_og import VARIANTS as OG_VARIANTS  # noqa: E402
+
 BANNED = re.compile(r"Hindi|Devanagari|विज्ञापन|Hinglish")
+INDIA_ONLY = re.compile(r"Hindi|Hinglish|Devanagari|[\u0900-\u097F]|\bASCI\b|₹|\bINR\b|\blakh\b|\bGST\b|/in/blog")
+# Coverage wording retired when the FTC / ASA-CAP-CMA / India market packs shipped (rule library 2026.11.28), and
+# over-claims we never make. Banned on every built page.
+RETIRED = re.compile(r"rolling out|being aligned|being extended|not in the rule library yet|coming soon|\b42 rules\b"
+                     r"|FTC[- ]compliant|ASA[- ]approved|CAP[- ]approved|covers all (?:the )?rules"
+                     r"|complete (?:FTC|CAP|ASA|rule) (?:rule )?library|full (?:FTC|CAP) rule library", re.I)
+OG_IN = "/assets/img/og-image-in.png"
+OG_DEFAULT = "/assets/img/og-image.png"
 ISSUES = []
 
 def read(rel):
@@ -13,7 +29,7 @@ def read(rel):
     if not p.exists():
         ISSUES.append(f"missing {rel}")
         return ""
-    return p.read_text()
+    return p.read_text(encoding="utf-8")
 
 def must_contain(rel, *needles):
     text = read(rel)
@@ -42,8 +58,24 @@ must_contain("in/pricing.html", "₹25,000", "₹60,000", "₹1.5 lakh", "₹11,
 must_contain("us/pricing.html", "$450", "$1,050", "$2,700", "FTC", "$129", "$69", "Individual Creator", "Up to 30 video reviews a month")
 must_contain("pricing.html", "$450", "$1,050", "$2,700", "$129", "$69", "Individual Creator")
 must_contain("uk/pricing.html", "£350", "£850", "£2,200", "ASA/CAP", "£99", "£55", "Individual Creator", "Up to 30 video reviews a month")
-must_contain("us/index.html", "FTC Endorsement Guides")
-must_contain("uk/index.html", "ASA/CAP Code")
+must_contain("us/index.html", "FTC Endorsement Guides",
+             "Disclosure wording checked against FTC guidance, cited to the FTC’s own pages",
+             "a US pack of FTC guidance", "Checked against FTC guidance and platform rules for the audience markets you choose, cited")
+must_contain("index.html", "Disclosure wording checked against FTC guidance, cited to the FTC’s own pages")  # default = US
+must_contain("uk/index.html", "ASA/CAP Code",
+             "Ad-label wording checked against ASA, CAP and CMA guidance, cited to their own pages",
+             "plus a UK pack (", "Checked against ASA, CAP and CMA guidance and platform rules for the audience markets you choose, cited")
+must_contain("in/index.html", "Department of Consumer Affairs", "An India pack of 5 rules",
+             "We also post for US or UK audiences. Does it check their rules?")
+must_contain("us/pricing.html", "Ad-disclosure checks against platform rules and FTC guidance", "Yes, as a US market pack")
+must_contain("uk/pricing.html", "Ad-disclosure checks against platform rules and ASA, CAP and CMA guidance", "Yes, as a UK market pack")
+must_contain("in/pricing.html", "Yes, as market packs")
+
+# Features shipped with the creator release: on every home page, and true for every card under "in the product today"
+for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
+    must_contain(rel, "Everything below is in the product today", "Audience markets", "Brand-brief checks",
+                 "Instant caption check", "One ready-to-post verdict", "No issues found by these checks", "Insights",
+                 "For individual creators", "Which country’s rules does Caegis apply?", "Do you support TikTok?")
 
 # Community-guidelines check, shipped in policy library 2026.11.26
 for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
@@ -54,7 +86,7 @@ for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
         "Do the community-guidelines flags guarantee a video is safe to post?",
         "They are risk flags, not a clearance and not legal advice",
         "It does not classify imagery yet",
-        "42 rules",
+        "63 rules",
     )
 for rel in ("pricing.html", "in/pricing.html", "us/pricing.html", "uk/pricing.html"):
     must_contain(rel, "YouTube Community Guidelines and Instagram/Meta Community Standards risk flags")
@@ -71,14 +103,49 @@ must_not("uk/pricing.html", re.compile(r"₹"))
 must_not("pricing.html", re.compile(r"₹"))  # default is USD
 
 for f in PUBLIC.rglob("*.html"):
-    leftovers = re.findall(r"\{\{[a-z0-9_.]+\}\}", f.read_text())
+    rel = f.relative_to(PUBLIC).as_posix()
+    text = f.read_text(encoding="utf-8")
+    leftovers = re.findall(r"\{\{[a-z0-9_.]+\}\}", text)
     if leftovers:
-        ISSUES.append(f"{f.relative_to(PUBLIC)} leftovers {leftovers}")
+        ISSUES.append(f"{rel} leftovers {leftovers}")
+    is_in = rel.startswith("in/")
+    # India-only content (Hindi, ASCI, INR/₹, the India blog) never outside /in/
+    if not is_in:
+        must_not(rel, INDIA_ONLY, "India-only term outside /in/")
+    must_not(rel, RETIRED, "retired or over-claiming coverage wording")
+    # Per-region share image
+    want = OG_IN if is_in else OG_DEFAULT
+    for prop in ('property="og:image"', 'name="twitter:image"'):
+        m = re.search(r"<meta " + prop + r' content="([^"]+)"', text)
+        if not m or not m.group(1).endswith(want):
+            ISSUES.append(f"{rel}: {prop} should be {want}, got {m.group(1) if m else None}")
+
+# OG image files: both exist, differ, and the default artwork carries no India-only wording
+og_files = {name: PUBLIC / "assets" / "img" / name for name in ("og-image.png", "og-image-in.png")}
+for name, path in og_files.items():
+    if not path.is_file():
+        ISSUES.append(f"missing assets/img/{name}")
+if all(p.is_file() for p in og_files.values()):
+    digests = {hashlib.sha256(p.read_bytes()).hexdigest() for p in og_files.values()}
+    if len(digests) != 2:
+        ISSUES.append("og-image.png and og-image-in.png are identical")
+for tag in OG_VARIANTS["og-image.png"]:
+    if INDIA_ONLY.search(tag):
+        ISSUES.append(f"default OG artwork tag {tag!r} is India-only (scripts/render_og.py)")
+
+# The ASCI blog is an India article: served under /in/blog with an en-IN hreflang, never at /blog
+for rel in ("in/blog/index.html", "in/blog/asci-influencer-guidelines-checklist/index.html"):
+    must_contain(rel, 'hreflang="en-IN"', 'lang="en-IN"', OG_IN)
+if (PUBLIC / "blog").exists():
+    ISSUES.append("public/blog/ exists: the blog must live under /in/blog/")
+must_contain("in/index.html", 'href="/in/blog"')
 
 # Lead magnet: /checklist pages per region, PDFs present, US/UK editions never mention India/Hindi
 for rel in ("checklist.html", "us/checklist.html", "uk/checklist.html", "us/checklist-thanks.html", "uk/checklist-thanks.html"):
     must_not(rel, BANNED, "Hindi/Devanagari")
 must_contain("in/checklist.html", "ASCI", 'value="in" selected', "data-checklist-form")
+for rel in ("checklist.html", "us/checklist.html", "uk/checklist.html"):
+    must_not(rel, re.compile(r'<option value="in"'), "India edition offered outside /in/")
 must_contain("us/checklist.html", "FTC Endorsement Guides", 'value="us" selected')
 must_contain("checklist.html", 'value="us" selected')
 must_contain("uk/checklist.html", "CAP Code", 'value="uk" selected')
@@ -92,9 +159,15 @@ LM = ROOT / "lead-magnet"
 for code in ("US", "UK"):
     md = LM / f"checklist-{code}.md"
     if md.exists():
-        m = re.search(r"India|Indian|Hindi|ASCI|SEBI|₹|Devanagari", md.read_text())
+        m = re.search(r"India|Indian|Hindi|ASCI|SEBI|₹|Devanagari", md.read_text(encoding="utf-8"))
         if m:
             ISSUES.append(f"{md.name} mentions {m.group()!r}")
+for code in ("IN", "US", "UK"):
+    md = LM / f"checklist-{code}.md"
+    if md.exists():
+        m = RETIRED.search(md.read_text(encoding="utf-8"))
+        if m:
+            ISSUES.append(f"{md.name} contains retired coverage wording {m.group()!r}")
 if "Disallow: /downloads/" not in read("robots.txt"):
     ISSUES.append("robots.txt should disallow /downloads/")
 
@@ -111,4 +184,4 @@ if ISSUES:
     for i in ISSUES:
         print(" -", i)
     sys.exit(1)
-print("ok: regional copy, pricing, hreflang, tokens, attribution")
+print("ok: regional copy, pricing, hreflang, tokens, India-only content, OG images, attribution")

@@ -1,102 +1,150 @@
-# Deploying caegis.club to the Hostinger VPS (46.28.44.35)
+# Deploying caegis.club
 
-Status: **LIVE since 2026-11-12** at https://caegis.club (Let's Encrypt certs via the host Caddy).
+Status: **live since 2026-11-12** at https://caegis.club (Let's Encrypt certificates via the host Caddy).
 
-**How it actually runs on srv1351584:** a host-level systemd Caddy (v2.11) already owns 80/443 for other sites
-(thestorymama, shelfready, pricealert, krishtel...). So instead of the bundled `caddy` container, the site is folded into the
-host Caddy: `/etc/caddy/Caddyfile` ends with `import /opt/caegis/site/deploy/Caddyfile.host` (backup of the original:
-`/etc/caddy/Caddyfile.bak.pre-caegis-*`). The lead API runs alone via
-`docker compose -f deploy/docker-compose.hostcaddy.yml up -d --build` on `127.0.0.1:8096` (volume `caegis_leads`).
-Use `docker compose -f docker-compose.hostcaddy.yml ...` for all lead-api commands below. After Caddyfile.host edits:
-`caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy`. Rollback: remove the import line, reload, and
-`docker compose -f docker-compose.hostcaddy.yml down`. The steps below describe the standalone (own-Caddy) variant.
+**Production layout (the path documented here):** the VPS already runs a host-level **systemd Caddy (v2.11)** that owns
+ports 80/443 for several other sites. The Caegis site block is folded into it:
 
-## What runs where
-
-| Hostname | Served by | Notes |
+| Piece | Where | Notes |
 |---|---|---|
-| `caegis.club` | Caddy → static files in `public/` | Automatic HTTPS |
-| `www.caegis.club` | Caddy | 301 → `https://caegis.club` |
-| `caegis.club/api/lead` | Caddy → `lead-api` (FastAPI) | SQLite + CSV in the `leads` volume, optional email notification |
-| `app.caegis.club` | Caddy | Placeholder text until the CreatorShield app stack is connected (step 6) |
+| Caddy site block | `/etc/caddy/caegis.caddy`, imported by `/etc/caddy/Caddyfile` | Installed from `deploy/Caddyfile.host` by `deploy/install-caddy-site.sh` (validates first) |
+| Caddy settings | `/etc/caddy/caegis.env` | `ACME_EMAIL`, `ANALYTICS_ORIGIN`; loaded into the caddy service by a systemd drop-in |
+| Static site | `/opt/caegis/site/public` | Built on the server by `build.py` (atomic directory swap) |
+| Lead API | `docker compose -f deploy/docker-compose.hostcaddy.yml` → `127.0.0.1:8096` | SQLite + CSV in the `caegis_leads` volume, optional email notification |
+| Lead API secrets | `/opt/caegis/site/deploy/.env` (mode 600) | Never in git, never rsynced |
+| CreatorShield app (optional) | `deploy/creatorshield.hostcaddy.yml` → `127.0.0.1:8097` / `:8098` | Step 7 |
 
-Only Caddy publishes ports (80, 443 tcp/udp). Everything else stays on the internal `caegis_edge` network.
+| Hostname | Served by |
+|---|---|
+| `caegis.club` | Host Caddy → `public/`; `/api/*` → lead API |
+| `www.caegis.club` | 301 → `https://caegis.club` |
+| `app.caegis.club` | Placeholder text until step 7 |
+| `trycaegis.com`, `www.trycaegis.com` | 301 → `https://caegis.club` (outreach sending domain) |
 
-## 0. Before you start (checklist)
+Placeholders used below: `DEPLOY_HOST` is your SSH target (`export DEPLOY_HOST=root@<vps-ip>`, key in `~/.ssh/config`),
+`<vps-ip>` is the server's public IPv4 address, `CREATORSHIELD_REPO` is the CreatorShield git URL.
 
-1. Domains registered in hPanel: `caegis.club` (and `trycaegis.com` for outreach mail — not used by this stack).
-2. DNS (hPanel → Domains → caegis.club → DNS):
-   - `A  @    46.28.44.35`
-   - `A  www  46.28.44.35`
-   - `A  app  46.28.44.35`
-   - Remove any default Hostinger parking `A`/`CNAME` records for `@`/`www`. Don't touch MX/TXT records you add for email.
-   - Optional: `CAA @ 0 issue "letsencrypt.org"`.
-3. On the VPS, confirm ports 80/443 are free: `sudo ss -ltnp '( sport = :80 or sport = :443 )'`.
-   If something already listens there (nginx, another Caddy, an existing CreatorShield gateway, Hostinger's panel stack),
-   decide whether to stop it or fold it into `deploy/Caddyfile` first. The repo's `deploy/README.md` mentions a test
-   instance at `/opt/creatorshield` on port 8095 — that one doesn't conflict, but check.
-4. Firewall (Hostinger VPS firewall in hPanel and/or `ufw`): allow 22, 80/tcp, 443/tcp, 443/udp.
+**Never run `docker compose` in `deploy/` without `-f docker-compose.hostcaddy.yml` on the production server.** The
+default `docker-compose.yml` is the standalone variant (appendix): it starts a second Caddy that cannot bind 80/443 and
+recreates `lead-api` without its loopback port, which takes `/api/*` down.
+
+## 0. Before you start (one time)
+
+1. Domains registered: `caegis.club` (and `trycaegis.com` for outreach mail).
+2. DNS for `caegis.club`: `A @ <vps-ip>`, `A www <vps-ip>`, `A app <vps-ip>`. Remove any registrar parking `A`/`CNAME`
+   records for `@`/`www`; don't touch MX/TXT records you add for email. Optional: `CAA @ 0 issue "letsencrypt.org"`.
+3. Firewall: allow 22, 80/tcp, 443/tcp, 443/udp. Nothing else needs to be public — every container port is on loopback.
 
 ## 1. Copy the project to the server
 
 ```sh
-# from the machine that has this folder
-rsync -az --exclude .venv-lead --exclude .local-data --exclude screenshots \
-  /workspace/caegis-site/ root@46.28.44.35:/opt/caegis/site/
-```
-(or push it to a private git repo and `git clone` on the server.)
-
-## 2. Build the static site for production
-
-```sh
-cd /opt/caegis/site
-SITE_URL=https://caegis.club python3 build.py          # writes public/
-# with self-hosted analytics (optional, see "Analytics" below):
-# SITE_URL=https://caegis.club ANALYTICS_PROVIDER=plausible ANALYTICS_SRC=https://stats.caegis.club/js/script.js python3 build.py
+ssh "$DEPLOY_HOST" 'mkdir -p /opt/caegis/site'
+rsync -az --delete \
+  --exclude /.git/ --exclude /deploy/.env --exclude /public/ --exclude '/.public-build-*' \
+  --exclude '/.venv*/' --exclude /.local-data/ --exclude /screenshots/ --exclude /shots/ \
+  --exclude /lead-magnet/build/ --exclude __pycache__/ --exclude .pytest_cache/ \
+  ./ "$DEPLOY_HOST:/opt/caegis/site/"
 ```
 
-## 3. Configure secrets
+Run it from the repository root; add `--dry-run --itemize-changes` first to see what `--delete` would remove. The
+excludes keep server-only files (`deploy/.env`, the built `public/`) safe from `--delete`.
+
+## 2. Lead API secrets
 
 ```sh
 cd /opt/caegis/site/deploy
 cp .env.example .env && chmod 600 .env
 sed -i "s/^IP_HASH_SALT=.*/IP_HASH_SALT=$(openssl rand -hex 32)/" .env
-# edit ACME_EMAIL, and SMTP_* / NOTIFY_* if you want an email per lead
+# edit SMTP_* / NOTIFY_* if you want an email per lead; retention defaults: 24 months (demo), 12 months (checklist)
 ```
 
-## 4. Start it
+The lead API **refuses to start** while `IP_HASH_SALT` is empty or `change-me`.
+
+## 3. Host Caddy (one time)
 
 ```sh
-cd /opt/caegis/site/deploy
-docker compose config --quiet          # validates env + YAML
-docker compose up -d --build
-docker compose logs -f caddy           # watch certificates being issued (needs DNS from step 0)
+# settings for the Caegis block (no secrets)
+install -m 640 -g caddy /opt/caegis/site/deploy/caddy.env.example /etc/caddy/caegis.env
+${EDITOR:-nano} /etc/caddy/caegis.env               # ACME_EMAIL=<role mailbox>; ANALYTICS_ORIGIN empty for now
+
+# load it into the caddy service
+mkdir -p /etc/systemd/system/caddy.service.d
+printf '[Service]\nEnvironmentFile=/etc/caddy/caegis.env\n' > /etc/systemd/system/caddy.service.d/caegis-env.conf
+systemctl daemon-reload
+
+# point the main Caddyfile at the installed copy (replaces any older `import /opt/caegis/site/deploy/Caddyfile.host`)
+cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak.$(date +%F)
+sed -i '\#^import /opt/caegis/site/deploy/Caddyfile.host#d' /etc/caddy/Caddyfile
+grep -q '^import /etc/caddy/caegis.caddy$' /etc/caddy/Caddyfile || echo 'import /etc/caddy/caegis.caddy' >> /etc/caddy/Caddyfile
+touch /etc/caddy/caegis.caddy
+
+# validate + install + reload (systemd reads EnvironmentFile for each ExecReload, so no restart is needed)
+bash /opt/caegis/site/deploy/install-caddy-site.sh
+```
+
+From now on every change to `deploy/Caddyfile.host` goes live only through `install-caddy-site.sh`: it validates the
+whole Caddy config with the new file (and `/etc/caddy/caegis.env` loaded) in a temporary directory and only then
+replaces `/etc/caddy/caegis.caddy` and reloads. If validation fails, the live config is untouched.
+Rollback: remove the `import /etc/caddy/caegis.caddy` line, `systemctl reload caddy`, and
+`docker compose -f docker-compose.hostcaddy.yml down` in `/opt/caegis/site/deploy`.
+
+## 4. Build and start
+
+```sh
+cd /opt/caegis/site && SITE_URL=https://caegis.club python3 build.py
+cd deploy && docker compose -f docker-compose.hostcaddy.yml up -d --build
+docker compose -f docker-compose.hostcaddy.yml logs --tail 20 lead-api
 ```
 
 ## 5. Verify
 
 ```sh
-curl -sI https://caegis.club | head -1                 # 200
-curl -s https://caegis.club/in/ | grep -c Hindi        # India variant
-curl -s https://caegis.club/us/ | grep -c Hindi        # should be 0
-curl -s https://caegis.club/api/geo                   # {"country", "region", "source":"ip"}
-curl -sI https://www.caegis.club | grep -i location   # https://caegis.club/
-curl -s https://caegis.club/api/health                 # {"ok":true}
+curl -sI https://caegis.club | head -1                                  # 200
+curl -s https://caegis.club/in/ | grep -c Hindi                         # India variant
+curl -s https://caegis.club/us/ | grep -c -E 'Hindi|ASCI|₹'             # 0
+curl -s https://caegis.club/api/geo                                     # your country, e.g. {"country":"IN","region":"in",...}
+curl -sI https://www.caegis.club | grep -i location                     # https://caegis.club/
+curl -sI https://caegis.club/blog | grep -i location                    # /in/blog
+curl -s https://caegis.club/api/health                                  # {"ok":true}
 curl -s https://caegis.club/sitemap.xml | head
-```
-Then submit the form at https://caegis.club/demo once and confirm the row:
-```sh
-docker compose exec lead-api python -c "import sqlite3;print(sqlite3.connect('/data/leads.sqlite3').execute('select id,created_at,email,company,interest from leads').fetchall())"
-docker compose cp lead-api:/data/leads.csv ./leads.csv   # export
+curl -sI https://caegis.club | grep -i content-security-policy
 ```
 
-## 6. Connect app.caegis.club to the CreatorShield app (when ready)
+If `/api/geo` returns `"country":null` for your own public IP, or the API logs "ignoring X-Forwarded-For from untrusted
+peer", set `TRUSTED_PROXIES` in `deploy/.env` to include the peer it names and re-run step 4's `up -d`. Otherwise all
+visitors share one rate-limit bucket.
 
-Uses the repo's own `compose.pilot.yml` (one agency per installation) with the override `deploy/creatorshield.edge.yml`,
-which disables the repo's gateway (Caddy owns 80/443) and attaches `api`/`frontend` to `caegis_edge` as `cs-api` / `cs-frontend`.
+Then submit https://caegis.club/demo once and confirm the row:
 
 ```sh
-git clone https://github.com/sriramakh/creatorshield.git /opt/caegis/creatorshield
+cd /opt/caegis/site/deploy
+docker compose -f docker-compose.hostcaddy.yml exec lead-api python -c "import sqlite3;print(sqlite3.connect('/data/leads.sqlite3').execute('select id,created_at,email,company,interest,user_agent from leads order by id desc limit 3').fetchall())"
+docker compose -f docker-compose.hostcaddy.yml cp lead-api:/data/leads.csv ./leads.csv   # export (delete after use)
+```
+
+## 6. Analytics (optional, privacy-friendly)
+
+The site ships with **no analytics**. To enable a self-hosted, cookieless tool (and update the privacy policy first):
+
+1. Run Plausible CE or Umami on the VPS, e.g. at `stats.caegis.club` (add `A stats <vps-ip>`, and a site block for it in
+   the host Caddy, e.g. `stats.caegis.club { reverse_proxy 127.0.0.1:<port> }`).
+2. Set `ANALYTICS_ORIGIN=https://stats.caegis.club` in `/etc/caddy/caegis.env`, then run
+   `bash /opt/caegis/site/deploy/install-caddy-site.sh` (validates and reloads) — this adds the origin to the CSP.
+3. Rebuild the site with the tag:
+   `cd /opt/caegis/site && SITE_URL=https://caegis.club ANALYTICS_PROVIDER=plausible ANALYTICS_SRC=https://stats.caegis.club/js/script.js python3 build.py`
+   (Umami: `ANALYTICS_PROVIDER=umami`, plus `ANALYTICS_SITE_ID`).
+
+No `docker compose` command is involved. `assets/js/main.js` already sends events (`cta_*`, `lead_submit`) through
+`window.caegisTrack` once a tool is loaded.
+
+## 7. Connect app.caegis.club to the CreatorShield app (when ready)
+
+Uses the app repo's `compose.pilot.yml` (one agency per installation) with `deploy/creatorshield.hostcaddy.yml`, which
+disables the repo's own gateway (the host Caddy owns 80/443) and publishes `api` on `127.0.0.1:8097` and `frontend` on
+`127.0.0.1:8098` — the host Caddy is not a container, so it reaches the app through loopback ports, not Docker aliases.
+
+```sh
+git clone "$CREATORSHIELD_REPO" /opt/caegis/creatorshield
 # private env per deploy/README.md in that repo: PILOT_USERNAME, PILOT_PASSWORD_HASH, TOKEN_ENCRYPTION_KEY, AI keys...
 install -d -m 700 /opt/caegis/secrets
 #   /opt/caegis/secrets/app.env          (mode 600, the app's env file)
@@ -107,36 +155,49 @@ install -d -m 700 /opt/caegis/secrets
 #     PILOT_DB_PASSWORD=<openssl rand -hex 24>
 cd /opt/caegis/creatorshield
 docker compose -p caegis_app --env-file /opt/caegis/secrets/app.compose.env \
-  -f compose.pilot.yml -f /opt/caegis/site/deploy/creatorshield.edge.yml up -d --build
+  -f compose.pilot.yml -f /opt/caegis/site/deploy/creatorshield.hostcaddy.yml up -d --build
+curl -sI http://127.0.0.1:8098 | head -1        # frontend answers on loopback
 ```
-Then in `deploy/Caddyfile`, in the `app.{$SITE_DOMAIN}` block, delete the `respond` line, uncomment the proxy block, and
-`docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`. OAuth callbacks become
-`https://app.caegis.club/api/connections/<platform>/callback`.
 
-Note: one `compose.pilot.yml` stack = one agency. For multiple pilot agencies, run one project per agency with a distinct
-`-p` name, a distinct hostname (e.g. `acme.caegis.club`) and add a matching Caddy site block with distinct network aliases.
+Then, in your working copy, edit `deploy/Caddyfile.host`: in the `app.caegis.club` block delete the `respond` line and
+uncomment the proxy block; rsync (README step 2) and run `bash /opt/caegis/site/deploy/install-caddy-site.sh`.
+OAuth callbacks become `https://app.caegis.club/api/connections/<platform>/callback`.
 
-## Analytics (optional, privacy-friendly)
-
-The site ships with **no analytics** by default. To enable a self-hosted, cookieless tool:
-1. Run Plausible CE or Umami on the VPS (e.g. at `stats.caegis.club`, add an `A stats` record and a Caddy site block
-   `stats.{$SITE_DOMAIN} { reverse_proxy plausible:8000 }`).
-2. Rebuild with `ANALYTICS_PROVIDER` / `ANALYTICS_SRC` (and `ANALYTICS_SITE_ID` for Umami).
-3. Set `ANALYTICS_ORIGIN=https://stats.caegis.club` in `deploy/.env` so the CSP allows it, then `docker compose up -d`.
-`assets/js/main.js` already sends events (`cta_*`, `lead_submit`) through `window.caegisTrack` if a tool is loaded.
+One `compose.pilot.yml` stack = one agency. For more pilot agencies, run one project per agency with a distinct `-p`
+name, a copy of `creatorshield.hostcaddy.yml` with two other free loopback ports, a distinct hostname
+(e.g. `acme.caegis.club`) and a matching site block in `Caddyfile.host`.
 
 ## Updating the site
 
+Follow README → "Deploy to production" (backup, rsync with `--delete`, build, install Caddy changes if any, restart the
+lead API). Static changes go live when `build.py` swaps `public/`; no Caddy reload is needed for them.
+
+## Data, retention and logs
+
+- The `caegis_leads` volume holds `leads.sqlite3` and `leads.csv`. The API deletes leads automatically on start-up and
+  daily: demo/pilot/plan requests after `LEAD_RETENTION_MONTHS` (24), checklist downloads after
+  `CHECKLIST_RETENTION_MONTHS` (12) — the periods stated in the privacy policy. Change both together.
+- The API stores only a salted IP hash and a coarse browser/OS family, never the full user-agent.
+- Caddy access logs (`/var/log/caddy/caegis.club.access.log*`) contain full IPs; rotated files are deleted after
+  30 days (`roll_keep_for 720h`), matching the privacy policy.
+- Backups inherit the same rules: delete backup copies older than the retention period. Example nightly copy that keeps
+  30 days of backups:
+  `docker run --rm -v caegis_leads:/d -v /opt/caegis/backups:/b alpine sh -c 'cp /d/leads.sqlite3 /b/leads-$(date +%F).sqlite3 && find /b -name "leads-*.sqlite3" -mtime +30 -delete'`
+
+## Appendix: standalone variant (alternative, not production)
+
+For a fresh server with nothing on 80/443, `deploy/docker-compose.yml` runs Caddy in a container (`deploy/Caddyfile`)
+in front of the lead API, and `deploy/creatorshield.edge.yml` attaches the app to that Caddy's `caegis_edge` network as
+`cs-api` / `cs-frontend`.
+
 ```sh
-cd /opt/caegis/site && git pull   # or rsync again
-SITE_URL=https://caegis.club python3 build.py   # Caddy serves public/ directly; no restart needed
+cd /opt/caegis/site/deploy
+cp .env.example .env && chmod 600 .env    # set IP_HASH_SALT, SITE_DOMAIN, ACME_EMAIL, ANALYTICS_ORIGIN
+docker compose config --quiet && docker compose up -d --build
+docker compose logs -f caddy              # watch certificates being issued
+# after every site rebuild (build.py replaces public/): docker compose restart caddy
 ```
 
-## Backups
-
-The `caegis_leads` volume holds `leads.sqlite3` and `leads.csv`. Example nightly copy:
-`docker run --rm -v caegis_leads:/d -v /opt/caegis/backups:/b alpine sh -c 'cp /d/leads.sqlite3 /b/leads-$(date +%F).sqlite3'`
-
-## Rollback
-
-`docker compose down` stops the site (volumes and certificates are kept).
+For the app: `-f compose.pilot.yml -f /opt/caegis/site/deploy/creatorshield.edge.yml`, then switch the `app.` block in
+`deploy/Caddyfile` and `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`. Rollback:
+`docker compose down` (volumes and certificates are kept).

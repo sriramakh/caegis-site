@@ -77,7 +77,7 @@ def split_sections(body: str) -> dict[str, str]:
 
 
 def render(path: Path) -> Path:
-    meta, body = front_matter(path.read_text())
+    meta, body = front_matter(path.read_text(encoding="utf-8"))
     sections = split_sections(body)
     order = [k for k in sections if k != "intro"]
     article_keys = [k for k in order if k not in ("FAQ", CTA_HEADING, "Sources")]
@@ -132,7 +132,7 @@ def render(path: Path) -> Path:
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Caegis", "item": site + "/in/"},
-            {"@type": "ListItem", "position": 2, "name": "Blog", "item": site + "/blog"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": site + "/in/blog"},
             {"@type": "ListItem", "position": 3, "name": meta["h1"], "item": url},
         ],
     }
@@ -161,7 +161,7 @@ def render(path: Path) -> Path:
 -->
     <article class="section post" aria-labelledby="post-title">
       <div class="container prose">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/blog">Blog</a> <span aria-hidden="true">›</span> <span>ASCI checklist</span></nav>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/in/blog">Blog</a> <span aria-hidden="true">›</span> <span>ASCI checklist</span></nav>
         <p class="kicker">India · ASCI &amp; CCPA</p>
         <h1 id="post-title">{html.escape(meta["h1"])}</h1>
         <p class="lead post-lead">{html.escape(meta["lead"])}</p>
@@ -195,12 +195,12 @@ def render(path: Path) -> Path:
 """
     OUT.mkdir(parents=True, exist_ok=True)
     dest = OUT / f"{meta['slug']}.html"
-    dest.write_text(out)
+    dest.write_text(out, encoding="utf-8")
     print(f"{path.name} -> {dest.relative_to(ROOT)} ({words} words excl. sources, draft={page_meta['draft']})")
     return dest
 
 
 if __name__ == "__main__":
     for p in sorted(CONTENT.glob("*.md")):
-        if p.read_text().startswith("---\n"):  # skip notes such as PUBLISH.md
+        if p.read_text(encoding="utf-8").startswith("---\n"):  # skip notes such as PUBLISH.md
             render(p)

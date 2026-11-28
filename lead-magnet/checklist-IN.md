@@ -83,7 +83,7 @@ A creator talking about something they bought with their own money, with no link
 
 ## How Caegis helps
 
-Caegis reviews your creators' YouTube and Instagram videos **before** they go live, in Hindi and English. It reads speech, captions and on-screen text, flags missing or buried ad labels and risky claims, and gives each finding a timestamp, the official rule it relates to and a suggested fix — so your team can run this checklist in minutes rather than frame by frame. See how it works and book a pilot at [caegis.club/in](https://caegis.club/in/).
+Caegis reviews YouTube and Instagram videos **before** they go live, in Hindi and English. It flags missing, buried or unclear ad labels and risky claims, checks a sponsor's brief, and gives each finding its evidence (with a timestamp when it is in the video), the official rule and a suggested fix, including a corrected caption. Disclosure wording is checked against ASCI's influencer guidelines and the Department of Consumer Affairs know-hows. See how it works at [caegis.club/in](https://caegis.club/in/).
 
 ## Sources
 

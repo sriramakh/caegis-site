@@ -27,8 +27,9 @@ leads.sqlite3-*
 backups/
 *.bak
 
-# Build output
+# Build output (build.py renders into .public-build-<pid>/ and swaps it into public/)
 public/
+.public-build-*/
 dist/
 build/
 out/

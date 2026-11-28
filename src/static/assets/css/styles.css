@@ -324,7 +324,7 @@ mark { background: #fef3c7; color: #78350f; padding: 0 .2em; border-radius: 4px;
 .download-ready[hidden], .lead-form[hidden] { display: none; }
 .download-ready .form-title:focus { outline: none; }
 
-/* Blog (/blog, /blog/<slug>) */
+/* Blog (/in/blog, /in/blog/<slug>) */
 .post { padding-top: 56px; }
 .breadcrumb { font-size: .88rem; color: var(--muted); margin: 0 0 1.4rem; }
 .breadcrumb a { color: var(--muted); }
@@ -360,3 +360,9 @@ mark { background: #fef3c7; color: #78350f; padding: 0 .2em; border-radius: 4px;
 .post-card h2 a:hover { color: var(--brand-ink); text-decoration: underline; }
 .post-card .kicker { margin-bottom: .4rem; }
 @media (max-width: 620px) { .post { padding-top: 32px; } .post-table th, .post-table td { padding: 10px 12px; } .post-table td:first-child { width: 34%; } }
+
+/* Home: "For individual creators" section (light background version of .split / .checks) */
+.creators-split p { color: var(--text-2); }
+.creators-split .checks { margin-top: 0; }
+.creators-split .checks li { color: var(--text); }
+.creators-split .checks li::before { border-color: var(--brand-ink); }

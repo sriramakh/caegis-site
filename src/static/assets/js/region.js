@@ -1,5 +1,7 @@
 /* Regional copy: ?region= override, localStorage preference, /api/geo, then timezone/language.
    Prefixed paths /in/, /us/, /uk/ are the canonical variants. The unprefixed site is US-style x-default.
+   Timezone/language is only a fallback when the IP lookup gives no answer: if /api/geo resolves a
+   country we don't have a variant for (e.g. AU), the visitor stays on the x-default site.
    Does not auto-redirect crawlers, and never bounces someone already on a prefixed URL (except ?region=). */
 (function () {
   "use strict";
@@ -45,26 +47,7 @@
     try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; }
   }
 
-  function navigate(region) {
-    var dest = urlFor(region, location.pathname, location.search, location.hash);
-    var here = location.pathname + location.search + location.hash;
-    if (dest !== here && dest.split("#")[0] !== (location.pathname + location.search)) {
-      location.replace(dest);
-      return true;
-    }
-    // If only the hash differs we leave it; if already there, no-op.
-    if (dest !== here && dest.split("#")[0] === (location.pathname + (function () {
-      var p = new URLSearchParams(location.search); p.delete("region");
-      var q = p.toString(); return q ? "?" + q : "";
-    })())) {
-      // query cleanup
-      location.replace(dest);
-      return true;
-    }
-    return false;
-  }
-
-  // Simpler navigate
+  // Go to the regional variant of this page (also strips a ?region= override).
   function go(region) {
     var dest = urlFor(region, location.pathname, location.search, location.hash);
     var params = new URLSearchParams(location.search);
@@ -132,7 +115,9 @@
       clearTimeout(timer);
       var region = (j && j.region) ? String(j.region).toLowerCase() : "";
       if (region === "gb") region = "uk";
-      applyDetected(valid(region) ? region : fallbackRegion());
+      if (valid(region)) applyDetected(region);
+      else if (!(j && j.country)) applyDetected(fallbackRegion()); // lookup gave no answer: use hints
+      // else: a resolved country without its own variant keeps the x-default site.
     }).catch(function () {
       if (timedOut) return;
       clearTimeout(timer);

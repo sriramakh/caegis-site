@@ -87,7 +87,7 @@ The FTC expects brands to **train** endorsers, **monitor** their posts and **fix
 
 ## How Caegis helps
 
-Caegis reviews your creators' YouTube and Instagram videos **before** they go live. It reads speech, captions and on-screen text, flags missing or buried "Ad" / "Sponsored" labels and disclosures lost among hashtags, and gives each finding a timestamp, the rule it relates to and a suggested fix. Disclosure checks are aligned to the FTC Endorsement Guides and platform paid-promotion rules, with the FTC rule library rolling out with our design partners. See it on your own content at [caegis.club/us](https://caegis.club/us/).
+Caegis reviews YouTube and Instagram videos **before** they go live — for agencies and for creators checking their own. It reads speech, captions and on-screen text, flags missing, buried or unclear "Ad" / "Sponsored" labels, checks a sponsor's brief, and gives each finding its evidence (with a timestamp when it is in the video), the rule it relates to and a suggested fix, including a corrected caption. With the US as an audience market, disclosure wording is checked against FTC guidance (Disclosures 101, the Endorsement Guides and their FAQ) and cited to the FTC's own pages. It's guidance, not legal advice. See it on your own content at [caegis.club/us](https://caegis.club/us/).
 
 ## Sources
 

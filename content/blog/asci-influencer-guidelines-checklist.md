@@ -1,6 +1,6 @@
 ---
 slug: asci-influencer-guidelines-checklist
-path: /blog/asci-influencer-guidelines-checklist
+path: /in/blog/asci-influencer-guidelines-checklist
 status: published
 meta_title: ASCI Influencer Guidelines: Agency Checklist
 meta_description: ASCI influencer guidelines made practical for Indian agencies: approved ad labels, placement by format, health and finance rules, penalties and a checklist.

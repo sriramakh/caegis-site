@@ -1,7 +1,11 @@
-# Override for the CreatorShield repo's compose.pilot.yml so the app is served at app.caegis.club
-# through the Caegis edge Caddy instead of its own gateway (only one process can own ports 80/443).
+# ALTERNATIVE (standalone) override for the CreatorShield repo's compose.pilot.yml: use only with the standalone
+# deploy/docker-compose.yml, whose Caddy container joins the caegis_edge network (created by that compose file).
+# Production uses the host Caddy instead: see deploy/creatorshield.hostcaddy.yml.
 #
-#   cd /opt/caegis/creatorshield          # clone of github.com/sriramakh/creatorshield
+# Serves the app at app.caegis.club through the Caegis edge Caddy container instead of the app's own gateway
+# (only one process can own ports 80/443).
+#
+#   cd /opt/caegis/creatorshield          # clone of the CreatorShield repository ($CREATORSHIELD_REPO)
 #   docker compose -p caegis_app --env-file /opt/caegis/secrets/app.compose.env \
 #     -f compose.pilot.yml -f /opt/caegis/site/deploy/creatorshield.edge.yml up -d --build
 #

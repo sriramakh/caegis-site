@@ -10,6 +10,14 @@
     } catch (e) { /* never break the page for analytics */ }
   }
   window.caegisTrack = track;
+
+  // Same rule as EMAIL_RE in lead-api/app.py: RFC 5322 dot-atom local part (so o'brien@ and name+tag@ work)
+  // and an LDH domain. Keep the two in sync.
+  var EMAIL_RE = /^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{1,59})$/;
+  function validEmail(v) {
+    v = (v || "").trim();
+    return v.length <= 254 && v.split("@")[0].length <= 64 && EMAIL_RE.test(v);
+  }
   document.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-track]");
     if (el && el.getAttribute("data-track") !== "lead_submit") track(el.getAttribute("data-track"));
@@ -59,7 +67,7 @@
       clear();
       var email = document.getElementById("c-email"), consent = document.getElementById("c-consent");
       var first = null;
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { bad(email, "Please enter a valid work email."); first = email; }
+      if (!validEmail(email.value)) { bad(email, "Please enter a valid work email."); first = email; }
       if (!consent.checked) { bad(consent, "Please confirm so we can send you the checklist."); first = first || consent; }
       if (first) { first.focus(); say("Please fix the highlighted fields.", "err"); return; }
       var data = {};
@@ -126,7 +134,7 @@
     var first = null;
     var checks = [
       ["f-name", function (v) { return v.trim().length >= 2; }, "Please enter your name."],
-      ["f-email", function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, "Please enter a valid work email."],
+      ["f-email", validEmail, "Please enter a valid work email."],
       ["f-company", function (v) { return v.trim().length >= 2; }, "Please enter your agency or company."],
       ["f-country", function (v) { return !!v; }, "Please choose a country."]
     ];

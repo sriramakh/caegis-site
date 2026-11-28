@@ -1,7 +1,17 @@
-# Caegis sites for the HOST Caddy on srv1351584 (systemd caddy already owns 80/443 for other sites).
-# Imported from /etc/caddy/Caddyfile with:  import /opt/caegis/site/deploy/Caddyfile.host
-# Static files: /opt/caegis/site/public   Lead API: 127.0.0.1:8096 (deploy/docker-compose.hostcaddy.yml)
-# After edits: caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy
+# Caegis sites for the HOST Caddy (PRODUCTION): a systemd Caddy on the VPS that already owns 80/443 for other sites.
+#
+# Installed by deploy/install-caddy-site.sh, which validates this file and copies it to /etc/caddy/caegis.caddy;
+# /etc/caddy/Caddyfile contains `import /etc/caddy/caegis.caddy`. Never edit /etc/caddy/caegis.caddy by hand.
+#
+# Environment (from /etc/caddy/caegis.env, loaded into the caddy service by a systemd drop-in — see DEPLOY.md):
+#   ACME_EMAIL        contact address for Let's Encrypt (required)
+#   ANALYTICS_ORIGIN  optional self-hosted analytics origin allowed by the CSP, e.g. https://stats.caegis.club
+#
+# Upstreams on loopback:
+#   127.0.0.1:8096  lead API           (deploy/docker-compose.hostcaddy.yml)
+#   127.0.0.1:8097  CreatorShield API  (deploy/creatorshield.hostcaddy.yml, only once the app is enabled)
+#   127.0.0.1:8098  CreatorShield UI   (deploy/creatorshield.hostcaddy.yml, only once the app is enabled)
+# Static files: /opt/caegis/site/public (rebuilt in place by build.py with an atomic directory swap).
 
 (caegis_security_headers) {
 	header {
@@ -16,17 +26,18 @@
 }
 
 caegis.club {
-	tls hello@caegis.club
+	tls {$ACME_EMAIL}
 	log {
+		# Kept for 30 days after rotation, as stated in the privacy policy (src/pages/privacy.html).
 		output file /var/log/caddy/caegis.club.access.log {
-			roll_size 20MiB
-			roll_keep 10
-			roll_keep_for 2160h
+			roll_size 5MiB
+			roll_keep 30
+			roll_keep_for 720h
 		}
 		format json
 	}
 	import caegis_security_headers
-	header Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+	header Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN}; connect-src 'self' {$ANALYTICS_ORIGIN}; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
 	encode zstd gzip
 	root * /opt/caegis/site/public
 
@@ -41,6 +52,9 @@ caegis.club {
 		redir /index.html / 308
 		@html path_regexp html ^(/.+)\.html$
 		redir @html {re.html.1} 308
+		# The blog is India content and moved under /in/blog on 2026-11-28.
+		@oldblog path_regexp oldblog ^/blog(/.*)?$
+		redir @oldblog /in/blog{re.oldblog.1} 308
 		try_files {path} {path}.html {path}/index.html
 		header /assets/* Cache-Control "public, max-age=604800"
 		header ?Cache-Control "public, max-age=300"
@@ -58,19 +72,36 @@ caegis.club {
 }
 
 www.caegis.club {
-	tls hello@caegis.club
+	tls {$ACME_EMAIL}
 	redir https://caegis.club{uri} permanent
 }
 
+# app.caegis.club — the CreatorShield app (agency pilot instance).
+# DEFAULT: placeholder until the app stack runs with deploy/creatorshield.hostcaddy.yml (DEPLOY.md, step 7).
+# To switch to the real app: delete the `respond` line, uncomment the block below, then run deploy/install-caddy-site.sh.
 app.caegis.club {
-	tls hello@caegis.club
+	tls {$ACME_EMAIL}
 	import caegis_security_headers
 	header X-Robots-Tag "noindex, nofollow"
 	respond "Caegis app — private pilot access only. Request access at https://caegis.club/demo" 200
+
+	# forward_auth 127.0.0.1:8097 {
+	# 	uri /auth/verify
+	# }
+	# @csapi path /api/* /auth/*
+	# handle @csapi {
+	# 	request_body {
+	# 		max_size 5GB
+	# 	}
+	# 	reverse_proxy 127.0.0.1:8097
+	# }
+	# handle {
+	# 	reverse_proxy 127.0.0.1:8098
+	# }
 }
 
 # Outreach sending domain: send any web visitor to the main site.
 trycaegis.com, www.trycaegis.com {
-	tls hello@caegis.club
+	tls {$ACME_EMAIL}
 	redir https://caegis.club{uri} permanent
 }

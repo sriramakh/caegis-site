@@ -11,12 +11,18 @@ region (default / US-style at the root, plus /in/, /us/ and /uk/).
 Static files in src/static are copied as-is. Standard library only.
 
 Blog posts live in src/blog/*.html (generated from content/blog/*.md by scripts/render_blog.py).
-They are rendered once (not per region), with India copy in the header/footer, at their own path
-(written as <path>/index.html), without region.js (so geo detection never bounces /blog/... to a
-non-existent /in/blog/...). An optional <!--head ... --> block after the meta comment goes into <head>.
+They are India articles: rendered once (not per region) under /in/blog/, with India copy in the
+header/footer, an en-IN hreflang self-reference and the India OG image, written as <path>/index.html,
+without region.js. An optional <!--head ... --> block after the meta comment goes into <head>.
 Pages with "draft": true are skipped unless BUILD_DRAFTS=1, are rendered noindex,nofollow, and are
 never added to sitemap.xml.
+
+The site is rendered into a temporary sibling directory and then swapped into ./public in one step
+(an atomic renameat2(RENAME_EXCHANGE) on Linux), so a server rebuild never serves a half-written or
+missing public/ directory.
 """
+import ctypes
+import ctypes.util
 import datetime as dt
 import html
 import json
@@ -40,6 +46,10 @@ ANALYTICS_DOMAIN = os.environ.get("ANALYTICS_DOMAIN", "caegis.club").strip()
 # Staging only: BUILD_DRAFTS=1 also renders blog pages marked "draft": true (noindex, not in sitemap).
 BUILD_DRAFTS = os.environ.get("BUILD_DRAFTS", "").strip() == "1"
 BLOG_REGION = "in"
+ENC = "utf-8"
+OG_IMAGE = {"in": "/assets/img/og-image-in.png"}  # every other region: OG_IMAGE_DEFAULT
+OG_IMAGE_DEFAULT = "/assets/img/og-image.png"
+BUILD_PREFIX = ".public-build-"
 
 sys.path.insert(0, str(SRC))
 from regions import (  # noqa: E402
@@ -76,11 +86,11 @@ def analytics_tag() -> str:
     raise SystemExit(f"Unknown ANALYTICS_PROVIDER {ANALYTICS_PROVIDER!r}")
 
 
-def _out_file(path: str) -> Path:
+def _out_file(out: Path, path: str) -> Path:
     if path == "/":
-        return OUT / "index.html"
+        return out / "index.html"
     relative = path.strip("/")
-    dest = OUT / relative
+    dest = out / relative
     if path.endswith("/"):
         dest.mkdir(parents=True, exist_ok=True)
         return dest / "index.html"
@@ -120,7 +130,7 @@ def _apply(text: str, mapping: dict[str, str], page_name: str) -> str:
     return text
 
 
-def build_blog(layout: str, sitemap: list) -> int:
+def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
     """Render src/blog/*.html once each (India header/footer copy). Returns renders written."""
     blog_dir = SRC / "blog"
     if not blog_dir.is_dir():
@@ -130,7 +140,7 @@ def build_blog(layout: str, sitemap: list) -> int:
     copy = copy_for(region)
     written = 0
     for page in sorted(blog_dir.glob("*.html")):
-        raw = page.read_text()
+        raw = page.read_text(encoding=ENC)
         m = META_RE.match(raw)
         if not m:
             raise SystemExit(f"blog/{page.name}: missing <!--meta {{...}} --> header")
@@ -146,6 +156,8 @@ def build_blog(layout: str, sitemap: list) -> int:
             print(f"skipping draft blog/{page.name} (set BUILD_DRAFTS=1 to stage it)")
             continue
         path = meta["path"]
+        if not path.startswith(PREFIX[BLOG_REGION] + "/blog"):
+            raise SystemExit(f"blog/{page.name}: path {path!r} must live under {PREFIX[BLOG_REGION]}/blog")
         mapping = {
             "{{title}}": html.escape(meta["title"]),
             "{{description}}": html.escape(meta["description"], quote=True),
@@ -161,7 +173,8 @@ def build_blog(layout: str, sitemap: list) -> int:
             "{{locale}}": LOCALE[region],
             "{{region}}": region,
             "{{prefix}}": PREFIX[region],
-            "{{hreflang}}": "<!-- single-language page: no hreflang alternates -->",
+            "{{hreflang}}": f'<link rel="alternate" hreflang="{HREFLANG[region]}" href="{SITE_URL + path}">',
+            "{{og_image}}": OG_IMAGE.get(region, OG_IMAGE_DEFAULT),
             "{{og_locale_alts}}": "",
             "{{alt_in}}": regional_path("in", "/"),
             "{{alt_us}}": regional_path("us", "/"),
@@ -175,25 +188,65 @@ def build_blog(layout: str, sitemap: list) -> int:
         for ck, cv in copy.items():
             mapping["{{c." + ck + "}}"] = cv
         out = _apply(blog_layout.replace("{{content}}", body), mapping, f"blog/{page.name}")
-        dest = OUT / path.strip("/") / "index.html"
+        dest = out_dir / path.strip("/") / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(out)
+        dest.write_text(out, encoding=ENC)
         written += 1
         if not draft and meta.get("sitemap", True):
             sitemap.append((path, meta.get("priority", "0.6"), None))
     return written
 
 
+def _renameat2_exchange(a: Path, b: Path) -> bool:
+    """Atomically swap two directories (Linux renameat2 RENAME_EXCHANGE). False if unsupported."""
+    if not sys.platform.startswith("linux"):
+        return False
+    try:
+        libc = ctypes.CDLL(ctypes.util.find_library("c") or None, use_errno=True)
+        fn = libc.renameat2
+    except (OSError, AttributeError):
+        return False
+    fn.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+    at_fdcwd, rename_exchange = -100, 2
+    return fn(at_fdcwd, os.fsencode(a), at_fdcwd, os.fsencode(b), rename_exchange) == 0
+
+
+def _swap_into_place(new: Path, out: Path) -> None:
+    if not out.exists():
+        os.replace(new, out)
+        return
+    if _renameat2_exchange(new, out):
+        shutil.rmtree(new)  # `new` now holds the previous build
+        return
+    # Fallback (Windows/macOS/old kernels): two renames, so the gap is microseconds, not the whole build.
+    old = out.with_name(f"{BUILD_PREFIX}old-{os.getpid()}")
+    os.replace(out, old)
+    os.replace(new, out)
+    shutil.rmtree(old, ignore_errors=True)
+
+
 def build() -> None:
-    layout = (SRC / "partials" / "layout.html").read_text()
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    shutil.copytree(SRC / "static", OUT)
-    sitemap: list[tuple[str, str]] = []
+    for stale in ROOT.glob(BUILD_PREFIX + "*"):  # leftovers from an interrupted build
+        shutil.rmtree(stale, ignore_errors=True)
+    work = ROOT / f"{BUILD_PREFIX}{os.getpid()}"
+    try:
+        render(work)
+        _swap_into_place(work, OUT)
+    finally:
+        if work.exists():
+            shutil.rmtree(work, ignore_errors=True)
+    html_count = len(list(OUT.rglob("*.html")))
+    print(f"built {html_count} pages -> {OUT} (SITE_URL={SITE_URL})")
+
+
+def render(out_dir: Path) -> None:
+    layout = (SRC / "partials" / "layout.html").read_text(encoding=ENC)
+    shutil.copytree(SRC / "static", out_dir)
+    sitemap: list[tuple[str, str, str | None]] = []
     today = dt.date.today().isoformat()
     pages_written = 0
     for page in sorted((SRC / "pages").glob("*.html")):
-        raw = page.read_text()
+        raw = page.read_text(encoding=ENC)
         m = META_RE.match(raw)
         if not m:
             raise SystemExit(f"{page.name}: missing <!--meta {{...}} --> header")
@@ -227,6 +280,7 @@ def build() -> None:
                 "{{region}}": "us" if region == "default" else region,
                 "{{prefix}}": PREFIX[region],
                 "{{hreflang}}": _hreflang_tags(base_path),
+                "{{og_image}}": OG_IMAGE.get(region, OG_IMAGE_DEFAULT),
                 "{{og_locale_alts}}": _og_locale_alts(LOCALE[region]),
                 "{{alt_in}}": regional_path("in", base_path),
                 "{{alt_us}}": regional_path("us", base_path),
@@ -241,20 +295,21 @@ def build() -> None:
                 mapping["{{c." + ck + "}}"] = cv
             out = layout.replace("{{content}}", body)
             out = _apply(out, mapping, f"{page.name} [{region}]")
-            dest = _out_file(path)
+            dest = _out_file(out_dir, path)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(out)
+            dest.write_text(out, encoding=ENC)
             pages_written += 1
             if meta.get("sitemap", True):
                 sitemap.append((path, meta.get("priority", "0.5"), base_path))
-    pages_written += build_blog(layout, sitemap)
+    pages_written += build_blog(out_dir, layout, sitemap)
     # sitemap with hreflang annotations
     url_entries = []
     for path, pr, base_path in sitemap:
-        links = "" if base_path is None else "\n".join(
+        links = (f'    <xhtml:link rel="alternate" hreflang="{HREFLANG[BLOG_REGION]}" href="{SITE_URL}{path}"/>\n'
+                 if base_path is None else "\n".join(
             f'    <xhtml:link rel="alternate" hreflang="{HREFLANG[r]}" href="{SITE_URL}{regional_path(r, base_path)}"/>'
             for r in REGIONS
-        ) + "\n"
+        ) + "\n")
         url_entries.append(
             "  <url>\n"
             f"    <loc>{SITE_URL}{path}</loc>\n"
@@ -263,18 +318,19 @@ def build() -> None:
             f"{links}"
             "  </url>"
         )
-    (OUT / "sitemap.xml").write_text(
+    (out_dir / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
         '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(url_entries)
-        + "\n</urlset>\n"
+        + "\n</urlset>\n",
+        encoding=ENC,
     )
-    (OUT / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /downloads/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n"
+    (out_dir / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /downloads/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n",
+        encoding=ENC,
     )
-    html_count = len(list(OUT.rglob("*.html")))
-    print(f"built {html_count} pages ({pages_written} renders) -> {OUT} (SITE_URL={SITE_URL})")
+    print(f"rendered {pages_written} pages")
 
 
 if __name__ == "__main__":

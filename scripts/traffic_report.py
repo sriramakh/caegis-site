@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Cookie-free traffic summary for caegis.club from Caddy's JSON access log.
 Usage (from the box):
-  ssh -i ~/.ssh/caegis_vps root@46.28.44.35 'cat /var/log/caddy/caegis.club.access.log*' | python3 traffic_report.py [--days 7]
+  ssh "$DEPLOY_HOST" 'cat /var/log/caddy/caegis.club.access.log*' | python3 traffic_report.py [--days 7]
+  (DEPLOY_HOST is your SSH target for the VPS, e.g. root@<vps-ip>; put the key in ~/.ssh/config)
 Counts page views (HTML GETs with status 200), unique visitors (IP+UA hash per day),
 top pages, referrers and countries if a CF/geo header exists. Bots are filtered by UA."""
 import sys, json, hashlib, argparse, re, time

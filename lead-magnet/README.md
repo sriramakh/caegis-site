@@ -77,7 +77,7 @@ SITE_URL=https://caegis.club python3 build.py               # ALWAYS rebuild for
 
 ## Deploy — only after Srirama approves
 
-Server: srv1351584 (46.28.44.35), site at `/opt/caegis/site`, host-level Caddy, lead API via
+Server: the production VPS (`$DEPLOY_HOST`, e.g. `root@<vps-ip>`), site at `/opt/caegis/site`, host-level Caddy, lead API via
 `deploy/docker-compose.hostcaddy.yml` on 127.0.0.1:8096 (volume `caegis_leads`). No Caddy config change is needed.
 
 ```sh
@@ -86,17 +86,14 @@ cd /workspace/caegis-site && SITE_URL=https://caegis.club python3 build.py \
   && .venv-lead/bin/python scripts/test_regions.py && .venv-lead/bin/python -m pytest lead-api/tests -q
 
 # 1) (server) back up the leads volume first — stop the API so the SQLite WAL is flushed
-ssh root@46.28.44.35 'cd /opt/caegis/site/deploy && docker compose -f docker-compose.hostcaddy.yml stop lead-api \
+ssh "$DEPLOY_HOST" 'cd /opt/caegis/site/deploy && docker compose -f docker-compose.hostcaddy.yml stop lead-api \
   && mkdir -p /opt/caegis/backups && docker run --rm -v caegis_leads:/d -v /opt/caegis/backups:/b alpine \
      sh -c "cp -a /d/. /b/leads-pre-checklist-$(date +%F)/"'
 
-# 2) (box) copy the code. deploy/ is excluded so the server's live Caddyfile.host/.env are not touched.
-rsync -az --exclude .venv-lead --exclude .local-data --exclude screenshots --exclude shots \
-  --exclude lead-magnet/build --exclude deploy/ \
-  /workspace/caegis-site/ root@46.28.44.35:/opt/caegis/site/
+# 2) (box) copy the code with the rsync command in the top-level README ("Deploy to production", step 2).
 
 # 3) (server) rebuild static site + restart the lead API (runs the edition-column + CSV migration on start)
-ssh root@46.28.44.35 'cd /opt/caegis/site && SITE_URL=https://caegis.club python3 build.py \
+ssh "$DEPLOY_HOST" 'cd /opt/caegis/site && SITE_URL=https://caegis.club python3 build.py \
   && cd deploy && docker compose -f docker-compose.hostcaddy.yml up -d --build lead-api \
   && docker compose -f docker-compose.hostcaddy.yml logs --tail 20 lead-api'
 
@@ -106,7 +103,7 @@ curl -s https://caegis.club/uk/checklist | grep -c data-checklist-form  # 1
 curl -sI https://caegis.club/downloads/caegis-influencer-disclosure-checklist-2026-us.pdf | head -1   # 200
 curl -s https://caegis.club/robots.txt | grep downloads
 # then submit https://caegis.club/checklist once in a browser and check the row:
-ssh root@46.28.44.35 'cd /opt/caegis/site/deploy && docker compose -f docker-compose.hostcaddy.yml exec lead-api \
+ssh "$DEPLOY_HOST" 'cd /opt/caegis/site/deploy && docker compose -f docker-compose.hostcaddy.yml exec lead-api \
   python -c "import sqlite3;print(sqlite3.connect(\"/data/leads.sqlite3\").execute(\"select id,created_at,email,interest,edition from leads order by id desc limit 3\").fetchall())"'
 ```
 

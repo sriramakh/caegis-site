@@ -5,12 +5,12 @@
      <xhtml:link rel="alternate" hreflang="en-GB" href="https://caegis.club/uk/pricing"/>
    </url>
 +  <url>
-+    <loc>https://caegis.club/blog/asci-influencer-guidelines-checklist</loc>
++    <loc>https://caegis.club/in/blog/asci-influencer-guidelines-checklist</loc>
 +    <lastmod>PUBLISH_DATE</lastmod>
 +    <priority>0.7</priority>
 +  </url>
 +  <url>
-+    <loc>https://caegis.club/blog</loc>
++    <loc>https://caegis.club/in/blog</loc>
 +    <lastmod>PUBLISH_DATE</lastmod>
 +    <priority>0.6</priority>
 +  </url>

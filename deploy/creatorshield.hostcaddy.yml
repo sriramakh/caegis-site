@@ -1,0 +1,26 @@
+# PRODUCTION override for the CreatorShield repo's compose.pilot.yml, so the app is served at app.caegis.club by the
+# HOST Caddy (deploy/Caddyfile.host). The host Caddy is not a container and cannot resolve Docker network aliases,
+# so the API and frontend are published on loopback only:
+#   127.0.0.1:8097 -> api:8000      127.0.0.1:8098 -> frontend:3000
+#
+#   cd /opt/caegis/creatorshield          # clone of the CreatorShield repository ($CREATORSHIELD_REPO)
+#   docker compose -p caegis_app --env-file /opt/caegis/secrets/app.compose.env \
+#     -f compose.pilot.yml -f /opt/caegis/site/deploy/creatorshield.hostcaddy.yml up -d --build
+#
+# app.compose.env must define AGENCY_ID, PILOT_DOMAIN=app.caegis.club, PILOT_ENV_FILE, PILOT_DB_PASSWORD
+# (see that repo's deploy/README.md). The repo's own gateway service is disabled via a profile (the host Caddy owns
+# 80/443). For a second agency, copy this file with two other free loopback ports and add a matching site block.
+# (Standalone alternative, where Caddy runs in a container on the caegis_edge network: creatorshield.edge.yml.)
+services:
+  gateway:
+    profiles: ["standalone-gateway"]   # never started unless explicitly requested
+  api:
+    ports:
+      - "127.0.0.1:8097:8000"
+  frontend:
+    ports:
+      - "127.0.0.1:8098:3000"
+  worker:
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 6g }

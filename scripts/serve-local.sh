@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 SITE_URL=http://localhost:8080 python3 build.py
 mkdir -p .local-data
-DATA_DIR=$PWD/.local-data ALLOWED_ORIGINS=http://localhost:8080 IP_HASH_SALT=local TRUST_PROXY=true RATE_LIMIT_PER_HOUR=50 \
+APP_ENV=development DATA_DIR=$PWD/.local-data ALLOWED_ORIGINS=http://localhost:8080 IP_HASH_SALT=local TRUST_PROXY=true RATE_LIMIT_PER_HOUR=50 \
   .venv-lead/bin/uvicorn --app-dir lead-api app:app --host 127.0.0.1 --port 8081 &
 API_PID=$!
 trap 'kill $API_PID 2>/dev/null' EXIT

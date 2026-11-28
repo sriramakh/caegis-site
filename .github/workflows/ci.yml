@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: lead-api/requirements-dev.txt
+
+      - name: Install lead-api dependencies
+        run: pip install -r lead-api/requirements-dev.txt
+
+      - name: Lead API tests
+        run: python -m pytest lead-api/tests -q
+
+      - name: Build site
+        run: SITE_URL=https://caegis.club python build.py
+
+      - name: Regional content, India-only terms and OG images
+        run: python scripts/test_regions.py
+
+      - name: Links, canonicals and sitemap
+        run: python scripts/check_links.py

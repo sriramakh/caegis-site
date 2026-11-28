@@ -1,6 +1,9 @@
-# Caegis marketing site + lead API behind Caddy (automatic HTTPS).
+# ALTERNATIVE (standalone) deployment: marketing site + lead API behind a Caddy container (automatic HTTPS).
+# Production does NOT use this file — it runs the host Caddy + docker-compose.hostcaddy.yml (see DEPLOY.md).
+# Running this on the production VPS would fight the host Caddy for 80/443 and recreate lead-api without its port.
 #   cp .env.example .env && edit
 #   docker compose up -d --build
+# build.py swaps public/ for a new directory, so after a rebuild run `docker compose restart caddy` to re-mount it.
 # Caddy is the only service that publishes ports. The CreatorShield app joins the `caegis_edge`
 # network separately (see creatorshield.edge.yml) so Caddy can reach it as cs-api / cs-frontend.
 name: caegis
@@ -23,6 +26,9 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     networks: [edge]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
     depends_on:
       lead-api:
         condition: service_healthy
@@ -35,7 +41,11 @@ services:
       ALLOWED_ORIGINS: https://${SITE_DOMAIN},https://www.${SITE_DOMAIN}
       THANKS_URL: /thanks
       RATE_LIMIT_PER_HOUR: ${RATE_LIMIT_PER_HOUR:-5}
+      INVALID_LIMIT_PER_HOUR: ${INVALID_LIMIT_PER_HOUR:-30}
       IP_HASH_SALT: ${IP_HASH_SALT:?set IP_HASH_SALT in .env}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.0/8,::1/128,172.16.0.0/12}
+      LEAD_RETENTION_MONTHS: ${LEAD_RETENTION_MONTHS:-24}
+      CHECKLIST_RETENTION_MONTHS: ${CHECKLIST_RETENTION_MONTHS:-12}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USER: ${SMTP_USER:-}

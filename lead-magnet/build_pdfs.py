@@ -132,7 +132,7 @@ SPLIT_JS = """() => {
 
 
 def parse(md_path: Path) -> tuple[dict[str, str], str]:
-    text = md_path.read_text()
+    text = md_path.read_text(encoding="utf-8")
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     meta = {}
     if m:
@@ -200,7 +200,7 @@ def main() -> None:
             meta, md = parse(HERE / f"checklist-{code}.md")
             doc = page(meta, to_html(md))
             html_path = BUILD / f"checklist-{code}.html"
-            html_path.write_text(doc)
+            html_path.write_text(doc, encoding="utf-8")
             pg = ctx.new_page()
             pg.goto(html_path.as_uri(), wait_until="load")
             pg.emulate_media(media="print")

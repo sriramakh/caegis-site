@@ -1,6 +1,8 @@
-# Variant for a VPS where a host-level Caddy (systemd) already owns ports 80/443 (the case on srv1351584).
+# PRODUCTION: a host-level Caddy (systemd) already owns ports 80/443 on the VPS.
 # Runs only the lead API, published on loopback; the host Caddy serves public/ and proxies /api/* here.
-# Site config for the host Caddy: deploy/Caddyfile.host  (imported from /etc/caddy/Caddyfile).
+# Site config for the host Caddy: deploy/Caddyfile.host (installed by deploy/install-caddy-site.sh).
+# Always pass `-f docker-compose.hostcaddy.yml`: the default docker-compose.yml is the standalone variant and would
+# start a second Caddy and recreate lead-api without the loopback port.
 #   cd /opt/caegis/site/deploy && docker compose -f docker-compose.hostcaddy.yml up -d --build
 name: caegis
 
@@ -15,7 +17,11 @@ services:
       ALLOWED_ORIGINS: https://${SITE_DOMAIN},https://www.${SITE_DOMAIN}
       THANKS_URL: /thanks
       RATE_LIMIT_PER_HOUR: ${RATE_LIMIT_PER_HOUR:-5}
+      INVALID_LIMIT_PER_HOUR: ${INVALID_LIMIT_PER_HOUR:-30}
       IP_HASH_SALT: ${IP_HASH_SALT:?set IP_HASH_SALT in .env}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.0/8,::1/128,172.16.0.0/12}
+      LEAD_RETENTION_MONTHS: ${LEAD_RETENTION_MONTHS:-24}
+      CHECKLIST_RETENTION_MONTHS: ${CHECKLIST_RETENTION_MONTHS:-12}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USER: ${SMTP_USER:-}
