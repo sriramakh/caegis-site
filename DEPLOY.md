@@ -112,7 +112,8 @@ curl -sI https://caegis.club | grep -i content-security-policy
 
 If `/api/geo` returns `"country":null` for your own public IP, or the API logs "ignoring X-Forwarded-For from untrusted
 peer", set `TRUSTED_PROXIES` in `deploy/.env` to include the peer it names and re-run step 4's `up -d`. Otherwise all
-visitors share one rate-limit bucket.
+visitors share one rate-limit bucket. The default trusts loopback and Docker's `172.16.0.0/12` and `192.168.0.0/16`
+pools; on the production VPS the lead API's network is `192.168.0.0/20`, and `deploy/.env` sets it explicitly.
 
 Then submit https://caegis.club/demo once and confirm the row:
 

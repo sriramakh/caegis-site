@@ -65,7 +65,7 @@ IP_HASH_SALT = os.environ.get("IP_HASH_SALT", "")
 TRUST_PROXY = os.environ.get("TRUST_PROXY", "true").lower() == "true"
 # Only peers in these networks may set X-Forwarded-For (Caddy on loopback / the Docker bridge).
 TRUSTED_PROXIES = [ipaddress.ip_network(n.strip(), strict=False) for n in os.environ.get(
-    "TRUSTED_PROXIES", "127.0.0.0/8,::1/128,172.16.0.0/12").split(",") if n.strip()]
+    "TRUSTED_PROXIES", "127.0.0.0/8,::1/128,172.16.0.0/12,192.168.0.0/16").split(",") if n.strip()]
 LEAD_RETENTION_MONTHS = _env_int("LEAD_RETENTION_MONTHS", 24)       # demo / pilot / plan requests; 0 = keep
 CHECKLIST_RETENTION_MONTHS = _env_int("CHECKLIST_RETENTION_MONTHS", 12)  # checklist downloads; 0 = keep
 PURGE_INTERVAL_SECONDS = _env_int("PURGE_INTERVAL_SECONDS", 86400)
