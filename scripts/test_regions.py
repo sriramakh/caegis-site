@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from render_og import VARIANTS as OG_VARIANTS  # noqa: E402
 
 BANNED = re.compile(r"Hindi|Devanagari|विज्ञापन|Hinglish")
-INDIA_ONLY = re.compile(r"Hindi|Hinglish|Devanagari|[\u0900-\u097F]|\bASCI\b|\bCCPA\b|\bSEBI\b|₹|\bINR\b|\blakh\b|\bcrore\b|\bGST\b|/in/blog|CarryMinati|Baap of Chart")
+INDIA_ONLY = re.compile(r"Hindi|Hinglish|Devanagari|Tamil|Telugu|Malayalam|Kannada|[\u0900-\u0DFF]|\bASCI\b|\bCCPA\b|\bSEBI\b|₹|\bINR\b|\blakh\b|\bcrore\b|\bGST\b|/in/blog|CarryMinati|Baap of Chart")
 # Coverage wording retired when the FTC / ASA-CAP-CMA / India market packs shipped (rule library 2026.11.28), and
 # over-claims we never make. Banned on every built page.
 RETIRED = re.compile(r"rolling out|being aligned|being extended|not in the rule library yet|coming soon|\b42 rules\b"
@@ -97,7 +97,7 @@ for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
     listed = {int(n) for n in re.findall(r'<span class="src-n">(\d+)\.</span>', text)}
     if not refs or not refs <= listed:
         ISSUES.append(f"{rel}: source markers {sorted(refs - listed)} missing from the Sources list")
-must_contain("in/index.html", "CarryMinati", "Baap of Chart", "₹50 lakh", "98%", "India (ASCI)", "English and हिंदी")
+must_contain("in/index.html", "CarryMinati", "Baap of Chart", "₹50 lakh", "98%", "India (ASCI)", "हिन्दी, தமிழ், తెలుగు, മലയാളം, ಕನ್ನಡ", "Which Indian languages do you support?")
 must_contain("in/index.html", "₹5,999", "₹0–15,000", "₹25,000", "₹60,000", "from ₹1.5 lakh / month")
 for rel in ("index.html", "us/index.html"):
     must_contain(rel, "$69", "$0–250", "$450", "$1,050", "from $2,700 / month", "US (FTC)", "$50,120", "FTC Warns Two Trade Associations")

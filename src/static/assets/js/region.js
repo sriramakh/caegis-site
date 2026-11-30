@@ -87,7 +87,7 @@
     try {
       langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]).map(function (l) { return (l || "").toLowerCase(); });
     } catch (e) { langs = []; }
-    if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta" || langs.some(function (l) { return l === "en-in" || l.indexOf("hi") === 0; })) return "in";
+    if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta" || langs.some(function (l) { return l === "en-in" || /^(hi|ta|te|ml|kn|mr|bn|gu|pa|or)(-|$)/.test(l); })) return "in";
     if (tz === "Europe/London" || langs.some(function (l) { return l === "en-gb"; })) return "uk";
     return "";
   }
