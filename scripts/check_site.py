@@ -51,7 +51,7 @@ with sync_playwright() as p:
     page.check("input[value=youtube]")
     page.check("#f-consent")
     page.click("button[type=submit]")
-    page.wait_for_function("document.querySelector('[data-form-status]').classList.contains('ok') || document.querySelector('[data-form-status]').classList.contains('err')")
+    page.wait_for_selector("[data-form-status].ok, [data-form-status].err")  # no eval: works under the site's CSP
     status = page.inner_text("[data-form-status]")
     page.screenshot(path=str(OUT / "demo-submitted.png"))
     if "Thanks" not in status:

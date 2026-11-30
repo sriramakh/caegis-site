@@ -1,6 +1,6 @@
 """Assert regional copy, pricing, hreflang, OG images and no leftover tokens.
 
-Content rule (README): Hindi, ASCI and INR prices appear only on /in/. Every built HTML page outside
+Content rule (README): Hindi, ASCI, CCPA, SEBI, INR prices and India-only stories appear only on /in/. Every built HTML page outside
 public/in/ is scanned for INDIA_ONLY terms; the neutral word "India" and the IN region-switcher label are allowed.
 """
 import hashlib
@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from render_og import VARIANTS as OG_VARIANTS  # noqa: E402
 
 BANNED = re.compile(r"Hindi|Devanagari|विज्ञापन|Hinglish")
-INDIA_ONLY = re.compile(r"Hindi|Hinglish|Devanagari|[\u0900-\u097F]|\bASCI\b|₹|\bINR\b|\blakh\b|\bGST\b|/in/blog")
+INDIA_ONLY = re.compile(r"Hindi|Hinglish|Devanagari|[\u0900-\u097F]|\bASCI\b|\bCCPA\b|\bSEBI\b|₹|\bINR\b|\blakh\b|\bcrore\b|\bGST\b|/in/blog|CarryMinati|Baap of Chart")
 # Coverage wording retired when the FTC / ASA-CAP-CMA / India market packs shipped (rule library 2026.11.28), and
 # over-claims we never make. Banned on every built page.
 RETIRED = re.compile(r"rolling out|being aligned|being extended|not in the rule library yet|coming soon|\b42 rules\b"
@@ -73,9 +73,36 @@ must_contain("in/pricing.html", "Yes, as market packs")
 
 # Features shipped with the creator release: on every home page, and true for every card under "in the product today"
 for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
-    must_contain(rel, "Everything below is in the product today", "Audience markets", "Brand-brief checks",
-                 "Instant caption check", "One ready-to-post verdict", "No issues found by these checks", "Insights",
+    must_contain(rel, "Everything below is in the product today", "Market-aware disclosure", "Brand-brief checks",
+                 "Instant caption check", "One readiness verdict", "No issues found by these checks", "Insights",
                  "For individual creators", "Which country’s rules does Caegis apply?", "Do you support TikTok?")
+
+# Landing structure shared with the app's landing page (creatorshield frontend LandingPage.tsx), on every home page
+for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
+    must_contain(rel, "Years to build.", "One upload to lose.", "Example report", 'id="why"', "After you post, the clock",
+                 'id="stories"', "30 million followers deleted overnight", "Not every ban is your fault",
+                 "What it cannot do:", "The ten-second fix", "Illustrative scenarios · not real accounts",
+                 'id="how"', 'id="features"', "Cross-client repost catalogue", ">Agencies<", ">New<",
+                 'id="use-cases"', "Your next upload is the one that counts.", 'id="sources"',
+                 # site-only sections kept on the home page
+                 'id="pricing"', "Design-partner pilot", "Agency Starter", "Agency Pro", "Enterprise &amp; brands",
+                 "What Caegis won’t promise", "Caegis vs. manual review", 'id="built-for"', '/checklist"',
+                 'href="https://app.caegis.club/"')
+    text = read(rel)
+    # Public CTAs go to the demo form or pricing; the login-only app gets a plain sign-in link, never a deep link
+    if '/demo"' not in text or re.search(r'href="https://app\.caegis\.club/[^"]', text):
+        ISSUES.append(f"{rel}: CTAs must point at /demo; link the app only as https://app.caegis.club/")
+    # Every [n] source marker has a matching entry in the numbered Sources list
+    refs = {int(n) for n in re.findall(r'aria-label="Source (\d+):', text)}
+    listed = {int(n) for n in re.findall(r'<span class="src-n">(\d+)\.</span>', text)}
+    if not refs or not refs <= listed:
+        ISSUES.append(f"{rel}: source markers {sorted(refs - listed)} missing from the Sources list")
+must_contain("in/index.html", "CarryMinati", "Baap of Chart", "₹50 lakh", "98%", "India (ASCI)", "English and हिंदी")
+must_contain("in/index.html", "₹5,999", "₹0–15,000", "₹25,000", "₹60,000", "from ₹1.5 lakh / month")
+for rel in ("index.html", "us/index.html"):
+    must_contain(rel, "$69", "$0–250", "$450", "$1,050", "from $2,700 / month", "US (FTC)", "Clear &amp; conspicuous")
+must_contain("uk/index.html", "£55", "£0–200", "£350", "£850", "from £2,200 / month", "Obviously identifiable",
+             "CMA guidance")
 
 # Community-guidelines check, shipped in policy library 2026.11.26
 for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):

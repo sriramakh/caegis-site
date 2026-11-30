@@ -38,6 +38,105 @@ HREFLANG = {
 }
 
 
+def _ref(n: int, label: str, url: str) -> str:
+    """A superscript [n] link to a numbered entry in the home page's Sources list."""
+    return (f'<a class="ref" href="{url}" rel="noopener" target="_blank" title="{label}" '
+            f'aria-label="Source {n}: {label}">[{n}]</a>')
+
+
+def _source_li(n: int, label: str, url: str) -> str:
+    return (f'          <li><span class="src-n">{n}.</span> '
+            f'<a href="{url}" rel="noopener" target="_blank">{label}</a></li>')
+
+
+# Home-page sources 1–6 are global and live in src/pages/index.html. Sources 7 and 8 back stats 3 and 4,
+# and 9–11 the India-only cautionary tales. Every number on the page must point at one of these.
+_SRC_US = [
+    (7, "FTC: The Endorsement Guides — What People Are Asking",
+     "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"),
+    (8, "YouTube Help: Paid product placements, sponsorships and endorsements",
+     "https://support.google.com/youtube/answer/154670"),
+]
+_SRC_UK = [
+    (7, "ASA: Recognising ads — social media",
+     "https://www.asa.org.uk/advice-online/recognising-ads-social-media.html"),
+    (8, "CMA: Social media endorsements — guide for influencers and brands",
+     "https://www.gov.uk/government/publications/social-media-endorsements-guide-for-influencers-and-brands"),
+]
+_SRC_IN = [
+    (7, "afaqs: ASCI Annual Complaints Report 2024-25",
+     "https://www.afaqs.com/news/advertising/offshore-betting-and-realty-emerge-as-the-most-violative-sectors-asci-9314896"),
+    (8, "Digit: CCPA endorsement guidelines for influencers (Jan 2023)",
+     "https://www.digit.in/news/general/influencers-may-be-liable-to-pay-50-lakhs-for-not-disclosing-sponsorships-66917.html"),
+    (9, "Business Insider India: CarryMinati’s YouTube vs TikTok video removed (May 2020)",
+     "https://www.businessinsider.in/entertainment/news/carry-minati-youtube-vs-tiktok-video-removed-for-violating-terms-of-service/articleshow/75749665.cms"),
+    (10, "The Quint: why the roast video drew mass reports",
+     "https://www.thequint.com/neon/gender/carryminati-tik-tok-vs-youtube-roast-video-removed-homophobia"),
+    (11, "The Week: SEBI orders finfluencer ‘Baap of Chart’ to refund Rs 17 crore (Dec 2024)",
+     "https://www.theweek.in/news/biz-tech/2024/12/03/why-sebi-ordered-finfluencer-baap-of-charts-to-refund-rs-17-crore-collected-from-investors.html"),
+]
+
+
+def _sources(entries: list[tuple[int, str, str]]) -> dict[str, str]:
+    by_n = {n: (label, url) for n, label, url in entries}
+    return {
+        "sources_region": "\n".join(_source_li(n, label, url) for n, label, url in entries),
+        "ref7": _ref(7, *by_n[7]),
+        "ref8": _ref(8, *by_n[8]),
+    }
+
+
+def _case(outcome: str, who: str, title: str, happened: str, flagged_title: str, flagged: list[str],
+          limits: str, links: list[tuple[str, str]]) -> str:
+    """One India-only cautionary-tale card, same markup as the global cards in src/pages/index.html."""
+    items = "\n".join(f"                  <li>{f}</li>" for f in flagged)
+    anchors = "\n".join(
+        f'                <a href="{url}" rel="noopener" target="_blank">{label}</a>' for label, url in links)
+    return f"""          <article class="case">
+            <p class="case-meta"><span class="badge badge-critical">{outcome}</span> <span>{who}</span></p>
+            <h3>{title}</h3>
+            <p>{happened}</p>
+            <div class="case-checks">
+              <p class="case-checks-title">{flagged_title}</p>
+              <ul class="ticks" role="list">
+{items}
+              </ul>
+            </div>
+            <p class="case-limit"><strong>What it cannot do:</strong> {limits}</p>
+            <p class="case-links">
+{anchors}
+            </p>
+          </article>
+"""
+
+
+_CASE_CARRY = _case(
+    "Video removed", "CarryMinati · May 2020", "India’s most-liked video, gone in a week",
+    "The ‘YouTube vs TikTok: The End’ roast became the most-liked YouTube video in India within days, with over "
+    "6.7 million likes. YouTube removed it after mass reports; coverage tied the removal to the harassment and "
+    "cyberbullying policy and to slurs in the video.",
+    "Illustration: how a review treats content like this",
+    ["Slurs and targeted insults in a transcript are flagged, each pinned to its timestamp",
+     "Each flag cites the matching YouTube harassment or hate-speech rule from the policy library",
+     "The report suggests cuts or rewording that would keep the joke without the slur"],
+    "Caegis was not run on this video. Satire and roasts get a context review, not an automatic pass or fail, "
+    "and a human still decides where the line is.",
+    [("Business Insider India", _SRC_IN[2][2]), ("The Quint", _SRC_IN[3][2])],
+)
+_CASE_BAAP = _case(
+    "Barred by regulator", "‘Baap of Chart’ (finfluencer) · Oct 2023 – Dec 2024", "A ₹17.2 crore refund order",
+    "SEBI found that stock tips were given ‘under the guise’ of educational courses, with assured returns used to "
+    "sell them. Its final order barred the finfluencer from the securities market for a year and ordered ₹17.2 "
+    "crore refunded.",
+    "What a review checks for",
+    ["‘Guaranteed returns’ and similar claims in speech, captions and on-screen text",
+     "ASCI’s rule that technical financial advice needs a disclosed qualification, such as SEBI registration",
+     "Missing disclosure of the paid course behind the content"],
+    "We review the content. Whether a business needs a SEBI registration is a legal question for a professional.",
+    [("The Week", _SRC_IN[4][2])],
+)
+
+
 def _us() -> dict[str, str]:
     return {
         # Home meta
@@ -57,30 +156,33 @@ def _us() -> dict[str, str]:
         "footer_blog_li": "",
         "geo_attribution": "Approximate country detection on this site uses IP geolocation data created by DB-IP, available from <a href=\"https://db-ip.com/\" rel=\"noopener\" target=\"_blank\">db-ip.com</a>, licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"noopener\" target=\"_blank\">CC BY 4.0</a>.",
         # Hero
-        "hero_lead": "Caegis reviews YouTube and Instagram videos before they go live — for agencies managing many creators and for creators publishing their own. Every finding comes with its evidence (timestamped when it is in the video), the official rule it relates to and a suggested fix.",
         "hero_point_disclosure": "Disclosure wording checked against FTC guidance, cited to the FTC’s own pages",
-        "report_cite": "Cited to YouTube, Instagram &amp; FTC official pages",
-        # Stats 3 and 4 (1–2 are global)
+        "hero_lang_point": "Shorts, Reels and long-form, up to 30 minutes",
+        # Example report: first audience market shown in the disclosure row ("Sponsored" is clear under FTC guidance)
+        "rp_market1": "US (FTC)",
+        # Why it matters: the regulator card (4 shifts) and its sources
+        "shift3_title": "Regulators look at creators too",
+        "shift3_body": "In the US, the FTC can take action against advertisers, agencies and endorsers for deceptive endorsements, including a hidden or easy-to-miss #ad disclosure.",
+        # Cautionary tales that are India-only stories (empty elsewhere)
+        "case_carry": "",
+        "case_baap": "",
+        # Features / audiences
+        "w_licences": "licenses",
+        "w_licence": "license",
+        "feat_markets": "Choose one or more audience markets — India, the US or the UK. Each adds that market’s advisory guidance — India’s Department of Consumer Affairs, the FTC, or the ASA, CAP and CMA — and its view of which labels are clear, cited to official pages. Advisory, not legal advice.",
+        "aud_fin_p2": "Health-claims and earnings guidance from the FTC pack",
+        "aud_fin_p3": "Each finding cited to the official rule",
+        # Stats 3 and 4 (1–2 are global); their sources are [7] and [8] in _SRC_US / _SRC_UK / _SRC_IN
         "stat3_v": "Clear &amp; conspicuous",
         "stat3_p": "The FTC Endorsement Guides require a clear, conspicuous disclosure whenever a creator has a material connection to a brand.",
-        "stat3_href": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
-        "stat3_src": "Source: FTC Endorsement Guides",
         "stat4_v": "Brand safety",
         "stat4_p": "A missing #ad label, a policy strike or reused footage can put a brand campaign — and every creator on it — at risk before anyone on the team sees the post.",
-        "stat4_href": "https://support.google.com/youtube/answer/154670",
-        "stat4_src": "Source: YouTube paid promotion policy",
-        # Problem
+        # Why it matters: automated-enforcement card
         "problem_enforcement": "Platform systems match pixels and audio. They don’t read your license email, your intent or your fair-use argument.",
-        "problem_regulators": "In the US, the FTC can take action against advertisers, agencies and endorsers for deceptive endorsements, including a hidden or easy-to-miss #ad disclosure.",
         # How it works
         "how_read": "Speech is transcribed, key frames are sampled scene by scene, and on-screen text, handles, watermarks and logos are read.",
         "how_rules": "Deterministic checks plus an AI review that can only cite a versioned rule library written from official YouTube, Instagram and Meta pages, plus a US pack of FTC guidance (Disclosures 101, the Endorsement Guides and their FAQ, the rule on fake reviews and testimonials, health-claims and earnings guidance, and advertising to children) that applies when the US is one of the review’s audience markets. Community-guidelines risk flags are raised from speech, on-screen text, captions and hashtags. Uncited findings are discarded.",
         # Features
-        "feat_disclosure": "Finds missing or buried “Ad”, “Sponsored” and “Paid partnership” labels, sponsors named on screen or in speech, and labels that aren’t at the start of the caption. Wording is judged for each audience market you choose — under FTC guidance “#sp” or a bare “collab” isn’t clear — and you get a suggested corrected caption, cited to the FTC’s pages.",
-        "feat_ledger_title": "Rights &amp; license ledger",
-        "feat_ledger_body": "Record licenses, permissions and brand agreements with proof files. Findings reference the ledger, so a licensed clip or a disclosed deal shows up as covered.",
-        "feat_lang_title": "Brand-safety reviews",
-        "feat_lang_body": "Flags policy, disclosure and reuse issues that can put a brand campaign at risk, so account teams can fix them before the post goes live.",
         # Built-for
         "built_kicker": "For US agencies",
         "built_title": "Creator compliance starts with a clear #ad, brand-safety and the FTC Endorsement Guides.",
@@ -91,13 +193,10 @@ def _us() -> dict[str, str]:
         "built_li4": "Repost matching across clients, a rights ledger and appeal evidence packs",
         "market_in_p": "Platform-policy checks plus India’s ad-disclosure guidance, for agencies and creators in India.",
         "market_in_badge": "Available",
-        "market_in_class": "badge badge-ok",
         "market_us_p": "YouTube &amp; Instagram policy checks, #ad wording checked against FTC guidance, brand-safety, repost matching, rights ledger and evidence packs.",
         "market_us_badge": "Available",
-        "market_us_class": "badge badge-ok",
         "market_uk_p": "YouTube &amp; Instagram policy checks, ad labels checked against ASA, CAP and CMA guidance, repost matching, rights ledger and evidence packs.",
         "market_uk_badge": "Available",
-        "market_uk_class": "badge badge-ok",
         # Compare
         "compare_speech": "Transcribed in English, each issue timestamped",
         "compare_disclosure": "Checked against FTC guidance and platform rules for the audience markets you choose, cited",
@@ -159,22 +258,16 @@ def _uk(base: dict[str, str]) -> dict[str, str]:
         "footer_fine": "Caegis gives automated, heuristic guidance. It is not legal advice and cannot guarantee that a platform will not remove, restrict, demonetise or strike content.",
         "footer_affiliate": "YouTube and Instagram are trademarks of their respective owners. Caegis is not affiliated with or endorsed by Google, YouTube, Meta, Instagram, the ASA or the CMA.",
         "hero_point_disclosure": "Ad-label wording checked against ASA, CAP and CMA guidance, cited to their own pages",
-        "report_cite": "Cited to YouTube, Instagram &amp; ASA official pages",
+        "shift3_body": "In the UK, the ASA can rule against hidden advertising under the CAP Code, and the CMA can take enforcement action where an ad is not obviously identifiable.",
+        "w_licences": "licences",
+        "w_licence": "licence",
+        "aud_fin_p2": "Filters and before-and-after guidance from the UK pack",
         "stat3_v": "Obviously identifiable",
         "stat3_p": "The ASA/CAP Code requires advertising, including influencer posts, to be obviously identifiable as advertising.",
-        "stat3_href": "https://www.asa.org.uk/advice-online/recognising-ads-social-media.html",
-        "stat3_src": "Source: ASA, recognising ads in social media",
         "stat4_v": "CMA guidance",
         "stat4_p": "The CMA can take enforcement action where advertising is not obviously identifiable as advertising, including hidden endorsements.",
-        "stat4_href": "https://www.gov.uk/government/publications/social-media-endorsements-guide-for-influencers-and-brands",
-        "stat4_src": "Source: CMA, social media endorsements guidance",
         "problem_enforcement": "Platform systems match pixels and audio. They don’t read your licence email, your intent or your fair-dealing argument.",
-        "problem_regulators": "In the UK, the ASA can rule against hidden advertising under the CAP Code, and the CMA can take enforcement action where an ad is not obviously identifiable.",
         "how_rules": "Deterministic checks plus an AI review that can only cite a versioned rule library written from official YouTube, Instagram and Meta pages, plus a UK pack (ASA guidance on recognising ads, the ASA/CAP/CMA influencers’ guide, CAP Code section 2, CMA guidance for content creators, affiliate links, filters and before-and-after images, and age-restricted ads) that applies when the UK is one of the review’s audience markets. Community-guidelines risk flags are raised from speech, on-screen text, captions and hashtags. Uncited findings are discarded.",
-        "feat_disclosure": "Finds missing or buried “Ad” and “Advertisement” labels, sponsors named on screen or in speech, and labels that aren’t at the start of the caption. Wording is judged for each audience market you choose — under ASA and CMA guidance “Sponsored”, “#gifted” or “#collab” on their own aren’t clear — and you get a suggested corrected caption, cited to the ASA, CAP or CMA page.",
-        "feat_ledger_title": "Rights &amp; licence ledger",
-        "feat_ledger_body": "Record licences, permissions and brand agreements with proof files. Findings reference the ledger, so a licensed clip or a disclosed deal shows up as covered.",
-        "feat_lang_body": "Flags policy, disclosure and reuse issues that can put a brand campaign at risk, so account teams can fix them before the post goes live.",
         "built_kicker": "For UK agencies",
         "built_title": "Creator compliance in the UK starts with the ASA/CAP Code and CMA guidance.",
         "built_body": "UK agencies publish sponsored YouTube and Instagram content under the ASA/CAP Code and CMA guidance: advertising must be obviously identifiable as advertising. A missing or buried ad label, or the same clip used for two clients, is a problem for the brand as well as the creator. Caegis checks the video before it is published and cites the rule it relates to.",
@@ -184,10 +277,8 @@ def _uk(base: dict[str, str]) -> dict[str, str]:
         "built_li4": "Repost matching across clients, a rights ledger and appeal evidence packs",
         "market_us_p": "YouTube &amp; Instagram policy checks, #ad wording checked against FTC guidance, repost matching, rights ledger and evidence packs.",
         "market_us_badge": "Available",
-        "market_us_class": "badge badge-ok",
         "market_uk_p": "YouTube &amp; Instagram policy checks, ad labels checked against ASA, CAP and CMA guidance, repost matching, rights ledger and evidence packs.",
         "market_uk_badge": "Available",
-        "market_uk_class": "badge badge-ok",
         "compare_disclosure": "Checked against ASA, CAP and CMA guidance and platform rules for the audience markets you choose, cited",
         "compare_licences_th": "Licences &amp; permissions",
         "scn_buried": "The CAP Code requires advertising to be obviously identifiable — a disclosure buried among hashtags may not count.",
@@ -235,26 +326,25 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "footer_fine": "Caegis gives automated, heuristic guidance. It is not legal advice and cannot guarantee that a platform will not remove, restrict, demonetise or strike content.",
         "footer_built_for": "India-first",
         "footer_affiliate": "YouTube and Instagram are trademarks of their respective owners. Caegis is not affiliated with or endorsed by Google, YouTube, Meta, Instagram or ASCI.",
-        "hero_lead": "Caegis reviews YouTube and Instagram videos before they go live, in Hindi and English — for agencies managing many creators and for creators publishing their own. Every finding comes with its evidence (timestamped when it is in the video), the official rule it relates to and a suggested fix.",
         "hero_point_disclosure": "Disclosure checks against ASCI’s influencer guidelines and the Department of Consumer Affairs know-hows",
-        "report_cite": "Cited to YouTube, Instagram &amp; ASCI official pages",
+        "hero_lang_point": "English and हिंदी, up to 30 minutes",
+        "rp_market1": "India (ASCI)",
+        "shift3_title": "Regulators fine creators, not just brands",
+        "shift3_body": "India’s consumer protection authority can fine endorsers up to ₹10 lakh for a first misleading endorsement and ₹50 lakh for repeats, and bar them from endorsing.",
+        "case_carry": _CASE_CARRY,
+        "case_baap": _CASE_BAAP,
+        "w_licences": "licences",
+        "w_licence": "licence",
+        "feat_markets": "Choose one or more audience markets — India, the US or the UK. Each adds that regulator’s advisory guidance — ASCI and the Department of Consumer Affairs, the FTC, or the ASA, CAP and CMA — and its view of which labels are clear, cited to official pages. Advisory, not legal advice.",
+        "aud_fin_p2": "Qualification-disclosure reminders",
+        "aud_fin_p3": "Hindi and English",
         "stat3_v": "98%",
         "stat3_p": "of the 1,015 influencer ads ASCI investigated in 2024-25 had to be modified.",
-        "stat3_href": "https://www.afaqs.com/news/advertising/offshore-betting-and-realty-emerge-as-the-most-violative-sectors-asci-9314896",
-        "stat3_src": "Source: afaqs, ASCI Annual Complaints Report",
         "stat4_v": "₹50 lakh",
-        "stat4_p": "maximum CCPA penalty for repeat misleading endorsements in India, plus a possible endorsement ban.",
-        "stat4_href": "https://www.digit.in/news/general/influencers-may-be-liable-to-pay-50-lakhs-for-not-disclosing-sponsorships-66917.html",
-        "stat4_src": "Source: Digit, CCPA guidelines",
+        "stat4_p": "maximum CCPA penalty for repeat misleading endorsements, plus a ban on endorsing of up to 3 years.",
         "problem_enforcement": "Platform systems match pixels and audio. They don’t read your licence email, your intent or your fair-use argument.",
-        "problem_regulators": "In India, undisclosed or misleading endorsements can draw ASCI complaints and CCPA penalties — for the creator, not just the brand.",
         "how_read": "Speech is transcribed in Hindi and English, key frames are sampled scene by scene, and on-screen text, handles, watermarks and logos are read.",
         "how_rules": "Deterministic checks plus an AI review that can only cite a versioned library of 63 rules written from official pages: YouTube, Instagram and Meta policies plus an India pack (ASCI’s influencer and health &amp; wellness guidelines, the Department of Consumer Affairs “Endorsements Know-hows”, the CCPA’s 2022 misleading-ads guidelines and SEBI’s finfluencer circular), with US (FTC) and UK (ASA, CAP, CMA) packs when you also review for those audiences. Community-guidelines risk flags are raised from speech, on-screen text, captions and hashtags. Uncited findings are discarded.",
-        "feat_disclosure": "Finds missing or buried “Ad”, “Sponsored”, “Collab” and Hindi labels, sponsors named on screen or in speech, and labels that aren’t at the start of the caption — judged against ASCI’s influencer guidelines and the Department of Consumer Affairs know-hows, with a suggested corrected caption.",
-        "feat_ledger_title": "Rights &amp; licence ledger",
-        "feat_ledger_body": "Record licences, permissions and brand agreements with proof files. Findings reference the ledger, so a licensed clip or a disclosed deal shows up as covered.",
-        "feat_lang_title": "Hindi + English",
-        "feat_lang_body": "Speech, captions and on-screen text in Hindi and English, with evidence quoted in Devanagari where it appears that way.",
         "built_kicker": "India-first",
         "built_title": "Influencer-compliance tools are mostly built around US rules. Caegis starts with India.",
         "built_body": "Indian agencies publish in Hindi, Hinglish and English, under ASCI’s influencer guidelines and the CCPA’s endorsement rules. A tool built only for English and US rules won’t look for a “विज्ञापन” label on screen or a sponsor named in Hindi speech. Caegis reads both languages and cites the Indian guidance alongside platform policy.",
@@ -265,13 +355,10 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "market_in_p": "Platform policy + ASCI and Department of Consumer Affairs disclosure guidance, Hindi and English.",
         "footer_blog_li": '<li><a href="/in/blog">Blog</a></li>',
         "market_in_badge": "Available",
-        "market_in_class": "badge badge-ok",
         "market_us_p": "YouTube &amp; Instagram policy checks, #ad wording checked against FTC guidance, repost matching, rights ledger and evidence packs.",
         "market_us_badge": "Available",
-        "market_us_class": "badge badge-ok",
         "market_uk_p": "Platform policy checks, ad labels checked against ASA, CAP and CMA guidance, repost matching, rights ledger and evidence packs.",
         "market_uk_badge": "Available",
-        "market_uk_class": "badge badge-ok",
         "compare_speech": "Transcribed in Hindi &amp; English, each issue timestamped",
         "compare_disclosure": "Checked against ASCI and platform rules, cited",
         "compare_licences_th": "Licences &amp; permissions",
@@ -379,6 +466,10 @@ def copy_for(region: str) -> dict[str, str]:
     else:
         raise KeyError(region)
     c.update(_checklist(region))
+    src = _sources({"in": _SRC_IN, "uk": _SRC_UK}.get(region, _SRC_US))
+    c.update(src)
+    # Regulator card in "Why it matters": India cites the CCPA source [8]; the UK both ASA [7] and CMA [8]; US the FTC [7].
+    c["shift3_refs"] = {"in": src["ref8"], "uk": src["ref7"] + src["ref8"]}.get(region, src["ref7"])
     return c
 
 

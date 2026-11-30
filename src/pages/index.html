@@ -1,271 +1,383 @@
 <!--meta {"title": "Caegis — pre-publish compliance for creator agencies", "description": "Caegis checks YouTube and Instagram videos before they go live: policy risks, missing ad disclosures, reused footage across clients, with timestamped findings and fixes.", "path": "/", "nav": "home", "priority": "1.0", "body_class": "page-home"} -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-grid">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Now onboarding design-partner agencies</p>
-          <h1 id="hero-title">Catch the strike, the missing <span class="hl">#ad</span> and the borrowed clip <span class="nowrap">before Publish.</span></h1>
-          <p class="lead">{{c.hero_lead}}</p>
-          <div class="hero-ctas">
-            <a class="btn btn-primary btn-lg" href="{{prefix}}/demo" data-track="cta_hero_pilot">Book a pilot</a>
-            <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+          <p class="pill"><span class="pill-dot" aria-hidden="true"></span> Pre-publication review for Shorts, Reels and long-form</p>
+          <h1 id="hero-title">Years to build.<br><span class="grad">One upload to lose.</span></h1>
+          <p class="hero-lead">Caegis checks your video and caption against official YouTube and Instagram rules and the advertising guidance of the markets you post to, then gives one verdict: fix first, review, or no issues found by these checks. It reads the full transcript, sampled key frames, on-screen text and the caption, and shows what to fix, <strong>down to the second</strong> wherever the evidence is in the video.</p>
+          <p class="hero-sub">For independent creators, and for the agencies and managers who post for them.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-lg" href="{{prefix}}/demo" data-track="cta_hero_pilot">Book a pilot <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-secondary btn-lg" href="{{prefix}}/pricing" data-track="cta_hero_pricing">See pricing</a>
           </div>
-          <ul class="hero-points" role="list">
-            <li>YouTube Shorts, long-form (up to 30 min) and Instagram Reels</li>
-            <li>For agencies managing creators, and for creators checking their own videos</li>
-            <li>{{c.hero_point_disclosure}}</li>
-            <li>YouTube and Instagram community-guidelines risk flags</li>
-            <li>Repost and duplicate-footage matching across your clients</li>
+          <p class="hero-aside">Or start with the <a href="{{prefix}}/checklist" data-track="cta_hero_checklist">free 2026 disclosure checklist</a> (PDF).</p>
+          <ul class="hero-points ticks" role="list">
+            <li class="span-2">{{c.hero_point_disclosure}}</li>
+            <li>Instant caption check, nothing stored</li>
+            <li>Brand briefs checked on every review</li>
+            <li>Community-guidelines risk flags</li>
+            <li>Cites only verified official pages</li>
+            <li>{{c.hero_lang_point}}</li>
+            <li>Auto-deletes videos after 72 hours by default</li>
           </ul>
         </div>
 
-        <figure class="report-card" aria-labelledby="rc-cap">
-          <div class="rc-head">
-            <div>
-              <p class="rc-kicker" id="rc-cap">Illustrative example report</p>
-              <p class="rc-title">Morning routine with FitFuel</p>
-              <p class="rc-sub">Instagram Reel · 0:58 · English</p>
+        <figure class="report" aria-labelledby="rp-cap">
+          <div class="report-head">
+            <div class="min0">
+              <p class="overline" id="rp-cap">Example report</p>
+              <p class="report-title">Morning routine with FitFuel</p>
+              <p class="report-meta">Instagram Reel · 0:58 · English</p>
             </div>
-            <div class="rc-score" role="img" aria-label="Risk indicator 72 of 100, high">
-              <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="ring-bg"/><circle cx="40" cy="40" r="34" class="ring-fg" stroke-dasharray="153.8 213.6"/></svg>
-              <span class="rc-num">72</span><span class="rc-lvl">High</span>
-            </div>
+            <span class="badge badge-critical"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path d="M12 8v4M12 16h.01"/></svg> Fix first</span>
           </div>
-          <ol class="rc-list">
-            <li><span class="ts">0:00</span><div><p class="tags"><span class="sev sev-high">High</span> Disclosure · <span class="muted">Rights ledger</span></p><p>Paid agreement with FitFuel: no disclosure in the opening caption</p><p class="fix">Fix: start the caption with “Ad:” and turn on the paid-partnership label.</p></div></li>
-            <li><span class="ts">0:21</span><div><p class="tags"><span class="sev sev-med">Medium</span> Licensing · <span class="muted">On-screen text</span></p><p>Broadcaster logo on screen: “Star Sports”</p></div></li>
-            <li><span class="ts">0:37</span><div><p class="tags"><span class="sev sev-med">Medium</span> Claims · <span class="muted">Speech</span></p><p>“Guaranteed to burn fat in 7 days”</p></div></li>
-            <li><span class="ts">0:44</span><div><p class="tags"><span class="sev sev-low">Low</span> Originality · <span class="muted">Catalogue</span></p><p>Footage also appears under another client</p></div></li>
-          </ol>
-          <figcaption class="rc-foot">
-            <span>{{c.report_cite}}</span>
-            <span class="pill-ok"><span class="dot" aria-hidden="true"></span> Evidence pack ready</span>
-          </figcaption>
+          <div class="report-markets">
+            <span class="t3">Disclosure</span>
+            <span class="mk">{{c.rp_market1}} <span class="badge badge-success">Clear</span></span>
+            <span class="mk">UK (ASA / CMA) <span class="badge badge-high">Not clear enough</span></span>
+          </div>
+          <div class="report-tl">
+            <div class="tl-track" aria-hidden="true"><span class="tl-m tl-1 m-high"></span><span class="tl-m tl-2 m-high"></span><span class="tl-m tl-3 m-med"></span><span class="tl-m tl-4 m-med"></span><span class="tl-m tl-5 m-med"></span></div>
+            <p class="tl-cap">Findings timeline · each finding links to its second</p>
+          </div>
+          <ul class="findings" role="list">
+            <li><span class="ts"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>0:00</span><div class="min0"><p class="f-tags"><span class="sev sev-high">High</span> Disclosure · Caption</p><p class="f-text">“Sponsored” is not treated as clear in the UK; open with “Ad”</p></div></li>
+            <li><span class="ts"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>0:12</span><div class="min0"><p class="f-tags"><span class="sev sev-high">High</span> Community guidelines · Speech</p><p class="f-text">Risk flag: “guaranteed 20% returns, risk-free”</p></div></li>
+            <li><span class="ts"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>0:21</span><div class="min0"><p class="f-tags"><span class="sev sev-med">Medium</span> Licensing · On-screen text</p><p class="f-text">Broadcaster name on screen: “Star Sports”</p></div></li>
+            <li><span class="ts"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>0:37</span><div class="min0"><p class="f-tags"><span class="sev sev-med">Medium</span> Claims · Speech</p><p class="f-text">“Guaranteed to burn fat in 7 days”</p></div></li>
+            <li><span class="ts"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>0:44</span><div class="min0"><p class="f-tags"><span class="sev sev-med">Medium</span> Brand brief · Brief</p><p class="f-text">Required line “patch test first” was not found</p></div></li>
+          </ul>
+          <figcaption class="report-foot"><svg class="i ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Illustrative example. Each policy finding cites an official platform or regulator page.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="stats" aria-labelledby="stats-title">
-      <div class="container">
-        <h2 id="stats-title" class="sr-only">Why this matters</h2>
-        <ul class="stat-grid" role="list">
-          <li><p class="stat-v">2.5B</p><p>Content ID copyright claims on YouTube in 2025 — almost all of them automated.</p><a class="src" href="https://torrentfreak.com/youtube-processed-2-5-billion-content-id-copyright-claims-in-2025/" rel="noopener" target="_blank">Source: TorrentFreak / YouTube transparency report</a></li>
-          <li><p class="stat-v">3 strikes</p><p>in 90 days and a YouTube channel is subject to termination, with every video on it.</p><a class="src" href="https://support.google.com/youtube/answer/2814000" rel="noopener" target="_blank">Source: YouTube Help</a></li>
-          <li><p class="stat-v">{{c.stat3_v}}</p><p>{{c.stat3_p}}</p><a class="src" href="{{c.stat3_href}}" rel="noopener" target="_blank">{{c.stat3_src}}</a></li>
-          <li><p class="stat-v">{{c.stat4_v}}</p><p>{{c.stat4_p}}</p><a class="src" href="{{c.stat4_href}}" rel="noopener" target="_blank">{{c.stat4_src}}</a></li>
-        </ul>
-        <p class="stat-note">Industry figures from the linked public sources, not Caegis customer data.</p>
+    <section class="stats" aria-label="Enforcement by the numbers">
+      <div class="wrap">
+        <dl class="stats-grid">
+          <div class="stat"><dt>2.5B<a class="ref" href="https://torrentfreak.com/youtube-processed-2-5-billion-content-id-copyright-claims-in-2025/" rel="noopener" target="_blank" title="TorrentFreak: YouTube processed 2.5 billion Content ID claims in 2025" aria-label="Source 1: TorrentFreak, YouTube processed 2.5 billion Content ID claims in 2025">[1]</a></dt><dd>Content ID copyright claims on YouTube in 2025. Content ID accounts for over 99% of copyright actions on the platform.</dd></div>
+          <div class="stat"><dt>3 strikes<a class="ref" href="https://support.google.com/youtube/answer/2814000" rel="noopener" target="_blank" title="YouTube Help: Understand copyright strikes" aria-label="Source 2: YouTube Help, Understand copyright strikes">[2]</a></dt><dd>in 90 days and a YouTube channel is subject to termination, with every video on it.</dd></div>
+          <div class="stat"><dt>{{c.stat3_v}}{{c.ref7}}</dt><dd>{{c.stat3_p}}</dd></div>
+          <div class="stat"><dt>{{c.stat4_v}}{{c.ref8}}</dt><dd>{{c.stat4_p}}</dd></div>
+        </dl>
+        <p class="stats-note">Industry figures from the public sources listed at the end of this page, not Caegis customer data.</p>
       </div>
     </section>
 
-    <section class="section" id="problem" aria-labelledby="problem-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">The problem</p>
-          <h2 id="problem-title">Your agency carries the risk for every upload. Review doesn’t scale.</h2>
-          <p>An account manager checking 40 videos a week can’t read every caption against platform policy, spot a sponsor named on screen without a label, or remember that the same B-roll went out on another client’s channel last Tuesday.</p>
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="wrap split-why">
+        <div>
+          <div class="sec-head">
+            <p class="eyebrow">Why it matters</p>
+            <h2 id="why-title">A strike takes seconds to earn and months to undo.</h2>
+            <p class="sec-lead">Platforms enforce with machines, at a scale no team can appeal its way out of. The fix is usually small — a word in the caption, a three-second cut, a {{c.w_licence}} on file — but only if you find it <em>before</em> you post.</p>
+          </div>
+          <div class="panel clock">
+            <p class="panel-title">After you post, the clock is not on your side</p>
+            <ol class="clock-list" role="list">
+              <li><span class="clock-n" aria-hidden="true">1</span><span><strong>Claim or report.</strong> Automated match or mass reports</span></li>
+              <li><span class="clock-n" aria-hidden="true">2</span><span><strong>Strike.</strong> Upload and live limits, monetisation at risk</span></li>
+              <li><span class="clock-n" aria-hidden="true">3</span><span><strong>Second and third strike.</strong> Within 90 days: channel up for termination</span></li>
+              <li><span class="clock-n" aria-hidden="true">4</span><span><strong>Appeal.</strong> Weeks, with your evidence scattered across email and drives</span></li>
+            </ol>
+          </div>
         </div>
-        <div class="card-grid cols-4">
+        <div class="shifts">
           <article class="card">
-            <h3>Enforcement is automated</h3>
-            <p>{{c.problem_enforcement}}</p>
+            <h3>Enforcement is automated<a class="ref" href="https://torrentfreak.com/youtube-processed-2-5-billion-content-id-copyright-claims-in-2025/" rel="noopener" target="_blank" title="TorrentFreak: YouTube processed 2.5 billion Content ID claims in 2025" aria-label="Source 1: TorrentFreak, YouTube processed 2.5 billion Content ID claims in 2025">[1]</a></h3>
+            <p>Content ID processed 2.5 billion claims in 2025. {{c.problem_enforcement}}</p>
           </article>
           <article class="card">
-            <h3>Reposting now costs money</h3>
-            <p>In 2025 <a href="https://www.searchenginejournal.com/youtube-targets-mass-produced-content-in-monetization-update/550337/" rel="noopener" target="_blank">YouTube</a> and <a href="https://san.com/cc/meta-targets-spam-removes-10-million-facebook-impersonator-profiles/" rel="noopener" target="_blank">Meta</a> both stepped up action against reused, unoriginal content.</p>
+            <h3>Reposting now costs money<a class="ref" href="https://www.searchenginejournal.com/youtube-targets-mass-produced-content-in-monetization-update/550337/" rel="noopener" target="_blank" title="Search Engine Journal: YouTube's July 2025 inauthentic content monetization update" aria-label="Source 3: Search Engine Journal, YouTube's July 2025 inauthentic content monetization update">[3]</a><a class="ref" href="https://san.com/cc/meta-targets-spam-removes-10-million-facebook-impersonator-profiles/" rel="noopener" target="_blank" title="Straight Arrow News: Meta's July 2025 crackdown on unoriginal Facebook content" aria-label="Source 4: Straight Arrow News, Meta's July 2025 crackdown on unoriginal Facebook content">[4]</a></h3>
+            <p>In July 2025 YouTube renamed ‘repetitious’ content to ‘inauthentic’ and stepped up enforcement, and Meta began suspending Facebook monetization for accounts that repeatedly repost others’ videos.</p>
           </article>
           <article class="card">
-            <h3>Regulators look at creators too</h3>
-            <p>{{c.problem_regulators}}</p>
+            <h3>{{c.shift3_title}}{{c.shift3_refs}}</h3>
+            <p>{{c.shift3_body}}</p>
           </article>
           <article class="card">
-            <h3>Strikes compound</h3>
-            <p>Deleting a video after the fact doesn’t remove the strike. Problems are cheapest to fix before the post goes live.</p>
+            <h3>Strikes compound<a class="ref" href="https://support.google.com/youtube/answer/2814000" rel="noopener" target="_blank" title="YouTube Help: Understand copyright strikes" aria-label="Source 2: YouTube Help, Understand copyright strikes">[2]</a></h3>
+            <p>Three copyright strikes inside 90 days puts the whole channel up for termination. Deleting the video afterwards does not remove the strike.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">How it works</p>
-          <h2 id="how-title">From upload to a reviewed, cited report in one pass</h2>
+    <section class="section section-alt" id="stories" aria-labelledby="stories-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Cautionary tales</p>
+          <h2 id="stories-title">Real creators. Real takedowns. What a review checks for.</h2>
+          <p class="sec-lead">Documented cases, told from the public record and linked to the reporting. For each: what happened, what a review checks for in content like it, and, honestly, what no tool could have prevented.</p>
+        </div>
+        <div class="cases">
+{{c.case_carry}}          <article class="case">
+            <p class="case-meta"><span class="badge badge-critical">Accounts permanently disabled</span> <span>~30 Instagram meme pages · July 2019</span></p>
+            <h3>30 million followers deleted overnight</h3>
+            <p>Instagram permanently disabled about 30 meme accounts with over 30 million followers between them, including pages with 13 million and 8 million followers. Instagram cited multiple policy violations; much of the coverage pointed to pages built on reposting other people’s content.</p>
+            <div class="case-checks">
+              <p class="case-checks-title">What a review checks for</p>
+              <ul class="ticks" role="list">
+                <li>Other accounts’ @handles in on-screen text, and watermarks the AI review spots in sampled frames</li>
+                <li>The same footage already in your catalogue, including mirrored copies</li>
+                <li>A rights-ledger entry for every permission, so credited reposts are on record</li>
+              </ul>
+            </div>
+            <p class="case-limit"><strong>What it cannot do:</strong> Account-level issues such as buying or selling accounts are outside a content review. We check what you post, not how the account is run.</p>
+            <p class="case-links">
+                <a href="https://tubefilter.com/2019/07/31/instagram-purges-meme-accounts-millions-followers/" rel="noopener" target="_blank">Tubefilter</a>
+            </p>
+          </article>
+{{c.case_baap}}          <article class="case">
+            <p class="case-meta"><span class="badge badge-critical">Channel terminated, then reinstated</span> <span>Enderman (tech, 350K subscribers) · November 2025</span></p>
+            <h3>Not every ban is your fault</h3>
+            <p>YouTube’s systems linked the channel to an unrelated channel with three copyright strikes and terminated it. It was reinstated about a day later, after a public outcry.</p>
+            <div class="case-checks">
+              <p class="case-checks-title">What would have helped</p>
+              <ul class="ticks" role="list">
+                <li>An evidence pack ready to attach to the appeal: original-file fingerprints, {{c.w_licences}} and proof</li>
+                <li>A rights ledger showing which channels you own and what you’re licensed to use</li>
+              </ul>
+            </div>
+            <p class="case-limit"><strong>What it cannot do:</strong> Prevent it. No pre-publication tool can stop a platform’s own mistake, and anyone promising a ‘ban-proof’ channel is selling something no one can deliver.</p>
+            <p class="case-links">
+                <a href="https://www.dexerto.com/youtube/tech-youtuber-irate-as-ai-wrongfully-terminates-account-with-350k-subscribers-3278848/" rel="noopener" target="_blank">Dexerto</a>
+            </p>
+          </article>
+        </div>
+
+        <div class="fix-head">
+          <h3 id="fix-title">The ten-second fix</h3>
+          <p class="overline">Illustrative scenarios · not real accounts</p>
+        </div>
+        <div class="grid-3" role="list" aria-labelledby="fix-title">
+          <article class="card card-canvas" role="listitem">
+            <p class="scn-who">Fitness creator, 400K followers</p>
+            <p><span class="lbl-risk">Risk:</span> Paid shake deal, with #ad as the 14th hashtag at the end of the caption. {{c.scn_buried}}</p>
+            <p><span class="lbl-ok">Caught:</span> Flagged high: ‘Paid agreement with FitFuel: opening disclosure needs review’. Fix: start the caption with ‘Ad:’.</p>
+          </article>
+          <article class="card card-canvas" role="listitem">
+            <p class="scn-who">Agency managing 12 creators</p>
+            <p><span class="lbl-risk">Risk:</span> The same stock transition clip went out on two clients’ channels in one week, one of them unlicensed.</p>
+            <p><span class="lbl-ok">Caught:</span> The catalogue match shows ‘footage also appears under Client B’ with both timestamps, before the second post.</p>
+          </article>
+          <article class="card card-canvas" role="listitem">
+            <p class="scn-who">Cricket edits page, 1M followers</p>
+            <p><span class="lbl-risk">Risk:</span> Highlights with a broadcaster’s scorebug visible from 0:12 to 0:41.</p>
+            <p><span class="lbl-ok">Caught:</span> {{c.scn_licence_fix}}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Minutes before you post. Not months after.</h2>
         </div>
         <ol class="steps" role="list">
-          <li class="step">
-            <span class="step-n" aria-hidden="true">1</span>
-            <h3>Add the video</h3>
-            <p>Upload the final cut (up to 30 minutes) with its caption and hashtags, or import a post from an account you’ve connected through the official Instagram or YouTube APIs. No scraping. Choose the audience markets — India, the US, the UK, or several — and, if it’s sponsored, the brand’s brief.</p>
-          </li>
-          <li class="step">
-            <span class="step-n" aria-hidden="true">2</span>
-            <h3>We read everything in it</h3>
-            <p>{{c.how_read}}</p>
-          </li>
-          <li class="step">
-            <span class="step-n" aria-hidden="true">3</span>
-            <h3>Checked against real rules</h3>
-            <p>{{c.how_rules}}</p>
-          </li>
-          <li class="step">
-            <span class="step-n" aria-hidden="true">4</span>
-            <h3>Fix, then publish</h3>
-            <p>Get one verdict with a checklist, timestamped findings with evidence, the policy citation and a suggested fix — including a corrected caption when a disclosure label is missing or unclear — plus a shareable HTML/JSON report and an evidence pack if you ever need to dispute or appeal.</p>
-          </li>
+          <li class="card"><span class="step-n">01</span><h3>Upload or import</h3><p>Drop a file up to 30 minutes / 5 GB, or pick a post from your connected Instagram or YouTube account. Choose the audience markets and, if it’s sponsored, the brand’s brief.</p></li>
+          <li class="card"><span class="step-n">02</span><h3>We take it apart</h3><p>{{c.how_read}} Picture and audio are fingerprinted for repost matching.</p></li>
+          <li class="card"><span class="step-n">03</span><h3>Checked four ways</h3><p>Rule-based checks, an AI policy review, provenance and repost matching, and your own rights ledger.</p></li>
+          <li class="card"><span class="step-n">04</span><h3>Fix, then publish</h3><p>A ranked report with the quote or frame, the official rule and the fix. Plus an evidence pack if you ever need to dispute.</p></li>
         </ol>
+        <div class="panel rules-note">
+          <p class="panel-title">Where the rules come from</p>
+          <p>{{c.how_rules}}</p>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Features</p>
-          <h2 id="features-title">Built for creators and the agencies that manage them</h2>
-          <p>Everything below is in the product today. Where something is optional or paid, we say so. Just added: audience markets, brand-brief checks, an instant caption check and a ready-to-post verdict.</p>
+    <section class="section section-alt" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Features</p>
+          <h2 id="features-title">What a policy reviewer and a rights team would check — in one pass.</h2>
+          <p class="sec-lead">Platform tools tell you about a Content ID match after you upload. A review covers the speech, frames and text of your file, for both platforms, before you do. Everything below is in the product today; where something is optional or paid, we say so.</p>
         </div>
-        <div class="card-grid cols-3 features">
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16"/><path d="M6 5h11l-2 3 2 3H6"/></svg></span>
-            <h3>Community guidelines risk flags</h3>
-            <p>Caegis flags YouTube Community Guidelines and Instagram/Meta Community Standards risks in a video’s speech, on-screen text, caption and hashtags — dangerous acts, hate or harassment, misinformation, regulated goods, scams and get-rich-quick or guaranteed-return claims, swearing that can limit ads, and copyright red flags. Each flag comes with a timestamp, a suggested fix and a link to the official policy.</p>
+        <div class="features">
+          <article class="feature feature-wide">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 6 2 2 3-3M3 13l2 2 3-3M11 7h10M11 14h10M11 20h10"/></svg></span></div>
+            <h3>One readiness verdict</h3>
+            <p>Every review ends in one answer — fix first, review, or “No issues found by these checks” — with a checklist of what passed, what to check and what was not checked. Never “safe” or “approved”: without a completed AI review the best verdict is “review”.</p>
           </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.1 8 9 4.6-.9 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <h3>Platform policy risk</h3>
-            <p>Advertiser-friendly and monetisation rules, spam and misleading metadata, medical misinformation and AI-content labels — for YouTube and Instagram.</p>
-          </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m15 16 2 2 4-4"/></svg></span>
-            <h3>Ad-disclosure checks</h3>
-            <p>{{c.feat_disclosure}}</p>
-          </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></span>
-            <p class="feature-new">New</p>
-            <h3>Audience markets</h3>
-            <p>Pick India, the US or the UK — one or several — for each review, and disclosure wording is judged by each market’s own guidance. “Sponsored” is clear for Indian and US guidance but not for the UK’s ASA and CMA; “#sp”, “#gifted” or “#ambassador” on their own aren’t clear anywhere. You choose the markets: Caegis doesn’t decide which country’s rules apply to you.</p>
-          </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
-            <p class="feature-new">New</p>
-            <h3>Brand-brief checks</h3>
-            <p>Save what a sponsor asked for — required lines, hashtags and mentions, restricted wording, competitors to avoid and the disclosure they want — and each review checks the caption, speech and on-screen text against it.</p>
-          </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m16 15 2 2 3-4"/></svg></span>
-            <p class="feature-new">New</p>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h8M7 12h10M7 16h6"/></svg></span><span class="tag">New</span></div>
             <h3>Instant caption check</h3>
-            <p>Paste a caption and get the rule-based disclosure and brief checks back straight away, with a corrected caption if a label is missing or unclear. No upload, and nothing is stored.</p>
+            <p>Paste a caption and see the disclosure status in each market, flagged wording with the rule behind it, and a suggested caption when the label is not clear. Rule-based, answers in milliseconds, stores nothing.</p>
           </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.4 3.4 8.1 8 9 4.6-.9 8-4.6 8-9V6l-8-3Z"/><path d="M9 12h6"/></svg></span>
-            <p class="feature-new">New</p>
-            <h3>One ready-to-post verdict</h3>
-            <p>Every review ends with one verdict and a checklist: “Fix before posting”, “Review before posting” or “No issues found by these checks”. It never says a video is safe, approved or compliant.</p>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg></span><span class="tag">New</span></div>
+            <h3>Market-aware disclosure</h3>
+            <p>{{c.feat_markets}}</p>
           </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-            <p class="feature-new">New</p>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="tag">New</span></div>
+            <h3>Brand-brief checks</h3>
+            <p>Save what a sponsor asked for — must-say lines, banned wording, hashtags, mentions, competitors and the opening disclosure — and every review checks the caption, speech and on-screen text against it.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16"/><path d="M6 5h11l-2 3 2 3H6"/></svg></span></div>
+            <h3>Community guidelines risk flags</h3>
+            <p>Flags YouTube Community Guidelines and Instagram/Meta Community Standards risks in a video’s speech, on-screen text, caption and hashtags — dangerous acts, hate or harassment, misinformation, regulated goods, scams and get-rich-quick or guaranteed-return claims, swearing that can limit ads, and copyright red flags — each with a timestamp, a suggested fix and a link to the official policy.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="11.5" cy="11.5" r="3.5"/><path d="m16 16-2-2"/></svg></span></div>
+            <h3>Full-length policy review</h3>
+            <p>Eight areas — community guidelines, harmful content, spam and misleading claims, monetisation, disclosure, originality, licensing and context — across the full transcript, key frames sampled through the video, on-screen text, caption and hashtags.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></span></div>
+            <h3>Evidence to the second</h3>
+            <p>Findings in the video are pinned to a timestamp with the exact quote or frame; caption and metadata findings quote the text. Each comes with a severity, a confidence and a concrete fix.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span></div>
+            <h3>Citations you can check</h3>
+            <p>A versioned library of rules written from official platform and advertising-standards pages, each dated. The AI cannot cite anything outside the library.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.5.2 3.6-1 6M14 13.1c0 2.4 0 4.9-.8 6.9M17.3 18c.3-1.3.7-3.3.7-6M2 12a10 10 0 0 1 18-6M2 16h.01M21.8 16c.2-2 .1-5.4 0-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .3-2M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span></div>
+            <h3>Copyright and provenance</h3>
+            <p>Reads other creators’ @handles, broadcaster, studio and label names and © notices in on-screen text, and the AI review checks sampled frames for logos and scorebugs. Finds YouTube look-alikes. Opt-in paid song ID and web image search, with a spending cap.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg></span><span class="tag">Agencies</span></div>
+            <h3>Cross-client repost catalogue</h3>
+            <p>Fingerprints every video you review. Catches your own reposts, and the same footage turning up under two different clients, even mirrored.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M3 7h18M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span></div>
+            <h3>Rights ledger</h3>
+            <p>Record {{c.w_licences}}, creator permissions, own channels and paid brand deals with proof. Matches are noted on every finding; expired and not-yet-started deals are flagged.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span></div>
+            <h3>Sponsorship disclosure check</h3>
+            <p>Checks each declared sponsor against the opening caption, rejects ‘not sponsored’ style wording, and flags #ad buried in hashtags.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4M12 11v10"/></svg></span></div>
+            <h3>One-click evidence pack</h3>
+            <p>The report, the original file’s SHA-256 fingerprint, every match, your {{c.w_licences}} and proofs, and a draft dispute letter in one zip.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17H7a5 5 0 0 1 0-10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></span></div>
+            <h3>Connected accounts</h3>
+            <p>Review posts you’ve already published through the official Instagram and YouTube APIs, cross-checked against your original file.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="tag">New</span></div>
             <h3>Insights</h3>
             <p>Review outcomes over time — verdicts, the most common kinds of finding, and results by platform, market and client. Built from outcomes only, never from your content.</p>
           </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <h3>Timestamped findings with fixes</h3>
-            <p>Each finding is pinned to the moment it happens, quotes the evidence (speech, caption or on-screen text) in the original script, and suggests a concrete edit.</p>
+          <article class="feature feature-wide">
+            <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+            <h3>Private by design</h3>
+            <p>Videos auto-delete after 72 hours by default or whenever you choose, and only a fingerprint is kept for repost matching. Speech, captions and on-screen text reach the AI as fenced-off data to review, with defences against instructions hidden in a video. Each agency or creator runs on its own dedicated instance.</p>
           </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M11 7.5h3.5a2 2 0 0 1 2 2V13"/></svg></span>
-            <h3>Repost &amp; duplicate-footage matching</h3>
-            <p>Video and audio fingerprints flag footage that already exists in your catalogue — including mirrored copies and the same clip under two different clients.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="use-cases" aria-labelledby="uses-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Who it’s for</p>
+          <h2 id="uses-title">Built for the people with the most to lose.</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card audience">
+            <span class="aicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a6 6 0 0 0-4-5.6"/></svg></span>
+            <div>
+              <h3>Independent creators</h3>
+              <p>Your channel is your business. Review every upload in the time it takes to write the caption.</p>
+              <ul class="ticks ticks-accent" role="list"><li>Check a caption in seconds before you post</li><li>Catch claims and missing disclosures</li><li>Flag reused clips and music to clear</li></ul>
+            </div>
           </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>
-            <h3>{{c.feat_ledger_title}}</h3>
-            <p>{{c.feat_ledger_body}}</p>
+          <article class="card audience">
+            <span class="aicon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>
+            <div>
+              <h3>Agencies and talent managers</h3>
+              <p>One mistake on one client’s channel is a call you don’t want to make.</p>
+              <ul class="ticks ticks-accent" role="list"><li>Brand briefs checked on every client video</li><li>Client labels, filters and insights by client</li><li>Cross-client footage matching and evidence packs</li></ul>
+            </div>
           </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4z"/><path d="M8 8V5h8v3"/><path d="M10 13h4"/></svg></span>
-            <h3>Appeal evidence packs</h3>
-            <p>One zip with the report, the file’s SHA-256, every match, the ledger records it relies on with their proof, and a draft dispute note.</p>
+          <article class="card audience">
+            <span class="aicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2H4v8l10 10 8-8z"/><circle cx="8" cy="6" r="1"/></svg></span>
+            <div>
+              <h3>Brands running influencer campaigns</h3>
+              <p>Regulators in India, the US and the UK hold advertisers responsible too.</p>
+              <ul class="ticks ticks-accent" role="list"><li>Per-sponsor, per-market disclosure checks</li><li>Your brief checked before the post goes live</li><li>A record that you checked</li></ul>
+            </div>
           </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H8l-3 3z"/><path d="M9 9h6"/></svg></span>
-            <h3>{{c.feat_lang_title}}</h3>
-            <p>{{c.feat_lang_body}}</p>
-          </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
-            <h3>Private by default</h3>
-            <p>Uploaded media is deleted after 72 hours by default; only fingerprints are kept for matching. Connected-account tokens are encrypted. Each agency or creator runs on its own dedicated instance.</p>
-          </article>
-          <article class="card feature">
-            <span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>
-            <h3>Optional deep lookups</h3>
-            <p>Music identification and web image search for stock, broadcast or film stills can be switched on when a signal calls for them. Off by default, with a monthly spend cap.</p>
+          <article class="card audience">
+            <span class="aicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span>
+            <div>
+              <h3>Finance and health creators</h3>
+              <p>The categories regulators are watching most closely.</p>
+              <ul class="ticks ticks-accent" role="list"><li>Flags ‘guaranteed’ returns and cure claims</li><li>{{c.aud_fin_p2}}</li><li>{{c.aud_fin_p3}}</li></ul>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <section class="section section-alt" id="creators" aria-labelledby="creators-title">
-      <div class="container split creators-split">
+      <div class="wrap split">
         <div>
-          <p class="kicker">For individual creators</p>
+          <p class="eyebrow">For individual creators</p>
           <h2 id="creators-title">Check your own videos before you hit Publish.</h2>
-          <p>Caegis has a creator workspace as well as an agency one. Run your Shorts, Reels and long-form uploads through the same checks agencies use, without a compliance team.</p>
-          <p><a class="btn btn-outline" href="{{prefix}}/pricing" data-track="cta_creators_pricing">See the creator plan</a></p>
+          <p class="sec-lead">Caegis has a creator workspace as well as an agency one. Run your Shorts, Reels and long-form uploads through the same checks agencies use, without a compliance team.</p>
+          <p class="creator-price"><span class="was"><span class="sr-only">Was </span><s>{{c.price_creator_was}}</s></span> <span class="amt">{{c.price_creator_amt}}</span> <span class="per">{{c.price_creator_per}}</span> <span class="badge badge-accent">Launch price</span></p>
+          <div class="btn-row"><a class="btn btn-secondary" href="{{prefix}}/pricing" data-track="cta_creators_pricing">See the creator plan</a></div>
         </div>
-        <ul class="checks" role="list">
+        <ul class="ticks ticks-lg panel" role="list">
           <li>Paste a caption for an instant disclosure check, with a corrected caption if a label is unclear</li>
           <li>Save a sponsor’s brief and check every deliverable against it</li>
           <li>Choose who you’re posting for — India, the US, the UK, or several</li>
           <li>One verdict before you post, with the reasons and the official rule behind each finding</li>
+          <li>Up to 30 video reviews a month on the creator plan</li>
         </ul>
       </div>
     </section>
 
-    <section class="section section-dark" id="built-for" aria-labelledby="built-title">
-      <div class="container split">
+    <section class="section region-band" id="built-for" aria-labelledby="built-title">
+      <div class="wrap split">
         <div>
-          <p class="kicker kicker-light">{{c.built_kicker}}</p>
+          <p class="eyebrow">{{c.built_kicker}}</p>
           <h2 id="built-title">{{c.built_title}}</h2>
-          <p>{{c.built_body}}</p>
-          <ul class="checks" role="list">
+          <p class="sec-lead">{{c.built_body}}</p>
+          <ul class="ticks" role="list">
             <li>{{c.built_li1}}</li>
             <li>{{c.built_li2}}</li>
             <li>{{c.built_li3}}</li>
             <li>{{c.built_li4}}</li>
           </ul>
         </div>
-        <div class="region-cards">
-          <article class="region">
-            <p class="region-flag" aria-hidden="true">IN</p>
-            <h3>India</h3>
-            <p>{{c.market_in_p}}</p>
-            <span class="{{c.market_in_class}}">{{c.market_in_badge}}</span>
+        <div class="markets">
+          <article class="market">
+            <p class="market-code" aria-hidden="true">IN</p>
+            <div><h3>India</h3><p>{{c.market_in_p}}</p><span class="badge badge-success">{{c.market_in_badge}}</span></div>
           </article>
-          <article class="region">
-            <p class="region-flag" aria-hidden="true">US</p>
-            <h3>United States</h3>
-            <p>{{c.market_us_p}}</p>
-            <span class="{{c.market_us_class}}">{{c.market_us_badge}}</span>
+          <article class="market">
+            <p class="market-code" aria-hidden="true">US</p>
+            <div><h3>United States</h3><p>{{c.market_us_p}}</p><span class="badge badge-success">{{c.market_us_badge}}</span></div>
           </article>
-          <article class="region">
-            <p class="region-flag" aria-hidden="true">UK</p>
-            <h3>United Kingdom</h3>
-            <p>{{c.market_uk_p}}</p>
-            <span class="{{c.market_uk_class}}">{{c.market_uk_badge}}</span>
+          <article class="market">
+            <p class="market-code" aria-hidden="true">UK</p>
+            <div><h3>United Kingdom</h3><p>{{c.market_uk_p}}</p><span class="badge badge-success">{{c.market_uk_badge}}</span></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="compare" aria-labelledby="compare-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Caegis vs. manual review</p>
+    <section class="section section-alt" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Caegis vs. manual review</p>
           <h2 id="compare-title">Keep your reviewers. Give them a first pass they can trust.</h2>
         </div>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
@@ -274,67 +386,83 @@
               <tr><th scope="col">What gets checked</th><th scope="col">Manual review</th><th scope="col">With Caegis</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Every second of speech</th><td>Spot-checked, depends on the reviewer</td><td>{{c.compare_speech}}</td></tr>
-              <tr><th scope="row">On-screen text, handles, logos</th><td>Easy to miss in fast edits</td><td>Read from scene-aware key frames</td></tr>
-              <tr><th scope="row">Sponsorship disclosure</th><td>Checked against memory of the rules</td><td>{{c.compare_disclosure}}</td></tr>
-              <tr><th scope="row">Community-guidelines wording</th><td>Hard to watch every second of speech, captions and on-screen text</td><td>Flagged in speech, on-screen text, captions and hashtags, with a timestamp, a suggested fix and a link to the official policy</td></tr>
-              <tr><th scope="row">The sponsor’s brief</th><td>Re-read before every post, if there’s time</td><td>Required lines, hashtags, mentions and restricted wording checked in the caption, speech and on-screen text</td></tr>
-              <tr><th scope="row">Same footage used for another client</th><td>Practically impossible to track</td><td>Fingerprint match across your whole catalogue</td></tr>
-              <tr><th scope="row">{{c.compare_licences_th}}</th><td>Scattered across email and drives</td><td>Rights ledger, linked to findings</td></tr>
-              <tr><th scope="row">Proof when a claim or strike lands</th><td>Assembled after the fact</td><td>Evidence pack generated per review</td></tr>
-              <tr><th scope="row">Judgement calls (satire, context, intent)</th><td>Your team</td><td>Still your team — Caegis flags, people decide</td></tr>
+              <tr><th scope="row">Every second of speech</th><td data-label="Manual review">Spot-checked, depends on the reviewer</td><td data-label="With Caegis">{{c.compare_speech}}</td></tr>
+              <tr><th scope="row">On-screen text, handles, logos</th><td data-label="Manual review">Easy to miss in fast edits</td><td data-label="With Caegis">Read from scene-aware key frames</td></tr>
+              <tr><th scope="row">Sponsorship disclosure</th><td data-label="Manual review">Checked against memory of the rules</td><td data-label="With Caegis">{{c.compare_disclosure}}</td></tr>
+              <tr><th scope="row">Community-guidelines wording</th><td data-label="Manual review">Hard to watch every second of speech, captions and on-screen text</td><td data-label="With Caegis">Flagged in speech, on-screen text, captions and hashtags, with a timestamp, a suggested fix and a link to the official policy</td></tr>
+              <tr><th scope="row">The sponsor’s brief</th><td data-label="Manual review">Re-read before every post, if there’s time</td><td data-label="With Caegis">Required lines, hashtags, mentions and restricted wording checked in the caption, speech and on-screen text</td></tr>
+              <tr><th scope="row">Same footage used for another client</th><td data-label="Manual review">Practically impossible to track</td><td data-label="With Caegis">Fingerprint match across your whole catalogue</td></tr>
+              <tr><th scope="row">{{c.compare_licences_th}}</th><td data-label="Manual review">Scattered across email and drives</td><td data-label="With Caegis">Rights ledger, linked to findings</td></tr>
+              <tr><th scope="row">Proof when a claim or strike lands</th><td data-label="Manual review">Assembled after the fact</td><td data-label="With Caegis">Evidence pack generated per review</td></tr>
+              <tr><th scope="row">Judgement calls (satire, context, intent)</th><td data-label="Manual review">Your team</td><td data-label="With Caegis">Still your team — Caegis flags, people decide</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="examples" aria-labelledby="examples-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">What it catches</p>
-          <h2 id="examples-title">Three illustrative scenarios</h2>
-          <p>These are made-up examples to show the kind of output you get — not customer stories.</p>
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">Plans for individual creators and agencies.</h2>
+          <p class="sec-lead">{{c.pricing_lead}}</p>
         </div>
-        <div class="card-grid cols-3">
-          <article class="card scenario">
-            <p class="scn-who">Fitness creator, paid shake deal</p>
-            <p><strong>Risk:</strong> #ad is the 14th hashtag at the end of the caption. {{c.scn_buried}}</p>
-            <p class="scn-fix"><strong>Caegis:</strong> Flagged high — “Paid agreement with FitFuel: opening disclosure needs review.” Fix: start the caption with “Ad:”.</p>
+        <div class="price-summary">
+          <article class="pcard pcard-accent">
+            <p class="pcard-badge">Launch price</p>
+            <h3>Individual Creator</h3>
+            <p class="pcard-price"><span class="was"><span class="sr-only">Was </span><s>{{c.price_creator_was}}</s></span> <span class="amt">{{c.price_creator_amt}}</span> <span class="per">{{c.price_creator_per}}</span></p>
+            <p class="pcard-desc">Your own videos, checked before they go live. Up to 30 video reviews a month.</p>
+            <a class="btn btn-secondary btn-block" href="{{prefix}}/demo?plan=creator" data-track="cta_home_price_creator">Talk to us</a>
           </article>
-          <article class="card scenario">
-            <p class="scn-who">Agency managing 12 creators</p>
-            <p><strong>Risk:</strong> The same stock transition clip goes out on two clients’ channels in one week — one copy unlicensed.</p>
-            <p class="scn-fix"><strong>Caegis:</strong> “Footage also appears under Client B”, with both timestamps, before the second post.</p>
+          <article class="pcard pcard-accent">
+            <p class="pcard-badge">Agencies start here</p>
+            <h3>Design-partner pilot</h3>
+            <p class="pcard-price"><span class="amt">{{c.price_pilot_amt}}</span> <span class="per">{{c.price_pilot_per}}</span></p>
+            <p class="pcard-desc">A dedicated instance, all features and hands-on onboarding of your first creators.</p>
+            <a class="btn btn-primary btn-block" href="{{prefix}}/demo?plan=pilot" data-track="cta_home_price_pilot">Book a pilot</a>
           </article>
-          <article class="card scenario">
-            <p class="scn-who">Cricket edits page</p>
-            <p><strong>Risk:</strong> Highlights with a broadcaster’s scorebug visible from 0:12 to 0:41.</p>
-            <p class="scn-fix"><strong>Caegis:</strong> {{c.scn_licence_fix}}</p>
+          <article class="pcard">
+            <h3>Agency Starter</h3>
+            <p class="pcard-price"><span class="amt">{{c.price_starter_amt}}</span> <span class="per">{{c.price_starter_per}}</span></p>
+            <p class="pcard-desc">Up to ~300 video reviews a month, with repost matching across clients.</p>
+            <a class="btn btn-secondary btn-block" href="{{prefix}}/demo?plan=starter" data-track="cta_home_price_starter">Talk to us</a>
+          </article>
+          <article class="pcard">
+            <h3>Agency Pro</h3>
+            <p class="pcard-price"><span class="amt">{{c.price_pro_amt}}</span> <span class="per">{{c.price_pro_per}}</span></p>
+            <p class="pcard-desc">Up to ~1,000 video reviews a month, the rights ledger and evidence packs.</p>
+            <a class="btn btn-secondary btn-block" href="{{prefix}}/demo?plan=pro" data-track="cta_home_price_pro">Talk to us</a>
+          </article>
+          <article class="pcard">
+            <h3>Enterprise &amp; brands</h3>
+            <p class="pcard-price"><span class="amt">{{c.price_ent_amt}}</span> <span class="per">{{c.price_ent_per}}</span></p>
+            <p class="pcard-desc">For networks, MCNs and in-house brand teams. Volume and SLA to match your roster.</p>
+            <a class="btn btn-secondary btn-block" href="{{prefix}}/demo?plan=enterprise" data-track="cta_home_price_enterprise">Contact us</a>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="honest" aria-labelledby="honest-title">
-      <div class="container narrow">
-        <div class="callout">
-          <h2 id="honest-title">What Caegis won’t promise</h2>
-          <p>No tool can make a channel “ban-proof”. Platforms decide, their automated systems make mistakes, and rights-holders can claim content at any time. Caegis catches the problems it can see before you post, shows the evidence and cites the official rule, so your team decides with its eyes open. The risk indicator is a heuristic, not a probability, and the verdict never says a video is safe or approved — “No issues found by these checks” means exactly that. Caegis can’t see whether a platform’s paid-partnership setting is switched on, and how long an on-screen label stays readable still needs a human eye. Nothing here is legal advice.</p>
-        </div>
+        <p class="price-more"><a class="link-arrow" href="{{prefix}}/pricing" data-track="cta_home_full_pricing">See full pricing, what each plan includes and pricing FAQs <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
     </section>
 
     <section class="section section-alt" id="faq" aria-labelledby="faq-title">
-      <div class="container narrow">
-        <div class="section-head">
-          <p class="kicker">FAQ</p>
-          <h2 id="faq-title">Questions agencies ask us</h2>
+      <div class="wrap split-faq">
+        <div class="faq-side">
+          <div class="sec-head">
+            <p class="eyebrow">Straight answers</p>
+            <h2 id="faq-title">No ‘ban-proof’ promises. Just fewer surprises.</h2>
+          </div>
+          <div class="panel honest" id="honest">
+            <h3>What Caegis won’t promise</h3>
+            <p>No tool can make a channel “ban-proof”. Platforms decide, their automated systems make mistakes, and rights-holders can claim content at any time. Caegis catches the problems it can see before you post, shows the evidence and cites the official rule, so your team decides with its eyes open.</p>
+            <p>The risk indicator is a heuristic, not a probability, and the verdict never says a video is safe or approved — “No issues found by these checks” means exactly that. Caegis can’t see whether a platform’s paid-partnership setting is switched on, and how long an on-screen label stays readable still needs a human eye. Nothing here is legal advice.</p>
+          </div>
         </div>
         <div class="faq">
           <details>
-            <summary>Can you guarantee my creators won’t get a strike or ban?</summary>
-            <p>No, and nobody honestly can. We catch what is visible in the video, caption and metadata before posting, and give you evidence and citations. Final decisions sit with the platforms — and with your team.</p>
+            <summary>Can you guarantee my channel won’t be struck or banned?</summary>
+            <p>No, and nobody honestly can. Platforms decide, their systems make mistakes, and rights-holders can claim content at any time. We catch the problems we can see before you post, show the evidence and cite the official rule, so you decide with your eyes open.</p>
           </details>
           <details>
             <summary>Does this replace YouTube’s own Checks?</summary>
@@ -345,10 +473,6 @@
             <p>The ones you choose. Each review has one or more audience markets — India, the US or the UK — and disclosure wording is checked against that market’s regulator guidance as well as YouTube and Instagram policy. Caegis doesn’t decide which country’s rules legally apply to you.</p>
           </details>
           <details>
-            <summary>Do you support TikTok?</summary>
-            <p>Not yet. Caegis checks YouTube Shorts, YouTube long-form videos and Instagram Reels.</p>
-          </details>
-          <details>
             <summary>Where do the policy citations come from?</summary>
             <p>{{c.faq_citations}}</p>
           </details>
@@ -357,14 +481,18 @@
             <p>No. They are risk flags, not a clearance and not legal advice, and they are not a guarantee that a platform will leave the video up. Caegis looks for wording in speech, on-screen text, the caption and hashtags — for example dangerous acts, hate or harassment, misinformation, regulated goods, scams and get-rich-quick or guaranteed-return claims, swearing that can limit ads, and copyright red flags — and each flag includes a timestamp, a suggested fix and a link to the official policy. It does not classify imagery yet, so a weapon or nudity on screen is only flagged if the words mention it.</p>
           </details>
           <details>
-            <summary>Do you scrape or download our posts?</summary>
-            <p>No. You upload a file, or connect your own accounts through the official Instagram and YouTube APIs. YouTube’s API terms don’t allow downloading videos, so for YouTube you attach your own copy and we cross-check it against the title, description and captions.</p>
+            <summary>Do you scrape or download my posts?</summary>
+            <p>No. You upload a file, or connect your own account through the official Instagram and YouTube APIs. YouTube’s API terms don’t allow downloading videos, so for YouTube you attach your own copy and we cross-check it against the title, description and captions.</p>
           </details>
           <details>
-            <summary>What happens to our videos?</summary>
-            <p>Uploaded media is deleted automatically after 72 hours by default, and you can delete it sooner. Large files are converted to a working copy with location metadata stripped. Only fingerprints are kept for repost matching, and you control how long.</p>
+            <summary>What happens to my video?</summary>
+            <p>It is deleted automatically after 72 hours by default, and you can delete it any time. Large files are turned into a 1080p working copy with location metadata stripped. Only a fingerprint is kept for repost matching, and you control how long.</p>
           </details>
 {{c.faq_extra}}
+          <details>
+            <summary>Do you support TikTok?</summary>
+            <p>Not yet. Caegis checks YouTube Shorts, YouTube long-form videos and Instagram Reels.</p>
+          </details>
           <details>
             <summary>How does a pilot work?</summary>
             <p>We set up a dedicated Caegis instance for your agency, onboard a handful of your creators, and run real pre-publish reviews for 30 days. You tell us what was useful and what was noise. See <a href="{{prefix}}/pricing">pricing</a> for pilot terms.</p>
@@ -377,12 +505,45 @@
       </div>
     </section>
 
-    <section class="cta-band" aria-labelledby="cta-title">
-      <div class="container cta-inner">
-        <div>
-          <h2 id="cta-title">Run your next 30 days of uploads through Caegis.</h2>
-          <p>{{c.cta_band_p}}</p>
+    <section class="section lead-band" aria-labelledby="lm-title">
+      <div class="wrap">
+        <div class="lm">
+          <div>
+            <p class="eyebrow">{{c.checklist_kicker}}</p>
+            <h2 id="lm-title">The 2026 Influencer Disclosure Checklist.</h2>
+            <p>{{c.checklist_lead}}</p>
+          </div>
+          <div class="lm-cta">
+            <a class="btn btn-secondary btn-lg" href="{{prefix}}/checklist" data-track="cta_home_checklist">Get the free checklist</a>
+            <p class="small t3">Free PDF, two pages. Not legal advice.</p>
+          </div>
         </div>
-        <a class="btn btn-primary btn-lg" href="{{prefix}}/demo" data-track="cta_band_pilot">Book a pilot</a>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="cta-title">
+      <div class="wrap narrow center">
+        <h2 id="cta-title">Your next upload is the one that counts.</h2>
+        <p class="sec-lead">Review it first. Most fixes take ten seconds; most appeals take weeks. {{c.cta_band_p}}</p>
+        <div class="btn-row btn-row-center">
+          <a class="btn btn-primary btn-lg" href="{{prefix}}/demo" data-track="cta_band_pilot">Book a pilot <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-secondary btn-lg" href="{{prefix}}/pricing" data-track="cta_band_pricing">See pricing</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources" id="sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <h2 id="sources-title">Sources</h2>
+        <ol class="sources-list" role="list">
+          <li><span class="src-n">1.</span> <a href="https://torrentfreak.com/youtube-processed-2-5-billion-content-id-copyright-claims-in-2025/" rel="noopener" target="_blank">TorrentFreak: YouTube processed 2.5 billion Content ID claims in 2025 (YouTube Copyright Transparency Report)</a></li>
+          <li><span class="src-n">2.</span> <a href="https://support.google.com/youtube/answer/2814000" rel="noopener" target="_blank">YouTube Help: Understand copyright strikes</a></li>
+          <li><span class="src-n">3.</span> <a href="https://www.searchenginejournal.com/youtube-targets-mass-produced-content-in-monetization-update/550337/" rel="noopener" target="_blank">Search Engine Journal: YouTube’s July 2025 ‘inauthentic content’ monetization update</a></li>
+          <li><span class="src-n">4.</span> <a href="https://san.com/cc/meta-targets-spam-removes-10-million-facebook-impersonator-profiles/" rel="noopener" target="_blank">Straight Arrow News: Meta’s July 2025 crackdown on unoriginal Facebook content</a></li>
+          <li><span class="src-n">5.</span> <a href="https://tubefilter.com/2019/07/31/instagram-purges-meme-accounts-millions-followers/" rel="noopener" target="_blank">Tubefilter: Instagram permanently suspends roughly 30 meme accounts (July 2019)</a></li>
+          <li><span class="src-n">6.</span> <a href="https://www.dexerto.com/youtube/tech-youtuber-irate-as-ai-wrongfully-terminates-account-with-350k-subscribers-3278848/" rel="noopener" target="_blank">Dexerto: tech YouTuber’s 350K-subscriber channel terminated by automated systems (Nov 2025)</a></li>
+{{c.sources_region}}
+        </ol>
+        <p class="sources-note">Case summaries are drawn from public reporting linked above; outcomes may have changed since publication. “What a review checks for” describes the checks the product runs today, not a claim about how any platform would have ruled. Scenarios in “The ten-second fix” and the example report are illustrative, not real accounts.</p>
       </div>
     </section>
