@@ -12,13 +12,13 @@ ports 80/443 for several other sites. The Caegis site block is folded into it:
 | Static site | `/opt/caegis/site/public` | Built on the server by `build.py` (atomic directory swap) |
 | Lead API | `docker compose -f deploy/docker-compose.hostcaddy.yml` → `127.0.0.1:8096` | SQLite + CSV in the `caegis_leads` volume, optional email notification |
 | Lead API secrets | `/opt/caegis/site/deploy/.env` (mode 600) | Never in git, never rsynced |
-| CreatorShield app (optional) | `deploy/creatorshield.hostcaddy.yml` → `127.0.0.1:8097` / `:8098` | Step 7 |
+| CreatorShield app | `/opt/caegis/creatorshield` + `deploy/creatorshield.hostcaddy.yml` → `127.0.0.1:8097` / `:8098` | Step 7; secrets in `/opt/caegis/secrets` |
 
 | Hostname | Served by |
 |---|---|
 | `caegis.club` | Host Caddy → `public/`; `/api/*` → lead API |
 | `www.caegis.club` | 301 → `https://caegis.club` |
-| `app.caegis.club` | Placeholder text until step 7 |
+| `app.caegis.club` | Host Caddy → CreatorShield app (login on every request), live since 2026-11-30 |
 | `trycaegis.com`, `www.trycaegis.com` | 301 → `https://caegis.club` (outreach sending domain) |
 
 Placeholders used below: `DEPLOY_HOST` is your SSH target (`export DEPLOY_HOST=root@<vps-ip>`, key in `~/.ssh/config`),
@@ -138,7 +138,7 @@ The site ships with **no analytics**. To enable a self-hosted, cookieless tool (
 No `docker compose` command is involved. `assets/js/main.js` already sends events (`cta_*`, `lead_submit`) through
 `window.caegisTrack` once a tool is loaded.
 
-## 7. Connect app.caegis.club to the CreatorShield app (when ready)
+## 7. Connect app.caegis.club to the CreatorShield app
 
 Uses the app repo's `compose.pilot.yml` (one agency per installation) with `deploy/creatorshield.hostcaddy.yml`, which
 disables the repo's own gateway (the host Caddy owns 80/443) and publishes `api` on `127.0.0.1:8097` and `frontend` on
@@ -160,8 +160,12 @@ docker compose -p caegis_app --env-file /opt/caegis/secrets/app.compose.env \
 curl -sI http://127.0.0.1:8098 | head -1        # frontend answers on loopback
 ```
 
-Then, in your working copy, edit `deploy/Caddyfile.host`: in the `app.caegis.club` block delete the `respond` line and
-uncomment the proxy block; rsync (README step 2) and run `bash /opt/caegis/site/deploy/install-caddy-site.sh`.
+`deploy/Caddyfile.host` proxies `app.caegis.club` to those ports (done on 2026-11-30); after changing that block,
+rsync (README step 2) and run `bash /opt/caegis/site/deploy/install-caddy-site.sh`.
+
+Update the app with the same compose command after `git -C /opt/caegis/creatorshield fetch && git -C /opt/caegis/creatorshield checkout origin/main`
+(the API applies migrations on start). Back up first: `docker exec caegis_app-postgres-1 pg_dump -U creatorshield -d creatorshield -Fc`
+and the `caegis_app_media` volume.
 OAuth callbacks become `https://app.caegis.club/api/connections/<platform>/callback`.
 
 One `compose.pilot.yml` stack = one agency. For more pilot agencies, run one project per agency with a distinct `-p`

@@ -76,28 +76,42 @@ www.caegis.club {
 	redir https://caegis.club{uri} permanent
 }
 
-# app.caegis.club — the CreatorShield app (agency pilot instance).
-# DEFAULT: placeholder until the app stack runs with deploy/creatorshield.hostcaddy.yml (DEPLOY.md, step 7).
-# To switch to the real app: delete the `respond` line, uncomment the block below, then run deploy/install-caddy-site.sh.
+# app.caegis.club — the CreatorShield app (agency pilot instance), live since 2026-11-30.
+# The app stack runs from /opt/caegis/creatorshield with deploy/creatorshield.hostcaddy.yml (DEPLOY.md, step 7):
+# API on 127.0.0.1:8097, frontend on 127.0.0.1:8098. Every request (pages, API, downloads) passes the API login first.
 app.caegis.club {
 	tls {$ACME_EMAIL}
-	import caegis_security_headers
-	header X-Robots-Tag "noindex, nofollow"
-	respond "Caegis app — private pilot access only. Request access at https://caegis.club/demo" 200
 
-	# forward_auth 127.0.0.1:8097 {
-	# 	uri /auth/verify
-	# }
-	# @csapi path /api/* /auth/*
-	# handle @csapi {
-	# 	request_body {
-	# 		max_size 5GB
-	# 	}
-	# 	reverse_proxy 127.0.0.1:8097
-	# }
-	# handle {
-	# 	reverse_proxy 127.0.0.1:8098
-	# }
+	# Keep in step with MAX_UPLOAD_MB in the app's environment file (+1 MB for form fields).
+	request_body {
+		max_size 5121MB
+	}
+
+	forward_auth 127.0.0.1:8097 {
+		uri /auth/verify
+	}
+
+	# Same headers as the app's own gateway (creatorshield deploy/Caddyfile). "?" keeps a value the API sets itself
+	# (the report's strict CSP). Next.js inlines its bootstrap scripts, so script-src needs 'unsafe-inline'.
+	header {
+		defer
+		Strict-Transport-Security "max-age=31536000"
+		X-Robots-Tag "noindex, nofollow"
+		?X-Content-Type-Options "nosniff"
+		?Referrer-Policy "same-origin"
+		?X-Frame-Options "DENY"
+		?Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		?Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+	}
+
+	@csapi path /api/* /auth/*
+	handle @csapi {
+		reverse_proxy 127.0.0.1:8097
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8098
+	}
 }
 
 # Outreach sending domain: send any web visitor to the main site.
