@@ -56,12 +56,16 @@ _SRC_US = [
      "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking"),
     (8, "YouTube Help: Paid product placements, sponsorships and endorsements",
      "https://support.google.com/youtube/answer/154670"),
+    (9, "FTC: FTC Warns Two Trade Associations and a Dozen Influencers About Social Media Posts (15 Nov 2023)",
+     "https://www.ftc.gov/news-events/news/press-releases/2023/11/ftc-warns-two-trade-associations-dozen-influencers-about-social-media-posts-promoting-consumption"),
 ]
 _SRC_UK = [
     (7, "ASA: Recognising ads — social media",
      "https://www.asa.org.uk/advice-online/recognising-ads-social-media.html"),
     (8, "CMA: Social media endorsements — guide for influencers and brands",
      "https://www.gov.uk/government/publications/social-media-endorsements-guide-for-influencers-and-brands"),
+    (9, "ASA: Influencer Ad Disclosure on Social Media — Instagram and TikTok Report (May 2025)",
+     "https://www.asa.org.uk/news/influencer-ad-disclosure-on-social-media-instagram-and-tiktok-report-2024.html"),
 ]
 _SRC_IN = [
     (7, "afaqs: ASCI Annual Complaints Report 2024-25",
@@ -81,8 +85,7 @@ def _sources(entries: list[tuple[int, str, str]]) -> dict[str, str]:
     by_n = {n: (label, url) for n, label, url in entries}
     return {
         "sources_region": "\n".join(_source_li(n, label, url) for n, label, url in entries),
-        "ref7": _ref(7, *by_n[7]),
-        "ref8": _ref(8, *by_n[8]),
+        **{f"ref{n}": _ref(n, *by_n[n]) for n in by_n},
     }
 
 
@@ -172,11 +175,11 @@ def _us() -> dict[str, str]:
         "feat_markets": "Choose one or more audience markets — India, the US or the UK. Each adds that market’s advisory guidance — India’s Department of Consumer Affairs, the FTC, or the ASA, CAP and CMA — and its view of which labels are clear, cited to official pages. Advisory, not legal advice.",
         "aud_fin_p2": "Health-claims and earnings guidance from the FTC pack",
         "aud_fin_p3": "Each finding cited to the official rule",
-        # Stats 3 and 4 (1–2 are global); their sources are [7] and [8] in _SRC_US / _SRC_UK / _SRC_IN
-        "stat3_v": "Clear &amp; conspicuous",
-        "stat3_p": "The FTC Endorsement Guides require a clear, conspicuous disclosure whenever a creator has a material connection to a brand.",
-        "stat4_v": "Brand safety",
-        "stat4_p": "A missing #ad label, a policy strike or reused footage can put a brand campaign — and every creator on it — at risk before anyone on the team sees the post.",
+        # Stats 3 and 4 (1–2 are global). US/UK cite [9]; India cites [7] and [8] (see copy_for).
+        "stat3_v": "$50,120",
+        "stat3_p": "per violation: the civil penalty the FTC told influencers they could face for future failures to disclose a paid relationship.",
+        "stat4_v": "12",
+        "stat4_p": "health influencers, plus two trade groups, got FTC warning letters in one day over unclear or missing paid-post disclosures.",
         # Why it matters: automated-enforcement card
         "problem_enforcement": "Platform systems match pixels and audio. They don’t read your license email, your intent or your fair-use argument.",
         # How it works
@@ -262,10 +265,10 @@ def _uk(base: dict[str, str]) -> dict[str, str]:
         "w_licences": "licences",
         "w_licence": "licence",
         "aud_fin_p2": "Filters and before-and-after guidance from the UK pack",
-        "stat3_v": "Obviously identifiable",
-        "stat3_p": "The ASA/CAP Code requires advertising, including influencer posts, to be obviously identifiable as advertising.",
-        "stat4_v": "CMA guidance",
-        "stat4_p": "The CMA can take enforcement action where advertising is not obviously identifiable as advertising, including hidden endorsements.",
+        "stat3_v": "34%",
+        "stat3_p": "of the influencer ads the ASA analysed carried no ad disclosure at all, across Instagram and TikTok.",
+        "stat4_v": "57%",
+        "stat4_p": "of those ads stuck to the ASA’s disclosure rules. The rest had no label, or wording that didn’t make the ad clear.",
         "problem_enforcement": "Platform systems match pixels and audio. They don’t read your licence email, your intent or your fair-dealing argument.",
         "how_rules": "Deterministic checks plus an AI review that can only cite a versioned rule library written from official YouTube, Instagram and Meta pages, plus a UK pack (ASA guidance on recognising ads, the ASA/CAP/CMA influencers’ guide, CAP Code section 2, CMA guidance for content creators, affiliate links, filters and before-and-after images, and age-restricted ads) that applies when the UK is one of the review’s audience markets. Community-guidelines risk flags are raised from speech, on-screen text, captions and hashtags. Uncited findings are discarded.",
         "built_kicker": "For UK agencies",
@@ -470,6 +473,7 @@ def copy_for(region: str) -> dict[str, str]:
     c.update(src)
     # Regulator card in "Why it matters": India cites the CCPA source [8]; the UK both ASA [7] and CMA [8]; US the FTC [7].
     c["shift3_refs"] = {"in": src["ref8"], "uk": src["ref7"] + src["ref8"]}.get(region, src["ref7"])
+    c["ref_s3"], c["ref_s4"] = (src["ref7"], src["ref8"]) if region == "in" else (src["ref9"], src["ref9"])
     return c
 
 

@@ -100,9 +100,9 @@ for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
 must_contain("in/index.html", "CarryMinati", "Baap of Chart", "₹50 lakh", "98%", "India (ASCI)", "English and हिंदी")
 must_contain("in/index.html", "₹5,999", "₹0–15,000", "₹25,000", "₹60,000", "from ₹1.5 lakh / month")
 for rel in ("index.html", "us/index.html"):
-    must_contain(rel, "$69", "$0–250", "$450", "$1,050", "from $2,700 / month", "US (FTC)", "Clear &amp; conspicuous")
-must_contain("uk/index.html", "£55", "£0–200", "£350", "£850", "from £2,200 / month", "Obviously identifiable",
-             "CMA guidance")
+    must_contain(rel, "$69", "$0–250", "$450", "$1,050", "from $2,700 / month", "US (FTC)", "$50,120", "FTC Warns Two Trade Associations")
+must_contain("uk/index.html", "£55", "£0–200", "£350", "£850", "from £2,200 / month", "34%", "57%",
+             "Influencer Ad Disclosure on Social Media")
 
 # Community-guidelines check, shipped in policy library 2026.11.26
 for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
