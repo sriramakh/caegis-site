@@ -10,6 +10,10 @@ adds drafts to sitemap.xml). Change it to `status: published` at publish time an
 Special sections:  "## FAQ" (### question + answer paragraphs -> <details> + FAQPage JSON-LD),
 "## Check posts before they go live" (CTA callout) and "## Sources" (small print list).
 A "1. [ ] ..." list becomes the copy-paste checklist. The first blockquote becomes the not-legal-advice note.
+
+The `path` decides the market: /in/blog/<slug> is an India article, /blog/<slug> a US and UK article (see
+MARKETS). Optional front matter: `kicker` (the line above the title), `breadcrumb` (short name in the
+breadcrumb, default: the slug in words), `about` (schema.org topics, separated by `;`).
 """
 import datetime as dt
 import html
@@ -23,6 +27,28 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "blog"
 OUT = ROOT / "src" / "blog"
 CTA_HEADING = "Check posts before they go live"
+
+# Per-market defaults. The CTA buttons keep the data-track names analytics already uses.
+MARKETS = {
+    "in": {
+        "lang": "en-IN", "home": "/in/", "blog": "/in/blog", "kicker": "India · ASCI &amp; CCPA",
+        "about": ["ASCI Guidelines for Influencer Advertising in Digital Media", "Influencer marketing disclosure in India"],
+        "checklist": ("/in/checklist", "Get the free India checklist"), "demo": "/in/demo",
+    },
+    "global": {
+        "lang": "en", "home": "/", "blog": "/blog", "kicker": "US &amp; UK · FTC, ASA &amp; CMA",
+        "about": ["Influencer marketing disclosure in the United States and the United Kingdom"],
+        "checklist": ("/checklist", "Get the free disclosure checklist"), "demo": "/demo",
+    },
+}
+
+
+def market_of(path: str) -> str:
+    if path.startswith("/in/blog/"):
+        return "in"
+    if path.startswith("/blog/"):
+        return "global"
+    raise SystemExit(f"path {path!r} must start with /in/blog/ (India) or /blog/ (US and UK)")
 
 
 def front_matter(text: str) -> tuple[dict, str]:
@@ -106,19 +132,23 @@ def render(path: Path) -> Path:
 
     site = "{{site_url}}"
     url = site + meta["path"]
+    mk = MARKETS[market_of(meta["path"])]
+    about = [a.strip() for a in meta["about"].split(";")] if meta.get("about") else mk["about"]
+    kicker = html.escape(meta["kicker"]) if meta.get("kicker") else mk["kicker"]
+    crumb = html.escape(meta.get("breadcrumb") or meta["slug"].replace("-", " ").capitalize())
     article_ld = {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": meta["h1"],
         "description": meta["meta_description"],
-        "inLanguage": "en-IN",
+        "inLanguage": mk["lang"],
         "datePublished": meta["date_published"],
         "dateModified": meta.get("date_reviewed", meta["date_published"]),
         "author": {"@type": "Person", "name": "Srirama", "worksFor": {"@type": "Organization", "name": "Caegis", "url": site + "/"}},
         "publisher": {"@type": "Organization", "name": "Caegis", "url": site + "/", "logo": {"@type": "ImageObject", "url": site + "/assets/img/logo-mark.png"}},
         "image": site + "/assets/img/og-image.png",
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
-        "about": ["ASCI Guidelines for Influencer Advertising in Digital Media", "Influencer marketing disclosure in India"],
+        "about": about,
     }
     faq_ld = {
         "@context": "https://schema.org",
@@ -131,8 +161,8 @@ def render(path: Path) -> Path:
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Caegis", "item": site + "/in/"},
-            {"@type": "ListItem", "position": 2, "name": "Blog", "item": site + "/in/blog"},
+            {"@type": "ListItem", "position": 1, "name": "Caegis", "item": site + mk["home"]},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": site + mk["blog"]},
             {"@type": "ListItem", "position": 3, "name": meta["h1"], "item": url},
         ],
     }
@@ -154,6 +184,8 @@ def render(path: Path) -> Path:
         "priority": "0.7",
         "body_class": "page-blog page-post",
         "draft": meta.get("status", "draft") != "published",
+        "h1": meta["h1"],
+        "date_published": meta["date_published"],
     }
     out = f"""<!--meta {json.dumps(page_meta, ensure_ascii=False)} -->
 <!--head
@@ -161,8 +193,8 @@ def render(path: Path) -> Path:
 -->
     <article class="section post" aria-labelledby="post-title">
       <div class="container prose">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/in/blog">Blog</a> <span aria-hidden="true">›</span> <span>ASCI checklist</span></nav>
-        <p class="kicker">India · ASCI &amp; CCPA</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{mk["blog"]}">Blog</a> <span aria-hidden="true">›</span> <span>{crumb}</span></nav>
+        <p class="kicker">{kicker}</p>
         <h1 id="post-title">{html.escape(meta["h1"])}</h1>
         <p class="lead post-lead">{html.escape(meta["lead"])}</p>
         <p class="post-meta">By <strong>{html.escape(meta["author"])}</strong> · Last reviewed <time datetime="{reviewed.isoformat()}">{reviewed_h}</time> · {minutes} min read</p>
@@ -179,7 +211,7 @@ def render(path: Path) -> Path:
         <div class="callout post-cta">
           <h2 id="cta">{CTA_HEADING}</h2>
           {cta_html}
-          <p class="post-cta-actions"><a class="btn btn-primary" href="/in/checklist" data-track="cta_blog_checklist">Get the free India checklist</a> <a class="btn btn-outline" href="/in/demo" data-track="cta_blog_demo">Book a demo or pilot</a></p>
+          <p class="post-cta-actions"><a class="btn btn-primary" href="{mk["checklist"][0]}" data-track="cta_blog_checklist">{mk["checklist"][1]}</a> <a class="btn btn-outline" href="{mk["demo"]}" data-track="cta_blog_demo">Book a demo or pilot</a></p>
         </div>
         <h2 id="faq">FAQ</h2>
         <div class="faq post-faq">

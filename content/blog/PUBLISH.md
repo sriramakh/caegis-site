@@ -1,6 +1,6 @@
 # Publishing "ASCI influencer guidelines checklist" (blog article 1)
 
-**Status (25 Nov 2026, ~11:00 IST): PUBLISHED live**, originally at https://caegis.club/blog/asci-influencer-guidelines-checklist. **28 Nov 2026:** moved to https://caegis.club/in/blog/asci-influencer-guidelines-checklist (India-only content; the Caddy configs 308-redirect /blog/* to /in/blog/*). India checklist PDF updated in the same deploy.
+**Status (25 Nov 2026, ~11:00 IST): PUBLISHED live**, originally at https://caegis.club/blog/asci-influencer-guidelines-checklist. **28 Nov 2026:** moved to https://caegis.club/in/blog/asci-influencer-guidelines-checklist (India-only content; since 1 Dec 2026 the Caddy configs 308-redirect only this article's old /blog URL, and /blog while there is no US/UK index, to /in/blog). India checklist PDF updated in the same deploy.
 
 ## How staging works
 
@@ -81,3 +81,20 @@ Copies of the sources used are in `/workspace/research/blog-asci/` (box only).
 - Endorsements Know-hows PDF: consumeraffairs.nic.in refused TLS from the box; the text was verified from the Wayback
   Machine copy (snapshot 9 Feb 2025) and the PIB releases of 20 Jan and 6 Mar 2023. The article links the official URL.
 - CCPA 2022 guidelines: paragraph numbers not verified, so the article describes the rules and cites the PIB release.
+
+## US and UK articles (from 1 Dec 2026)
+
+An article's market follows its `path`: `/in/blog/<slug>` is India, `/blog/<slug>` is US and UK. For article 2:
+
+1. Put the Markdown in `content/blog/instagram-paid-partnership-label-us-uk.md` with
+   `path: /blog/instagram-paid-partnership-label-us-uk` and the usual front matter (`slug`, `status`, `meta_title`,
+   `meta_description`, `h1`, `lead`, `author`, `date_published`, `date_reviewed`). Optional: `kicker` (default
+   "US & UK · FTC, ASA & CMA"), `breadcrumb`, `about` (`;`-separated).
+2. `python scripts/render_blog.py` (needs the `markdown` package). The page links to `/checklist` and `/demo`, uses
+   `inLanguage: en`, and must not mention India-only content: `build.py` fails the build if it does.
+3. Build. `build.py` writes the page at `/blog/<slug>/` with `hreflang` en-US, en-GB and x-default (all pointing at
+   the same URL), adds it and a generated `/blog` index to `sitemap.xml`, and the canonical is the `/blog/` URL.
+4. Deploy (README). No Caddy change is needed: Caddy serves `/blog/<slug>` as a file, and once `/blog/index.html`
+   exists, `/blog` stops redirecting to the India blog.
+5. Verify: `curl -sI https://caegis.club/blog/instagram-paid-partnership-label-us-uk | head -1` → 200, and
+   `curl -sI https://caegis.club/blog/asci-influencer-guidelines-checklist | head -3` → 308 to `/in/blog/…`.

@@ -5,12 +5,14 @@
 #
 # Environment (from /etc/caddy/caegis.env, loaded into the caddy service by a systemd drop-in — see DEPLOY.md):
 #   ACME_EMAIL        contact address for Let's Encrypt (required)
-#   ANALYTICS_ORIGIN  optional self-hosted analytics origin allowed by the CSP, e.g. https://stats.caegis.club
+#   ANALYTICS_ORIGIN  optional extra analytics origin for the CSP. Not needed for the self-hosted Umami below,
+#                     which both sites load first-party from /u/ (script-src and connect-src stay 'self').
 #
 # Upstreams on loopback:
 #   127.0.0.1:8096  lead API           (deploy/docker-compose.hostcaddy.yml)
 #   127.0.0.1:8097  CreatorShield API  (deploy/creatorshield.hostcaddy.yml, only once the app is enabled)
 #   127.0.0.1:8098  CreatorShield UI   (deploy/creatorshield.hostcaddy.yml, only once the app is enabled)
+#   127.0.0.1:3001  Umami analytics    (/opt/umami, shared with other sites on this server; dashboard on its own hosts)
 # Static files: /opt/caegis/site/public (rebuilt in place by build.py with an atomic directory swap).
 
 (caegis_security_headers) {
@@ -23,6 +25,16 @@
 		Cross-Origin-Opener-Policy "same-origin"
 		-Server
 	}
+}
+
+# Umami, first-party: /u/script.js and /u/api/send only. The dashboard is not reachable through these sites.
+(umami_proxy) {
+	uri strip_prefix /u
+	@umami path /script.js /api/send
+	handle @umami {
+		reverse_proxy 127.0.0.1:3001
+	}
+	respond 404
 }
 
 caegis.club {
@@ -48,13 +60,27 @@ caegis.club {
 		reverse_proxy 127.0.0.1:8096
 	}
 
+	handle /u/* {
+		request_body {
+			max_size 16KB
+		}
+		import umami_proxy
+	}
+
 	handle {
 		redir /index.html / 308
 		@html path_regexp html ^(/.+)\.html$
 		redir @html {re.html.1} 308
-		# The blog is India content and moved under /in/blog on 2026-11-28.
-		@oldblog path_regexp oldblog ^/blog(/.*)?$
-		redir @oldblog /in/blog{re.oldblog.1} 308
+		# India articles lived at /blog/<slug> until 2026-11-28 and now live at /in/blog/<slug>: only those old URLs
+		# redirect. US and UK articles live at /blog/<slug> and are served as files. /blog itself redirects to the
+		# India blog only while there is no US/UK blog index (build.py writes /blog once a US/UK post is published).
+		@oldinblog path_regexp oldinblog ^/blog/(asci-influencer-guidelines-checklist)/?$
+		redir @oldinblog /in/blog/{re.oldinblog.1} 308
+		@oldblogindex {
+			path /blog /blog/
+			not file /blog/index.html
+		}
+		redir @oldblogindex /in/blog 308
 		try_files {path} {path}.html {path}/index.html
 		header /assets/* Cache-Control "public, max-age=604800"
 		header ?Cache-Control "public, max-age=300"
@@ -87,7 +113,9 @@ app.caegis.club {
 		max_size 5121MB
 	}
 
-	forward_auth 127.0.0.1:8097 {
+	# Analytics (/u/) is public on both sites, so it skips the app login.
+	@needsauth not path /u/*
+	forward_auth @needsauth 127.0.0.1:8097 {
 		uri /auth/verify
 	}
 
@@ -105,6 +133,12 @@ app.caegis.club {
 		-Server
 	}
 
+	handle /u/* {
+		request_body {
+			max_size 16KB
+		}
+		import umami_proxy
+	}
 	@csapi path /api/* /auth/*
 	handle @csapi {
 		reverse_proxy 127.0.0.1:8097

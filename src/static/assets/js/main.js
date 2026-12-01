@@ -2,8 +2,20 @@
 (function () {
   "use strict";
 
-  // --- Analytics hook: forwards to self-hosted Plausible or Umami if loaded; otherwise a no-op.
+  // --- Analytics hook: forwards to self-hosted Umami (or Plausible) when its script is loaded; otherwise a no-op.
+  // Campaign tags in the current link (utm_source=email&utm_campaign=agency_in_dec) go with every event, so
+  // conversions can be broken down by campaign. Nothing is stored in the browser: no cookies, no storage.
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  function utm() {
+    var out = {};
+    try {
+      var q = new URLSearchParams(window.location.search);
+      UTM_KEYS.forEach(function (k) { var v = q.get(k); if (v) out[k] = v.slice(0, 100); });
+    } catch (e) { /* old browsers: no campaign tags */ }
+    return out;
+  }
   function track(name, props) {
+    props = Object.assign({ page: window.location.pathname }, utm(), props || {});
     try {
       if (typeof window.plausible === "function") window.plausible(name, props ? { props: props } : undefined);
       else if (window.umami && typeof window.umami.track === "function") window.umami.track(name, props);
@@ -18,9 +30,18 @@
     v = (v || "").trim();
     return v.length <= 254 && v.split("@")[0].length <= 64 && EMAIL_RE.test(v);
   }
+  // Clicks on [data-track] elements. Pricing buttons and checklist downloads also send one standard event each,
+  // so the dashboard has a single count for them whichever button was used (the button name goes in "cta").
+  function isPricingCta(name) { return /^cta_.*pric/.test(name); }
   document.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-track]");
-    if (el && el.getAttribute("data-track") !== "lead_submit") track(el.getAttribute("data-track"));
+    if (!el) return;
+    var name = el.getAttribute("data-track");
+    if (name === "lead_submit" || name === "checklist_submit") return;  // sent after the server accepts the form
+    if (isPricingCta(name)) track("pricing_cta_click", { cta: name });
+    else if (name === "checklist_download") track("checklist_download", { file: (el.getAttribute("href") || "").split("/").pop() });
+    else if (name === "nav_sign_in") track("app_sign_in_click", { cta: name });
+    else track(name);
   });
 
   // --- Mobile nav

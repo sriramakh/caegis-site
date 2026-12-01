@@ -91,7 +91,7 @@ Rollback: remove the `import /etc/caddy/caegis.caddy` line, `systemctl reload ca
 ## 4. Build and start
 
 ```sh
-cd /opt/caegis/site && SITE_URL=https://caegis.club python3 build.py
+cd /opt/caegis/site && set -a && . /opt/caegis/secrets/site-analytics.env && set +a && SITE_URL=https://caegis.club python3 build.py
 cd deploy && docker compose -f docker-compose.hostcaddy.yml up -d --build
 docker compose -f docker-compose.hostcaddy.yml logs --tail 20 lead-api
 ```
@@ -123,20 +123,27 @@ docker compose -f docker-compose.hostcaddy.yml exec lead-api python -c "import s
 docker compose -f docker-compose.hostcaddy.yml cp lead-api:/data/leads.csv ./leads.csv   # export (delete after use)
 ```
 
-## 6. Analytics (optional, privacy-friendly)
+## 6. Analytics (self-hosted Umami, cookieless)
 
-The site ships with **no analytics**. To enable a self-hosted, cookieless tool (and update the privacy policy first):
+Since 2026-12-01 caegis.club and app.caegis.club send page views and a few events to the **Umami** instance that
+already runs on this server for other sites (`/opt/umami`, `127.0.0.1:3001`; dashboard at analytics.thestorymama.club
+or analytics.shelfready.app, sites "Caegis site" and "Caegis app"). Umami sets no cookies and stores nothing in the
+browser, so no consent banner is needed; the privacy policy describes it.
 
-1. Run Plausible CE or Umami on the VPS, e.g. at `stats.caegis.club` (add `A stats <vps-ip>`, and a site block for it in
-   the host Caddy, e.g. `stats.caegis.club { reverse_proxy 127.0.0.1:<port> }`).
-2. Set `ANALYTICS_ORIGIN=https://stats.caegis.club` in `/etc/caddy/caegis.env`, then run
-   `bash /opt/caegis/site/deploy/install-caddy-site.sh` (validates and reloads) — this adds the origin to the CSP.
-3. Rebuild the site with the tag:
-   `cd /opt/caegis/site && SITE_URL=https://caegis.club ANALYTICS_PROVIDER=plausible ANALYTICS_SRC=https://stats.caegis.club/js/script.js python3 build.py`
-   (Umami: `ANALYTICS_PROVIDER=umami`, plus `ANALYTICS_SITE_ID`).
-
-No `docker compose` command is involved. `assets/js/main.js` already sends events (`cta_*`, `lead_submit`) through
-`window.caegisTrack` once a tool is loaded.
+- **First-party:** both sites load `/u/script.js` and post to `/u/api/send`. The host Caddy (`(umami_proxy)` in
+  `deploy/Caddyfile.host`) forwards only those two paths to Umami, so script-src and connect-src stay `'self'`,
+  `ANALYTICS_ORIGIN` stays empty, and the Umami dashboard is not reachable through caegis.club.
+- **Site build:** the website ID lives in `/opt/caegis/secrets/site-analytics.env`
+  (`ANALYTICS_PROVIDER=umami`, `ANALYTICS_SRC=/u/script.js`, `ANALYTICS_SITE_ID=<uuid>`, `ANALYTICS_DOMAIN=caegis.club`).
+  Build with it, or the pages ship without analytics:
+  `cd /opt/caegis/site && set -a && . /opt/caegis/secrets/site-analytics.env && set +a && SITE_URL=https://caegis.club python3 build.py`
+- **App:** `ANALYTICS_WEBSITE_ID` and `ANALYTICS_DOMAINS=app.caegis.club` in `/opt/caegis/secrets/app.env`.
+- **Events** (`assets/js/main.js`; every event carries `page` and any `utm_*` tags in the current link):
+  `lead_submit` (demo form accepted), `checklist_submit` (checklist form accepted), `checklist_download`,
+  `pricing_cta_click` (`cta` = which button), `app_sign_in_click` (the site's Sign in link), and the remaining
+  `cta_*` clicks by name. The app sends `app_sign_in` when a visit enters the app from outside it (the app's login is
+  the browser's own prompt, which pages cannot see). Umami's UTM report groups visits by `utm_source`/`utm_campaign`.
+- `data-domains` keeps local and staging builds from sending events.
 
 ## 7. Connect app.caegis.club to the CreatorShield app
 

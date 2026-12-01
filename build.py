@@ -11,11 +11,15 @@ region (default / US-style at the root, plus /in/, /us/ and /uk/).
 Static files in src/static are copied as-is. Standard library only.
 
 Blog posts live in src/blog/*.html (generated from content/blog/*.md by scripts/render_blog.py).
-They are India articles: rendered once (not per region) under /in/blog/, with India copy in the
-header/footer, an en-IN hreflang self-reference and the India OG image, written as <path>/index.html,
-without region.js. An optional <!--head ... --> block after the meta comment goes into <head>.
-Pages with "draft": true are skipped unless BUILD_DRAFTS=1, are rendered noindex,nofollow, and are
-never added to sitemap.xml.
+Each post is rendered once, for the market its path names:
+  /in/blog/<slug>  India article: India header/footer copy, en-IN hreflang, India OG image.
+  /blog/<slug>     US/UK (global) article: default-region copy, hreflang en-US, en-GB and x-default.
+Both are written as <path>/index.html without region.js. /blog (the global index) is generated from the
+published global posts; /in/blog is hand-written (src/blog/index.html). An optional <!--head ... -->
+block after the meta comment goes into <head>. Pages with "draft": true are skipped unless
+BUILD_DRAFTS=1, are rendered noindex,nofollow, and are never added to sitemap.xml.
+
+After rendering, the build fails if a page outside /in/ mentions India-only content (check_regional).
 
 The site is rendered into a temporary sibling directory and then swapped into ./public in one step
 (an atomic renameat2(RENAME_EXCHANGE) on Linux), so a server rebuild never serves a half-written or
@@ -82,8 +86,45 @@ def analytics_tag() -> str:
     if ANALYTICS_PROVIDER == "plausible":
         return f'<script defer data-domain="{html.escape(ANALYTICS_DOMAIN, quote=True)}" src="{src}"></script>'
     if ANALYTICS_PROVIDER == "umami":
-        return f'<script defer data-website-id="{html.escape(ANALYTICS_SITE_ID, quote=True)}" src="{src}"></script>'
+        # data-domains: local and staging builds of the same pages never send events.
+        return (f'<script defer data-website-id="{html.escape(ANALYTICS_SITE_ID, quote=True)}" '
+                f'data-domains="{html.escape(ANALYTICS_DOMAIN, quote=True)}" src="{src}"></script>')
     raise SystemExit(f"Unknown ANALYTICS_PROVIDER {ANALYTICS_PROVIDER!r}")
+
+
+# India-only content: allowed only under /in/. hreflang alternates in <head> are exempt (search engines need the
+# full, reciprocal set); the legal pages may name India as the operator's country and governing law.
+INDIA_TERMS = re.compile(
+    r"\bIndian?\b|Hindi|Hinglish|Devanagari|Tamil|Telugu|Malayalam|Kannada|[\u0900-\u0DFF]|\bASCI\b|\bCCPA\b|\bSEBI\b"
+    r"|₹|\bINR\b|\blakh\b|\bcrore\b|href=\"(?:https?://[^\"/]*)?/in(?:/|\")"
+)
+LEGAL_PAGES = {"privacy.html", "terms.html"}
+HREFLANG_LINK_RE = re.compile(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">')
+
+
+def check_regional(out_dir: Path) -> None:
+    """Fail the build if a page outside /in/ mentions India, Indian languages, ASCI, INR or links to /in/."""
+    problems = []
+    for page in sorted(out_dir.rglob("*.html")):
+        rel = page.relative_to(out_dir).as_posix()
+        if rel.startswith("in/"):
+            continue
+        text = HREFLANG_LINK_RE.sub("", page.read_text(encoding=ENC))
+        for m in INDIA_TERMS.finditer(text):
+            if page.name in LEGAL_PAGES and m.group(0) in ("India", "Indian"):
+                continue
+            ctx = text[max(0, m.start() - 60): m.end() + 40].replace("\n", " ")
+            problems.append(f"{rel}: {m.group(0)!r} in …{ctx}…")
+            break
+    if problems:
+        raise SystemExit("India-only content outside /in/:\n  " + "\n  ".join(problems))
+
+
+def _switch_in(region: str, href: str) -> str:
+    """The IN region link: shown only on India pages."""
+    if region != "in":
+        return ""
+    return f'          <a href="{href}" hreflang="en-IN" lang="en" data-set-region="in" aria-current="true">IN</a>\n'
 
 
 def _out_file(out: Path, path: str) -> Path:
@@ -130,15 +171,56 @@ def _apply(text: str, mapping: dict[str, str], page_name: str) -> str:
     return text
 
 
+# Where a blog post lives decides its market: /in/blog -> India, /blog -> US and UK (global).
+GLOBAL_BLOG_HREFLANG = ("en-US", "en-GB", "x-default")
+
+
+def _blog_region(path: str) -> str:
+    if path == "/in/blog" or path.startswith("/in/blog/"):
+        return BLOG_REGION
+    if path == "/blog" or path.startswith("/blog/"):
+        return "default"
+    raise SystemExit(f"blog path {path!r} must live under /in/blog (India) or /blog (US and UK)")
+
+
+def _blog_alternates(region: str, path: str) -> list[tuple[str, str]]:
+    url = SITE_URL + path
+    if region == BLOG_REGION:
+        return [(HREFLANG[region], url)]
+    return [(lang, url) for lang in GLOBAL_BLOG_HREFLANG]
+
+
+def _global_blog_index(posts: list[dict]) -> str:
+    """Body of /blog: the published US/UK articles, newest first."""
+    items = "\n".join(
+        f'          <li class="card"><h2><a href="{html.escape(p["path"], quote=True)}">{html.escape(p.get("h1") or p["title"])}</a></h2>'
+        f'<p>{html.escape(p["description"])}</p>'
+        + (f'<p class="muted small"><time datetime="{p["date_published"]}">{p["date_published"]}</time></p>' if p.get("date_published") else "")
+        + "</li>"
+        for p in sorted(posts, key=lambda p: p.get("date_published", ""), reverse=True)
+    )
+    return f"""
+    <section class="section" aria-labelledby="blog-title">
+      <div class="container prose">
+        <h1 id="blog-title">Blog</h1>
+        <p class="lead">Practical guides for creators and agencies on ad-disclosure rules in the US and the UK.</p>
+        <ul class="blog-list" role="list">
+{items}
+        </ul>
+      </div>
+    </section>
+"""
+
+
 def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
-    """Render src/blog/*.html once each (India header/footer copy). Returns renders written."""
+    """Render src/blog/*.html once each, for the market its path names. Returns renders written."""
     blog_dir = SRC / "blog"
     if not blog_dir.is_dir():
         return 0
     blog_layout = REGION_JS_RE.sub("", layout, count=1)
-    region = BLOG_REGION
-    copy = copy_for(region)
     written = 0
+    global_posts: list[dict] = []
+    pages = []
     for page in sorted(blog_dir.glob("*.html")):
         raw = page.read_text(encoding=ENC)
         m = META_RE.match(raw)
@@ -156,8 +238,19 @@ def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
             print(f"skipping draft blog/{page.name} (set BUILD_DRAFTS=1 to stage it)")
             continue
         path = meta["path"]
-        if not path.startswith(PREFIX[BLOG_REGION] + "/blog"):
-            raise SystemExit(f"blog/{page.name}: path {path!r} must live under {PREFIX[BLOG_REGION]}/blog")
+        region = _blog_region(path)
+        pages.append((page.name, meta, body, head_extra, draft, path, region))
+        if region != BLOG_REGION and path != "/blog" and not draft:
+            global_posts.append({**meta, "path": path})
+    if global_posts and not any(p[5] == "/blog" for p in pages):
+        index_meta = {"title": "Blog — Caegis",
+                      "description": "Practical guides for creators and agencies on ad-disclosure rules in the US and the UK.",
+                      "path": "/blog", "priority": "0.6", "body_class": "page-blog"}
+        pages.append(("(generated) /blog", index_meta, _global_blog_index(global_posts), "", False, "/blog", "default"))
+    for name, meta, body, head_extra, draft, path, region in pages:
+        copy = copy_for(region)
+        alternates = _blog_alternates(region, path)
+        highlight = SWITCHER[region]
         mapping = {
             "{{title}}": html.escape(meta["title"]),
             "{{description}}": html.escape(meta["description"], quote=True),
@@ -171,29 +264,28 @@ def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
             "{{jsonld}}": head_extra.strip().replace("{{site_url}}", SITE_URL),
             "{{lang}}": LANG[region],
             "{{locale}}": LOCALE[region],
-            "{{region}}": region,
+            "{{region}}": "us" if region == "default" else region,
             "{{prefix}}": PREFIX[region],
-            "{{hreflang}}": f'<link rel="alternate" hreflang="{HREFLANG[region]}" href="{SITE_URL + path}">',
+            "{{hreflang}}": "\n".join(f'  <link rel="alternate" hreflang="{lang}" href="{url}">' for lang, url in alternates).strip(),
             "{{og_image}}": OG_IMAGE.get(region, OG_IMAGE_DEFAULT),
             "{{og_locale_alts}}": "",
-            "{{alt_in}}": regional_path("in", "/"),
+            "{{switch_in}}": _switch_in(region, regional_path("in", "/")),
             "{{alt_us}}": regional_path("us", "/"),
             "{{alt_uk}}": regional_path("uk", "/"),
-            "{{curr_in}}": ' aria-current="true"',
-            "{{curr_us}}": "",
-            "{{curr_uk}}": "",
+            "{{curr_us}}": ' aria-current="true"' if highlight == "us" else "",
+            "{{curr_uk}}": ' aria-current="true"' if highlight == "uk" else "",
         }
         for key in ("home", "how", "features", "pricing", "faq", "demo"):
             mapping["{{nav_" + key + "}}"] = ""
         for ck, cv in copy.items():
             mapping["{{c." + ck + "}}"] = cv
-        out = _apply(blog_layout.replace("{{content}}", body), mapping, f"blog/{page.name}")
+        out = _apply(blog_layout.replace("{{content}}", body), mapping, f"blog/{name}")
         dest = out_dir / path.strip("/") / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(out, encoding=ENC)
         written += 1
         if not draft and meta.get("sitemap", True):
-            sitemap.append((path, meta.get("priority", "0.6"), None))
+            sitemap.append((path, meta.get("priority", "0.6"), alternates))
     return written
 
 
@@ -282,10 +374,9 @@ def render(out_dir: Path) -> None:
                 "{{hreflang}}": _hreflang_tags(base_path),
                 "{{og_image}}": OG_IMAGE.get(region, OG_IMAGE_DEFAULT),
                 "{{og_locale_alts}}": _og_locale_alts(LOCALE[region]),
-                "{{alt_in}}": regional_path("in", base_path),
+                "{{switch_in}}": _switch_in(region, regional_path("in", base_path)),
                 "{{alt_us}}": regional_path("us", base_path),
                 "{{alt_uk}}": regional_path("uk", base_path),
-                "{{curr_in}}": ' aria-current="true"' if highlight == "in" else "",
                 "{{curr_us}}": ' aria-current="true"' if highlight == "us" else "",
                 "{{curr_uk}}": ' aria-current="true"' if highlight == "uk" else "",
             }
@@ -300,16 +391,13 @@ def render(out_dir: Path) -> None:
             dest.write_text(out, encoding=ENC)
             pages_written += 1
             if meta.get("sitemap", True):
-                sitemap.append((path, meta.get("priority", "0.5"), base_path))
+                alternates = [(HREFLANG[r], SITE_URL + regional_path(r, base_path)) for r in REGIONS]
+                sitemap.append((path, meta.get("priority", "0.5"), alternates))
     pages_written += build_blog(out_dir, layout, sitemap)
     # sitemap with hreflang annotations
     url_entries = []
-    for path, pr, base_path in sitemap:
-        links = (f'    <xhtml:link rel="alternate" hreflang="{HREFLANG[BLOG_REGION]}" href="{SITE_URL}{path}"/>\n'
-                 if base_path is None else "\n".join(
-            f'    <xhtml:link rel="alternate" hreflang="{HREFLANG[r]}" href="{SITE_URL}{regional_path(r, base_path)}"/>'
-            for r in REGIONS
-        ) + "\n")
+    for path, pr, alternates in sitemap:
+        links = "".join(f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{url}"/>\n' for lang, url in alternates)
         url_entries.append(
             "  <url>\n"
             f"    <loc>{SITE_URL}{path}</loc>\n"
@@ -330,6 +418,7 @@ def render(out_dir: Path) -> None:
         "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /downloads/\n\nSitemap: " + SITE_URL + "/sitemap.xml\n",
         encoding=ENC,
     )
+    check_regional(out_dir)
     print(f"rendered {pages_written} pages")
 
 

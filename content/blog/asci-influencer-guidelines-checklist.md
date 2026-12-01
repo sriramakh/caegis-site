@@ -7,6 +7,7 @@ meta_description: ASCI influencer guidelines made practical for Indian agencies:
 h1: The ASCI influencer guidelines checklist for agencies
 lead: Everything an account manager needs to check before a creator's sponsored post goes live in India — what counts as a paid tie-up, which labels are allowed, where they go in each format, and what happens if a post gets flagged.
 author: Srirama (Caegis)
+breadcrumb: ASCI checklist
 date_published: 2026-11-25
 date_reviewed: 2026-11-25
 ---

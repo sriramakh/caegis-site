@@ -309,7 +309,7 @@
             <span class="aicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2H4v8l10 10 8-8z"/><circle cx="8" cy="6" r="1"/></svg></span>
             <div>
               <h3>Brands running influencer campaigns</h3>
-              <p>Regulators in India, the US and the UK hold advertisers responsible too.</p>
+              <p>{{c.regulators_line}}</p>
               <ul class="ticks ticks-accent" role="list"><li>Per-sponsor, per-market disclosure checks</li><li>Your brief checked before the post goes live</li><li>A record that you checked</li></ul>
             </div>
           </article>
@@ -337,7 +337,7 @@
         <ul class="ticks ticks-lg panel" role="list">
           <li>Paste a caption for an instant disclosure check, with a corrected caption if a label is unclear</li>
           <li>Save a sponsor’s brief and check every deliverable against it</li>
-          <li>Choose who you’re posting for — India, the US, the UK, or several</li>
+          <li>{{c.markets_choose}}</li>
           <li>One verdict before you post, with the reasons and the official rule behind each finding</li>
           <li>Up to 30 video reviews a month on the creator plan</li>
         </ul>
@@ -358,18 +358,7 @@
           </ul>
         </div>
         <div class="markets">
-          <article class="market">
-            <p class="market-code" aria-hidden="true">IN</p>
-            <div><h3>India</h3><p>{{c.market_in_p}}</p><span class="badge badge-success">{{c.market_in_badge}}</span></div>
-          </article>
-          <article class="market">
-            <p class="market-code" aria-hidden="true">US</p>
-            <div><h3>United States</h3><p>{{c.market_us_p}}</p><span class="badge badge-success">{{c.market_us_badge}}</span></div>
-          </article>
-          <article class="market">
-            <p class="market-code" aria-hidden="true">UK</p>
-            <div><h3>United Kingdom</h3><p>{{c.market_uk_p}}</p><span class="badge badge-success">{{c.market_uk_badge}}</span></div>
-          </article>
+{{c.market_cards}}
         </div>
       </div>
     </section>
@@ -470,7 +459,7 @@
           </details>
           <details>
             <summary>Which country’s rules does Caegis apply?</summary>
-            <p>The ones you choose. Each review has one or more audience markets — India, the US or the UK — and disclosure wording is checked against that market’s regulator guidance as well as {{c.platforms}} policy. Caegis doesn’t decide which country’s rules legally apply to you.</p>
+            <p>The ones you choose. Each review has one or more audience markets — {{c.markets_list}} — and disclosure wording is checked against that market’s regulator guidance as well as {{c.platforms}} policy. Caegis doesn’t decide which country’s rules legally apply to you.</p>
           </details>
           <details>
             <summary>Where do the policy citations come from?</summary>

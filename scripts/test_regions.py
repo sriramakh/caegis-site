@@ -55,6 +55,18 @@ for rel in [
     must_contain(rel, 'class="region-switcher"', 'hreflang="en-IN"', 'hreflang="en-US"', 'hreflang="en-GB"', 'hreflang="x-default"')
 
 must_contain("in/index.html", "Hindi", "ASCI")
+# Market-aware pages (2026-12-01): the IN region link and the India market card are /in/ only; legal pages are listed.
+for rel in ("index.html", "us/index.html", "uk/index.html", "pricing.html", "us/demo.html", "uk/terms.html"):
+    must_not(rel, re.compile(r'data-set-region="in"|<h3>India</h3>|value="IN"'), "India link, card or option")
+must_contain("in/index.html", 'data-set-region="in"', "<h3>India</h3>")
+must_contain("index.html", "<h3>Everywhere else</h3>")
+must_contain("sitemap.xml", "https://caegis.club/terms</loc>", "https://caegis.club/uk/terms</loc>")
+for rel in ("terms.html", "privacy.html", "us/terms.html", "us/privacy.html"):
+    must_not(rel, re.compile(r"<mark>|\[(?:legal entity|registered address|date|Chennai|confirm)"), "legal placeholder")
+    must_contain(rel, "Draft, pending legal review.")
+must_contain("privacy.html", "Umami")
+if (PUBLIC / "blog" / "index.html").exists() and "<h1 id=\"blog-title\">Blog</h1>" not in read("blog/index.html"):
+    ISSUES.append("blog/index.html is not the US/UK blog index")
 # TikTok (rule library 2026.12.01): offered on /, /us/ and /uk/; on /in/ only in the FAQ, because TikTok is blocked in India.
 for rel in ("index.html", "us/index.html", "uk/index.html"):
     must_contain(rel, "YouTube, Instagram and TikTok rules", "TikTok Community Guidelines", "90 rules", "Do you support TikTok?")

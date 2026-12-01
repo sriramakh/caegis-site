@@ -37,9 +37,14 @@
 		redir /index.html / 308
 		@html path_regexp html ^(/.+)\.html$
 		redir @html {re.html.1} 308
-		# The blog is India content and moved under /in/blog on 2026-11-28.
-		@oldblog path_regexp oldblog ^/blog(/.*)?$
-		redir @oldblog /in/blog{re.oldblog.1} 308
+		# Old India blog URLs only; US and UK articles live at /blog/<slug> (see Caddyfile.host).
+		@oldinblog path_regexp oldinblog ^/blog/(asci-influencer-guidelines-checklist)/?$
+		redir @oldinblog /in/blog/{re.oldinblog.1} 308
+		@oldblogindex {
+			path /blog /blog/
+			not file /blog/index.html
+		}
+		redir @oldblogindex /in/blog 308
 		try_files {path} {path}.html {path}/index.html
 		header /assets/* Cache-Control "public, max-age=604800"
 		header ?Cache-Control "public, max-age=300"

@@ -179,7 +179,7 @@ def _us() -> dict[str, str]:
         # Features / audiences
         "w_licences": "licenses",
         "w_licence": "license",
-        "feat_markets": "Choose one or more audience markets — India, the US or the UK. Each adds that market’s advisory guidance — India’s Department of Consumer Affairs, the FTC, or the ASA, CAP and CMA — and its view of which labels are clear, cited to official pages. Advisory, not legal advice.",
+        "feat_markets": "Choose one or more audience markets — the US or the UK. Each adds that market’s advisory guidance — the FTC, or the ASA, CAP and CMA — and its view of which labels are clear, cited to official pages. Advisory, not legal advice.",
         "aud_fin_p2": "Health-claims and earnings guidance from the FTC pack",
         "aud_fin_p3": "Each finding cited to the official rule",
         # Stats 3 and 4 (1–2 are global). US/UK cite [9]; India cites [7] and [8] (see copy_for).
@@ -216,12 +216,12 @@ def _us() -> dict[str, str]:
         "scn_licence_fix": "Flagged as third-party broadcast footage. Record the license in the ledger, or cut the segment.",
         # FAQ
         "faq_youtube": "No — use both. YouTube’s checks look for Content ID matches and ad suitability after you upload, on YouTube only. Caegis runs before upload, covers Instagram and TikTok as well as YouTube, and also checks community guidelines, sponsorship disclosure, claims and your own licenses.",
-        "faq_citations": "From a versioned library of 90 rules, each written from an official page that was read and dated: YouTube, Instagram, Meta and TikTok policies, plus advertising-regulator packs for the US (FTC), the UK (ASA, CAP and CMA) and India that apply to the audience markets you choose for a review. The AI can only cite rules in that library; anything it can’t tie to a rule is thrown away.",
+        "faq_citations": "From a versioned library of 90 rules, each written from an official page that was read and dated: YouTube, Instagram, Meta and TikTok policies, plus advertising-regulator packs for the US (FTC) and the UK (ASA, CAP and CMA) that apply to the audience markets you choose for a review. The AI can only cite rules in that library; anything it can’t tie to a rule is thrown away.",
         "faq_extra": """          <details>
             <summary>Do you check FTC Endorsement Guides and #ad disclosures?</summary>
             <p>Yes. When the US is one of a review’s audience markets, disclosure wording is checked against the FTC guidance in the US pack — Disclosures 101, the Endorsement Guides and their FAQ, and the rule on fake reviews and testimonials — and each finding cites the FTC’s page. You choose the markets; Caegis doesn’t decide which country’s rules apply to you, can’t see whether a platform’s paid-partnership setting is switched on, and isn’t legal advice.</p>
           </details>""",
-        "cta_band_p": "We work with agencies and individual creators in the US, India and the UK.",
+        "cta_band_p": "We work with agencies and individual creators in the US and the UK.",
         # Pricing
         "pricing_lead": "Individual creators can start on a monthly launch price. Agencies typically begin with a 30-day pilot on a dedicated instance. Plans are confirmed in a written proposal — there’s no self-serve checkout yet.",
         "price_cg_li": "YouTube, Instagram/Meta and TikTok community-guideline risk flags",
@@ -250,6 +250,11 @@ def _us() -> dict[str, str]:
         "demo_lead": "Share a few details and we’ll reply within two business days to set up a 30-minute walkthrough or a 30-day pilot.",
         "demo_placeholder": "e.g. sponsored Reels for 20 beauty creators, FTC #ad checks",
         "demo_country_in_sel": "",
+        # India stays off the US, UK and default pages (build.py fails the build otherwise).
+        "demo_country_in_option": "",
+        "regulators_line": "Regulators in the US and the UK hold advertisers responsible too.",
+        "markets_choose": "Choose who you’re posting for — the US, the UK, or both",
+        "markets_list": "the US or the UK",
         "demo_country_us_sel": " selected",
         "demo_country_gb_sel": "",
         "thanks_lead": "We’ll reply within two business days. If it’s urgent, email <a href=\"mailto:hello@caegis.club\">hello@caegis.club</a>.",
@@ -294,12 +299,12 @@ def _uk(base: dict[str, str]) -> dict[str, str]:
         "scn_buried": "The CAP Code requires advertising to be obviously identifiable — a disclosure buried among hashtags may not count.",
         "scn_licence_fix": "Flagged as third-party broadcast footage. Record the licence in the ledger, or cut the segment.",
         "faq_youtube": "No — use both. YouTube’s checks look for Content ID matches and ad suitability after you upload, on YouTube only. Caegis runs before upload, covers Instagram and TikTok as well as YouTube, and also checks community guidelines, sponsorship disclosure, claims and your own licences.",
-        "faq_citations": "From a versioned library of 90 rules, each written from an official page that was read and dated: YouTube, Instagram, Meta and TikTok policies, plus advertising-regulator packs for the US (FTC), the UK (ASA, CAP and CMA) and India that apply to the audience markets you choose for a review. The AI can only cite rules in that library; anything it can’t tie to a rule is thrown away.",
+        "faq_citations": "From a versioned library of 90 rules, each written from an official page that was read and dated: YouTube, Instagram, Meta and TikTok policies, plus advertising-regulator packs for the US (FTC) and the UK (ASA, CAP and CMA) that apply to the audience markets you choose for a review. The AI can only cite rules in that library; anything it can’t tie to a rule is thrown away.",
         "faq_extra": """          <details>
             <summary>Do you check the ASA/CAP Code and CMA guidance?</summary>
             <p>Yes. When the UK is one of a review’s audience markets, ad labels are checked against the UK pack — ASA guidance on recognising ads, the ASA/CAP/CMA influencers’ guide, CAP Code section 2 and CMA guidance for content creators — and each finding cites the official page. You choose the markets; Caegis doesn’t decide which country’s rules apply to you, can’t see whether a platform’s paid-partnership setting is switched on, and isn’t legal advice.</p>
           </details>""",
-        "cta_band_p": "We work with agencies and individual creators in the UK, India and the US.",
+        "cta_band_p": "We work with agencies and individual creators in the UK and the US.",
         "price_creator_was": "£99",
         "price_creator_amt": "£55",
         "price_creator_alt": "Launch price, GBP list, confirmed in your proposal",
@@ -413,6 +418,10 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "demo_placeholder": "e.g. sponsored Reels for 20 beauty creators, Hindi + English",
         "demo_country_us_sel": "",
         "demo_country_in_sel": " selected",
+        "demo_country_in_option": '                  <option value="IN" selected>India</option>\n',
+        "regulators_line": "Regulators in India, the US and the UK hold advertisers responsible too.",
+        "markets_choose": "Choose who you’re posting for — India, the US, the UK, or several",
+        "markets_list": "India, the US or the UK",
         "thanks_lead": "We’ll reply within two working days. If it’s urgent, email <a href=\"mailto:hello@caegis.club\">hello@caegis.club</a>.",
     })
     return c
@@ -472,6 +481,33 @@ def _checklist(region: str) -> dict[str, str]:
     return base
 
 
+def _market_card(code: str, name: str, text: str, badge: str) -> str:
+    return (
+        '          <article class="market">\n'
+        f'            <p class="market-code" aria-hidden="true">{code}</p>\n'
+        f'            <div><h3>{name}</h3><p>{text}</p><span class="badge badge-success">{badge}</span></div>\n'
+        "          </article>"
+    )
+
+
+def _market_cards(region: str, c: dict[str, str]) -> str:
+    """Market cards for the home page. Only /in/ shows India; each market leads on its own site."""
+    cards = {
+        "in": _market_card("IN", "India", c["market_in_p"], c["market_in_badge"]),
+        "us": _market_card("US", "United States", c["market_us_p"], c["market_us_badge"]),
+        "uk": _market_card("UK", "United Kingdom", c["market_uk_p"], c["market_uk_badge"]),
+        "all": _market_card(
+            "ALL",
+            "Everywhere else",
+            "YouTube, Instagram &amp; TikTok policy checks apply wherever you post. Regulator guidance is available "
+            "for the US and the UK.",
+            "Available",
+        ),
+    }
+    order = {"in": ("in", "us", "uk"), "us": ("us", "uk"), "uk": ("uk", "us"), "default": ("us", "uk", "all")}[region]
+    return "\n".join(cards[k] for k in order)
+
+
 def copy_for(region: str) -> dict[str, str]:
     us = _us()
     if region in ("us", "default"):
@@ -483,6 +519,7 @@ def copy_for(region: str) -> dict[str, str]:
     else:
         raise KeyError(region)
     c.update(_checklist(region))
+    c["market_cards"] = _market_cards(region, c)
     src = _sources({"in": _SRC_IN, "uk": _SRC_UK}.get(region, _SRC_US))
     c.update(src)
     # Regulator card in "Why it matters": India cites the CCPA source [8]; the UK both ASA [7] and CMA [8]; US the FTC [7].
