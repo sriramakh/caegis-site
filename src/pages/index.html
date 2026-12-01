@@ -1,11 +1,11 @@
-<!--meta {"title": "Caegis — pre-publish compliance for creator agencies", "description": "Caegis checks YouTube and Instagram videos before they go live: policy risks, missing ad disclosures, reused footage across clients, with timestamped findings and fixes.", "path": "/", "nav": "home", "priority": "1.0", "body_class": "page-home"} -->
+<!--meta {"title": "Caegis — pre-publish compliance for creator agencies", "description": "Caegis checks YouTube, Instagram and TikTok videos before they go live: policy risks, missing ad disclosures, reused footage across clients, with timestamped findings and fixes.", "path": "/", "nav": "home", "priority": "1.0", "body_class": "page-home"} -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="pill"><span class="pill-dot" aria-hidden="true"></span> Pre-publication review for Shorts, Reels and long-form</p>
+          <p class="pill"><span class="pill-dot" aria-hidden="true"></span> {{c.hero_pill}}</p>
           <h1 id="hero-title">Years to build.<br><span class="grad">One upload to lose.</span></h1>
-          <p class="hero-lead">Caegis checks your video and caption against official YouTube and Instagram rules and the advertising guidance of the markets you post to, then gives one verdict: fix first, review, or no issues found by these checks. It reads the full transcript, sampled key frames, on-screen text and the caption, and shows what to fix, <strong>down to the second</strong> wherever the evidence is in the video.</p>
+          <p class="hero-lead">Caegis checks your video and caption against official {{c.platforms}} rules and the advertising guidance of the markets you post to, then gives one verdict: fix first, review, or no issues found by these checks. It reads the full transcript, sampled key frames, on-screen text and the caption, and shows what to fix, <strong>down to the second</strong> wherever the evidence is in the video.</p>
           <p class="hero-sub">For independent creators, and for the agencies and managers who post for them.</p>
           <div class="btn-row">
             <a class="btn btn-primary btn-lg" href="{{prefix}}/demo" data-track="cta_hero_pilot">Book a pilot <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -221,7 +221,7 @@
           <article class="feature">
             <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v16"/><path d="M6 5h11l-2 3 2 3H6"/></svg></span></div>
             <h3>Community guidelines risk flags</h3>
-            <p>Flags YouTube Community Guidelines and Instagram/Meta Community Standards risks in a video’s speech, on-screen text, caption and hashtags — dangerous acts, hate or harassment, misinformation, regulated goods, scams and get-rich-quick or guaranteed-return claims, swearing that can limit ads, and copyright red flags — each with a timestamp, a suggested fix and a link to the official policy.</p>
+            <p>Flags {{c.cg_platforms}} risks in a video’s speech, on-screen text, caption and hashtags — dangerous acts, hate or harassment, misinformation, regulated goods, scams and get-rich-quick or guaranteed-return claims, swearing that can limit ads, and copyright red flags — each with a timestamp, a suggested fix and a link to the official policy.</p>
           </article>
           <article class="feature">
             <div class="feature-top"><span class="ficon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="11.5" cy="11.5" r="3.5"/><path d="m16 16-2-2"/></svg></span></div>
@@ -330,7 +330,7 @@
         <div>
           <p class="eyebrow">For individual creators</p>
           <h2 id="creators-title">Check your own videos before you hit Publish.</h2>
-          <p class="sec-lead">Caegis has a creator workspace as well as an agency one. Run your Shorts, Reels and long-form uploads through the same checks agencies use, without a compliance team.</p>
+          <p class="sec-lead">Caegis has a creator workspace as well as an agency one. Run your {{c.creator_formats}} through the same checks agencies use, without a compliance team.</p>
           <p class="creator-price"><span class="was"><span class="sr-only">Was </span><s>{{c.price_creator_was}}</s></span> <span class="amt">{{c.price_creator_amt}}</span> <span class="per">{{c.price_creator_per}}</span> <span class="badge badge-accent">Launch price</span></p>
           <div class="btn-row"><a class="btn btn-secondary" href="{{prefix}}/pricing" data-track="cta_creators_pricing">See the creator plan</a></div>
         </div>
@@ -470,7 +470,7 @@
           </details>
           <details>
             <summary>Which country’s rules does Caegis apply?</summary>
-            <p>The ones you choose. Each review has one or more audience markets — India, the US or the UK — and disclosure wording is checked against that market’s regulator guidance as well as YouTube and Instagram policy. Caegis doesn’t decide which country’s rules legally apply to you.</p>
+            <p>The ones you choose. Each review has one or more audience markets — India, the US or the UK — and disclosure wording is checked against that market’s regulator guidance as well as {{c.platforms}} policy. Caegis doesn’t decide which country’s rules legally apply to you.</p>
           </details>
           <details>
             <summary>Where do the policy citations come from?</summary>
@@ -482,7 +482,7 @@
           </details>
           <details>
             <summary>Do you scrape or download my posts?</summary>
-            <p>No. You upload a file, or connect your own account through the official Instagram and YouTube APIs. YouTube’s API terms don’t allow downloading videos, so for YouTube you attach your own copy and we cross-check it against the title, description and captions.</p>
+            <p>No. You upload a file, or connect your own account through the official Instagram and YouTube APIs. YouTube’s API terms don’t allow downloading videos, so for YouTube you attach your own copy and we cross-check it against the title, description and captions.{{c.faq_import_tiktok}}</p>
           </details>
           <details>
             <summary>What happens to my video?</summary>
@@ -491,7 +491,7 @@
 {{c.faq_extra}}
           <details>
             <summary>Do you support TikTok?</summary>
-            <p>Not yet. Caegis checks YouTube Shorts, YouTube long-form videos and Instagram Reels.</p>
+            <p>{{c.faq_tiktok}}</p>
           </details>
           <details>
             <summary>How does a pilot work?</summary>

@@ -19,7 +19,8 @@ INDIA_ONLY = re.compile(r"Hindi|Hinglish|Devanagari|Tamil|Telugu|Malayalam|Kanna
 # over-claims we never make. Banned on every built page.
 RETIRED = re.compile(r"rolling out|being aligned|being extended|not in the rule library yet|coming soon|\b42 rules\b"
                      r"|FTC[- ]compliant|ASA[- ]approved|CAP[- ]approved|covers all (?:the )?rules"
-                     r"|complete (?:FTC|CAP|ASA|rule) (?:rule )?library|full (?:FTC|CAP) rule library", re.I)
+                     r"|complete (?:FTC|CAP|ASA|rule) (?:rule )?library|full (?:FTC|CAP) rule library"
+                     r"|\b63 rules\b|Not yet\. Caegis checks YouTube Shorts", re.I)
 OG_IN = "/assets/img/og-image-in.png"
 OG_DEFAULT = "/assets/img/og-image.png"
 ISSUES = []
@@ -54,6 +55,10 @@ for rel in [
     must_contain(rel, 'class="region-switcher"', 'hreflang="en-IN"', 'hreflang="en-US"', 'hreflang="en-GB"', 'hreflang="x-default"')
 
 must_contain("in/index.html", "Hindi", "ASCI")
+# TikTok (rule library 2026.12.01): offered on /, /us/ and /uk/; on /in/ only in the FAQ, because TikTok is blocked in India.
+for rel in ("index.html", "us/index.html", "uk/index.html"):
+    must_contain(rel, "YouTube, Instagram and TikTok rules", "TikTok Community Guidelines", "90 rules", "Do you support TikTok?")
+must_contain("in/index.html", "blocked in India since June 2020", "90 rules", "official YouTube and Instagram rules")
 must_contain("in/pricing.html", "₹25,000", "₹60,000", "₹1.5 lakh", "₹11,999", "₹5,999", "Individual Creator", "Up to 30 video reviews a month")
 must_contain("us/pricing.html", "$450", "$1,050", "$2,700", "FTC", "$129", "$69", "Individual Creator", "Up to 30 video reviews a month")
 must_contain("pricing.html", "$450", "$1,050", "$2,700", "$129", "$69", "Individual Creator")
@@ -105,20 +110,30 @@ must_contain("uk/index.html", "£55", "£0–200", "£350", "£850", "from £2,2
              "Influencer Ad Disclosure on Social Media")
 
 # Community-guidelines check, shipped in policy library 2026.11.26
-for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
+CG_PLATFORMS = {
+    "in/index.html": "YouTube Community Guidelines and Instagram/Meta Community Standards",
+    **{rel: "YouTube Community Guidelines, Instagram/Meta Community Standards and TikTok Community Guidelines"
+       for rel in ("index.html", "us/index.html", "uk/index.html")},
+}
+for rel, platforms in CG_PLATFORMS.items():
     must_contain(
         rel,
         "Community guidelines risk flags",
-        "YouTube Community Guidelines and Instagram/Meta Community Standards",
+        platforms,
         "Do the community-guidelines flags guarantee a video is safe to post?",
         "They are risk flags, not a clearance and not legal advice",
         "It does not classify imagery yet",
-        "63 rules",
+        "90 rules",
     )
-for rel in ("pricing.html", "in/pricing.html", "us/pricing.html", "uk/pricing.html"):
-    must_contain(rel, "YouTube Community Guidelines and Instagram/Meta Community Standards risk flags")
+PRICE_CG = {
+    "in/pricing.html": "YouTube Community Guidelines and Instagram/Meta Community Standards risk flags",
+    **{rel: "YouTube, Instagram/Meta and TikTok community-guideline risk flags"
+       for rel in ("pricing.html", "us/pricing.html", "uk/pricing.html")},
+}
+for rel, bullet in PRICE_CG.items():
+    must_contain(rel, bullet)
     # creator, pilot, starter, pro, enterprise each get the bullet
-    if read(rel).count("YouTube Community Guidelines and Instagram/Meta Community Standards risk flags") < 5:
+    if read(rel).count(bullet) < 5:
         ISSUES.append(f"{rel} community-guidelines bullet is not on all five plans")
     must_not(rel, re.compile(r"manual disclosure review"), "stale manual-disclosure plan bullet")
 

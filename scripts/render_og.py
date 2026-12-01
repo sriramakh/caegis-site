@@ -19,7 +19,7 @@ TEMPLATE = ROOT / "scripts" / "og.html"
 IMG = ROOT / "src" / "static" / "assets" / "img"
 
 VARIANTS = {
-    "og-image.png": ["YouTube + Instagram", "Ad-disclosure checks", "Reused-footage matching", "Timestamped fixes"],
+    "og-image.png": ["YouTube + Instagram + TikTok", "Ad-disclosure checks", "Repost matching", "Timestamped fixes"],
     "og-image-in.png": ["YouTube + Instagram", "Hindi + English", "ASCI disclosure check", "Timestamped fixes"],
 }
 CHROME_CANDIDATES = [
