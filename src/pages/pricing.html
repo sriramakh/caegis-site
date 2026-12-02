@@ -31,7 +31,10 @@
                 <li>Extra reviews can be added in your proposal</li>
                 <li>Email support</li>
               </ul>
-              <a class="btn btn-outline btn-block" href="{{prefix}}/demo?plan=creator" data-track="cta_pricing_creator">Talk to us</a>
+              <div class="plan-actions">
+                {{c.creator_pay_cta}}
+                <a class="btn btn-outline btn-block" href="{{prefix}}/demo?plan=creator" data-track="cta_pricing_creator">Talk to us</a>
+              </div>
             </article>
           </div>
         </div>
@@ -136,7 +139,7 @@
           </details>
           <details>
             <summary>How do I pay?</summary>
-            <p>By invoice, once your proposal is agreed. There is no card checkout on this site.</p>
+            <p>{{c.pricing_faq_pay}}</p>
           </details>
         </div>
       </div>
