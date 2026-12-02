@@ -155,8 +155,6 @@ def _us() -> dict[str, str]:
         "footer_fine": "Caegis gives automated, heuristic guidance. It is not legal advice and cannot guarantee that a platform will not remove, restrict, demonetize or strike content.",
         "footer_built_for": "For US agencies",
         "footer_affiliate": "YouTube, Instagram and TikTok are trademarks of their respective owners. Caegis is not affiliated with or endorsed by Google, YouTube, Meta, Instagram, TikTok or the FTC.",
-        # Footer: the blog is India-only content, so it is linked only from /in/ pages.
-        "footer_blog_li": "",
         "geo_attribution": "Approximate country detection on this site uses IP geolocation data created by DB-IP, available from <a href=\"https://db-ip.com/\" rel=\"noopener\" target=\"_blank\">db-ip.com</a>, licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"noopener\" target=\"_blank\">CC BY 4.0</a>.",
         # Hero
         "hero_point_disclosure": "Disclosure wording checked against FTC guidance, cited to the FTC’s own pages",
@@ -375,7 +373,6 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "built_li3": "Claims checks that matter in India — e.g. “guaranteed returns” in finance content, cure claims in health and beauty",
         "built_li4": "Broadcaster, studio and label logos and names flagged as third-party rights signals",
         "market_in_p": "Platform policy + ASCI and Department of Consumer Affairs disclosure guidance, in English and five Indian languages.",
-        "footer_blog_li": '<li><a href="/in/blog">Blog</a></li>',
         "market_in_badge": "Available",
         "market_us_p": "YouTube, Instagram &amp; TikTok policy checks, #ad wording checked against FTC guidance, repost matching, rights ledger and evidence packs.",
         "market_us_badge": "Available",

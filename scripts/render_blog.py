@@ -146,7 +146,7 @@ def render(path: Path) -> Path:
         "dateModified": meta.get("date_reviewed", meta["date_published"]),
         "author": {"@type": "Person", "name": "Srirama", "worksFor": {"@type": "Organization", "name": "Caegis", "url": site + "/"}},
         "publisher": {"@type": "Organization", "name": "Caegis", "url": site + "/", "logo": {"@type": "ImageObject", "url": site + "/assets/img/logo-mark.png"}},
-        "image": site + "/assets/img/og-image.png",
+        "image": site + ("/assets/img/og-image-in.png" if market_of(meta["path"]) == "in" else "/assets/img/og-image.png"),
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
         "about": about,
     }
@@ -185,8 +185,13 @@ def render(path: Path) -> Path:
         "body_class": "page-blog page-post",
         "draft": meta.get("status", "draft") != "published",
         "h1": meta["h1"],
+        "lead": meta["lead"],
+        "author": meta["author"],
         "date_published": meta["date_published"],
+        "date_modified": meta.get("date_reviewed", meta["date_published"]),
     }
+    if meta.get("kicker"):
+        page_meta["kicker"] = kicker
     out = f"""<!--meta {json.dumps(page_meta, ensure_ascii=False)} -->
 <!--head
 {ld}

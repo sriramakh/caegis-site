@@ -49,6 +49,20 @@ In the commands below `DEPLOY_HOST` is your SSH target, e.g. `export DEPLOY_HOST
 
 Then run the checks in `DEPLOY.md` → "Verify".
 
+## Daily blog articles
+
+A cloud scheduled task (claude.ai/code/routines, "Caegis daily blog article", 6:00 AM IST) writes one article a day
+by following `content/blog/DAILY.md`: news about bans, legal notices, lawsuits or regulator rulings when there is a
+verifiable story, otherwise an evergreen guide. It checks the article (`scripts/check_article.py`), renders it,
+builds, runs the tests and pushes to `main`. On the VPS, `caegis-blog-publish.timer` runs `deploy/blog-autopublish.sh`
+every 15 minutes: it publishes a new `main` only if every change since `DEPLOYED_COMMIT` is under `content/blog/` or
+`src/blog/` and the build and tests pass in `/opt/caegis/staging-site`; anything else waits for a manual deploy
+(after which it resumes). Install or update the timer with `bash /opt/caegis/site/deploy/install-blog-autopublish.sh`;
+pause it with `systemctl disable --now caegis-blog-publish.timer`; logs: `journalctl -u caegis-blog-publish`.
+To take an article down, delete its two files (`content/blog/<slug>.md`, `src/blog/<slug>.html`) and push.
+Manual deploys must keep `DEPLOYED_COMMIT` (`git log -1 --format="%H %s"`) and must not delete the server-only
+`src/static/assets/img/outreach/` images.
+
 ## Local preview and tests
 
 ```sh

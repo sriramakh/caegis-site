@@ -190,9 +190,13 @@ for tag in OG_VARIANTS["og-image.png"]:
 # The ASCI blog is an India article: served under /in/blog with an en-IN hreflang, never at /blog
 for rel in ("in/blog/index.html", "in/blog/asci-influencer-guidelines-checklist/index.html"):
     must_contain(rel, 'hreflang="en-IN"', 'lang="en-IN"', OG_IN)
-if (PUBLIC / "blog").exists():
-    ISSUES.append("public/blog/ exists: the blog must live under /in/blog/")
+if (PUBLIC / "blog" / "asci-influencer-guidelines-checklist").exists():
+    ISSUES.append("public/blog/asci-influencer-guidelines-checklist exists: India articles live under /in/blog/")
 must_contain("in/index.html", 'href="/in/blog"')
+# US/UK pages link to /blog only once a US/UK article is published (until then /blog redirects to the India blog)
+if not (PUBLIC / "blog" / "index.html").exists():
+    for rel in ("index.html", "us/index.html", "uk/index.html", "us/pricing.html"):
+        must_not(rel, re.compile(r'href="/blog"'), "link to /blog with no US/UK article")
 
 # Lead magnet: /checklist pages per region, PDFs present, US/UK editions never mention India/Hindi
 for rel in ("checklist.html", "us/checklist.html", "uk/checklist.html", "us/checklist-thanks.html", "uk/checklist-thanks.html"):

@@ -14,8 +14,10 @@ Blog posts live in src/blog/*.html (generated from content/blog/*.md by scripts/
 Each post is rendered once, for the market its path names:
   /in/blog/<slug>  India article: India header/footer copy, en-IN hreflang, India OG image.
   /blog/<slug>     US/UK (global) article: default-region copy, hreflang en-US, en-GB and x-default.
-Both are written as <path>/index.html without region.js. /blog (the global index) is generated from the
-published global posts; /in/blog is hand-written (src/blog/index.html). An optional <!--head ... -->
+Both are written as <path>/index.html without region.js. Both indexes (/blog and /in/blog) are generated from
+the published posts, newest first, and the header and footer link to a market's blog only once it has a published
+post (so US/UK pages never link to the India blog). A post's sitemap <lastmod> is its "date_modified" (or
+"date_published"); every other page uses the build date. An optional <!--head ... -->
 block after the meta comment goes into <head>. Pages with "draft": true are skipped unless
 BUILD_DRAFTS=1, are rendered noindex,nofollow, and are never added to sitemap.xml.
 
@@ -190,26 +192,115 @@ def _blog_alternates(region: str, path: str) -> list[tuple[str, str]]:
     return [(lang, url) for lang in GLOBAL_BLOG_HREFLANG]
 
 
-def _global_blog_index(posts: list[dict]) -> str:
-    """Body of /blog: the published US/UK articles, newest first."""
-    items = "\n".join(
-        f'          <li class="card"><h2><a href="{html.escape(p["path"], quote=True)}">{html.escape(p.get("h1") or p["title"])}</a></h2>'
-        f'<p>{html.escape(p["description"])}</p>'
-        + (f'<p class="muted small"><time datetime="{p["date_published"]}">{p["date_published"]}</time></p>' if p.get("date_published") else "")
-        + "</li>"
-        for p in sorted(posts, key=lambda p: p.get("date_published", ""), reverse=True)
-    )
-    return f"""
-    <section class="section" aria-labelledby="blog-title">
-      <div class="container prose">
+BLOG_INDEX = {
+    "in": {
+        "path": "/in/blog", "lang": "en-IN", "kicker": "India · ASCI &amp; CCPA",
+        "title": "Blog — Caegis India",
+        "description": "Practical guides and news analysis for creators and agencies on ad-disclosure rules in India: ASCI influencer guidelines, CCPA endorsement rules and pre-publish checklists.",
+        "lead": "Plain-English guides and news analysis for creators, agencies and talent managers on getting sponsored posts right before they go live.",
+        "checklist": ("/in/checklist", "India disclosure checklist"),
+    },
+    "default": {
+        "path": "/blog", "lang": "en", "kicker": "US &amp; UK · FTC, ASA &amp; CMA",
+        "title": "Blog — Caegis",
+        "description": "Practical guides and news analysis for creators and agencies on ad-disclosure rules in the US and the UK: FTC, ASA, CMA and platform policies.",
+        "lead": "Plain-English guides and news analysis for creators, agencies and brand teams on getting sponsored posts right before they go live.",
+        "checklist": ("/checklist", "disclosure checklist"),
+    },
+}
+
+
+def _human_date(iso: str) -> str:
+    try:
+        d = dt.date.fromisoformat(iso)
+    except ValueError:
+        return iso
+    return f"{d.day} {d:%B %Y}"
+
+
+def _blog_index(posts: list[dict], market: str) -> tuple[dict, str, str]:
+    """Meta, <head> JSON-LD and body of a market's blog index: its published posts, newest first."""
+    cfg = BLOG_INDEX[market]
+    posts = sorted(posts, key=lambda p: (p.get("date_published", ""), p["path"]), reverse=True)
+
+    def e(v) -> str:
+        return html.escape(str(v), quote=True)
+
+    cards = []
+    for p in posts:
+        date = p.get("date_published", "")
+        meta_line = f'By {e(p.get("author", "Srirama (Caegis)"))}' + (
+            f' · <time datetime="{e(date)}">{_human_date(date)}</time>' if date else "")
+        cards.append(
+            '          <li class="card post-card">\n'
+            f'            <p class="kicker">{p.get("kicker") or cfg["kicker"]}</p>\n'
+            f'            <h2><a href="{e(p["path"])}">{e(p.get("h1") or p["title"])}</a></h2>\n'
+            f'            <p>{e(p.get("lead") or p["description"])}</p>\n'
+            f'            <p class="post-meta">{meta_line}</p>\n'
+            "          </li>"
+        )
+    ld = {
+        "@context": "https://schema.org", "@type": "Blog", "name": "Caegis blog",
+        "url": "{{site_url}}" + cfg["path"], "inLanguage": cfg["lang"],
+        "publisher": {"@type": "Organization", "name": "Caegis", "url": "{{site_url}}/"},
+        "blogPost": [
+            {"@type": "BlogPosting", "headline": p.get("h1") or p["title"], "url": "{{site_url}}" + p["path"],
+             "datePublished": p.get("date_published", "")}
+            for p in posts[:50]
+        ],
+    }
+    head = f'  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>'
+    body = f"""
+    <section class="page-hero" aria-labelledby="blog-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container narrow center">
+        <p class="kicker">{cfg["kicker"]}</p>
         <h1 id="blog-title">Blog</h1>
-        <p class="lead">Practical guides for creators and agencies on ad-disclosure rules in the US and the UK.</p>
-        <ul class="blog-list" role="list">
-{items}
+        <p class="lead">{cfg["lead"]}</p>
+      </div>
+    </section>
+
+    <section class="section pt-0" aria-label="Articles">
+      <div class="container prose">
+        <ul class="post-list" role="list">
+{chr(10).join(cards)}
         </ul>
+        <p class="muted small">Want the short version? Get the free <a href="{cfg["checklist"][0]}">{cfg["checklist"][1]}</a> (PDF).</p>
       </div>
     </section>
 """
+    meta = {"title": cfg["title"], "description": cfg["description"], "path": cfg["path"], "priority": "0.6",
+            "body_class": "page-blog",
+            "date_modified": max((p.get("date_modified") or p.get("date_published") or "") for p in posts) or None}
+    return meta, head, body
+
+
+def published_blog_markets() -> set[str]:
+    """Markets ("in", "default") with at least one published post: their pages link to their blog."""
+    markets: set[str] = set()
+    blog_dir = SRC / "blog"
+    if not blog_dir.is_dir():
+        return markets
+    for page in sorted(blog_dir.glob("*.html")):
+        m = META_RE.match(page.read_text(encoding=ENC))
+        if not m:
+            continue
+        meta = json.loads(m.group(1))
+        if meta.get("draft", False) or meta["path"] in ("/blog", "/in/blog"):
+            continue
+        markets.add(_blog_region(meta["path"]))
+    return markets
+
+
+def blog_links(region: str, markets: set[str], current: bool = False) -> dict[str, str]:
+    """Header and footer Blog links for a page in `region` (empty until that market has a published post)."""
+    market = "in" if region == "in" else "default"
+    if market not in markets:
+        return {"{{nav_blog_li}}": "", "{{footer_blog_li}}": ""}
+    href = BLOG_INDEX[market]["path"]
+    cur = ' aria-current="page"' if current else ""
+    return {"{{nav_blog_li}}": f'\n          <li><a href="{href}"{cur}>Blog</a></li>',
+            "{{footer_blog_li}}": f'<li><a href="{href}">Blog</a></li>'}
 
 
 def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
@@ -219,7 +310,8 @@ def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
         return 0
     blog_layout = REGION_JS_RE.sub("", layout, count=1)
     written = 0
-    global_posts: list[dict] = []
+    posts_by_market: dict[str, list[dict]] = {"in": [], "default": []}
+    markets = published_blog_markets()
     pages = []
     for page in sorted(blog_dir.glob("*.html")):
         raw = page.read_text(encoding=ENC)
@@ -238,15 +330,17 @@ def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
             print(f"skipping draft blog/{page.name} (set BUILD_DRAFTS=1 to stage it)")
             continue
         path = meta["path"]
+        if path in ("/blog", "/in/blog"):
+            raise SystemExit(f"blog/{page.name}: the blog indexes are generated by build.py; delete this page")
         region = _blog_region(path)
         pages.append((page.name, meta, body, head_extra, draft, path, region))
-        if region != BLOG_REGION and path != "/blog" and not draft:
-            global_posts.append({**meta, "path": path})
-    if global_posts and not any(p[5] == "/blog" for p in pages):
-        index_meta = {"title": "Blog — Caegis",
-                      "description": "Practical guides for creators and agencies on ad-disclosure rules in the US and the UK.",
-                      "path": "/blog", "priority": "0.6", "body_class": "page-blog"}
-        pages.append(("(generated) /blog", index_meta, _global_blog_index(global_posts), "", False, "/blog", "default"))
+        if not draft:
+            posts_by_market[region].append({**meta, "path": path})
+    for market, posts in posts_by_market.items():
+        if posts:
+            index_meta, index_head, index_body = _blog_index(posts, market)
+            pages.append((f"(generated) {index_meta['path']}", index_meta, index_body, index_head, False,
+                          index_meta["path"], market))
     for name, meta, body, head_extra, draft, path, region in pages:
         copy = copy_for(region)
         alternates = _blog_alternates(region, path)
@@ -279,13 +373,15 @@ def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
             mapping["{{nav_" + key + "}}"] = ""
         for ck, cv in copy.items():
             mapping["{{c." + ck + "}}"] = cv
+        mapping.update(blog_links(region, markets, current=path in ("/blog", "/in/blog")))
         out = _apply(blog_layout.replace("{{content}}", body), mapping, f"blog/{name}")
         dest = out_dir / path.strip("/") / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(out, encoding=ENC)
         written += 1
         if not draft and meta.get("sitemap", True):
-            sitemap.append((path, meta.get("priority", "0.6"), alternates))
+            lastmod = meta.get("date_modified") or meta.get("date_published") or None
+            sitemap.append((path, meta.get("priority", "0.6"), alternates, lastmod))
     return written
 
 
@@ -334,9 +430,10 @@ def build() -> None:
 def render(out_dir: Path) -> None:
     layout = (SRC / "partials" / "layout.html").read_text(encoding=ENC)
     shutil.copytree(SRC / "static", out_dir)
-    sitemap: list[tuple[str, str, str | None]] = []
+    sitemap: list[tuple] = []  # (path, priority, alternates[, lastmod])
     today = dt.date.today().isoformat()
     pages_written = 0
+    markets = published_blog_markets()
     for page in sorted((SRC / "pages").glob("*.html")):
         raw = page.read_text(encoding=ENC)
         m = META_RE.match(raw)
@@ -384,6 +481,7 @@ def render(out_dir: Path) -> None:
                 mapping["{{nav_" + key + "}}"] = ' aria-current="page"' if nav == key else ""
             for ck, cv in copy.items():
                 mapping["{{c." + ck + "}}"] = cv
+            mapping.update(blog_links(region, markets))
             out = layout.replace("{{content}}", body)
             out = _apply(out, mapping, f"{page.name} [{region}]")
             dest = _out_file(out_dir, path)
@@ -396,12 +494,13 @@ def render(out_dir: Path) -> None:
     pages_written += build_blog(out_dir, layout, sitemap)
     # sitemap with hreflang annotations
     url_entries = []
-    for path, pr, alternates in sitemap:
+    for path, pr, alternates, *rest in sitemap:
+        lastmod = (rest[0] if rest else None) or today
         links = "".join(f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{url}"/>\n' for lang, url in alternates)
         url_entries.append(
             "  <url>\n"
             f"    <loc>{SITE_URL}{path}</loc>\n"
-            f"    <lastmod>{today}</lastmod>\n"
+            f"    <lastmod>{lastmod}</lastmod>\n"
             f"    <priority>{pr}</priority>\n"
             f"{links}"
             "  </url>"
