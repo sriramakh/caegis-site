@@ -93,9 +93,12 @@ must_contain(
     "https://cdn.razorpay.com/static/widget/subscription-button.js",
     'data-subscription_button_id="pl_U7I2GvjPhNKID1"',
     'data-subscription_button_id="pl_U7I4BpRcf8X1r0"',
-    "Monthly — ₹5,999/mo",
-    "Yearly — ₹59,999/yr (2 months free)",
+    'id="billing-monthly" value="monthly" checked',
+    'id="billing-yearly" value="yearly"',
+    "₹59,999",
+    "2 months free",
     "Pay for one month",
+    "activated automatically",
     'class="rzp-sub-form" data-plan="monthly"',
     'class="rzp-sub-form" data-plan="yearly"',
     "https://rzp.io/rzp/caegis-creator-monthly",
@@ -104,6 +107,11 @@ for rel in ("pricing.html", "us/pricing.html", "uk/pricing.html"):
     must_not(rel, re.compile(r"rzp\.io"), "Razorpay payment link must not appear outside India")
     must_not(rel, re.compile(r"pl_U7I2GvjPhNKID1|pl_U7I4BpRcf8X1r0"), "subscription button ids must not appear outside India")
     must_not(rel, re.compile(r"subscription-button\.js"), "Razorpay widget must not appear outside India")
+# Prices are shown in the page's own currency only: no "≈ US$..." conversions, no empty price notes.
+for f in sorted(PUBLIC.rglob("*.html")):
+    rel = f.relative_to(PUBLIC).as_posix()
+    must_not(rel, re.compile(r"≈\s*(?:from\s+)?US\$|\(approx\.\)|approximate conversion"), "currency conversion")
+    must_not(rel, re.compile(r'<p class="(?:usd|price-note)">\s*</p>'), "empty price note")
 
 # Features shipped with the creator release: on every home page, and true for every card under "in the product today"
 for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):

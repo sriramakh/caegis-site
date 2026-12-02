@@ -409,7 +409,8 @@ main:focus { outline: none; }
 .price .was { display: block; color: var(--ink-3); font-size: 1rem; line-height: 1.3; margin-bottom: .15rem; }
 .price .amt { display: block; font-size: 1.875rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; color: var(--ink); }
 .price .per { display: block; color: var(--ink-3); font-size: .875rem; }
-.usd { margin: .25rem 0 1rem; color: var(--ink-3); font-size: .8125rem; }
+.price-note { margin: .25rem 0 1rem; color: var(--ink-3); font-size: .8125rem; }
+.price + .plan-desc { margin-top: 1rem; }
 .plan-desc { color: var(--ink-2); font-size: .9rem; }
 .plan-list { flex: 1; list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .55rem; align-content: start; font-size: .875rem; color: var(--ink-2); }
 .plan-list li { position: relative; padding-left: 1.5rem; }
@@ -553,12 +554,36 @@ main:focus { outline: none; }
 .page-hero > .container, .page-hero > .wrap, .demo-section > .container { position: relative; }
 .prose .kicker, .prose .eyebrow { color: var(--accent); }
 
-/* Pricing: India Razorpay pay buttons on the creator card */
+/* Pricing: India Creator card - Monthly | Yearly toggle and the Razorpay subscription button.
+   The toggle is two radio buttons; :has() shows the [data-billing] elements of the checked one,
+   so it works without JavaScript. Without :has() support the monthly option stays shown. */
+.billing-toggle { display: inline-flex; gap: 2px; width: max-content; max-width: 100%; margin: 0 0 1rem; padding: 3px; min-width: 0; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-2); }
+.billing-toggle input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.billing-toggle label { display: inline-flex; align-items: center; gap: .45rem; min-height: 32px; padding: .3rem .95rem; border-radius: 999px; color: var(--ink-2); font-size: .875rem; font-weight: 600; cursor: pointer; transition: background-color 120ms var(--ease), color 120ms var(--ease); }
+.billing-toggle label:hover { color: var(--ink); }
+.billing-toggle input:checked + label { background: var(--accent); color: var(--on-accent); }
+.billing-toggle input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: 2px; }
+.billing-save { padding: 1px 7px; border-radius: 999px; background: var(--success-bg); color: var(--success-fg); font-size: .6875rem; font-weight: 600; line-height: 1.1rem; }
+.billing-toggle input:checked + label .billing-save { background: rgb(10 13 18 / .16); color: var(--on-accent); }
+.plan-creator [data-billing="yearly"] { display: none; }
+.plan-creator:has(#billing-yearly:checked) [data-billing="yearly"] { display: block; }
+.plan-creator:has(#billing-yearly:checked) [data-billing="monthly"] { display: none; }
 .plan-actions { display: grid; gap: 10px; margin-top: 4px; }
-.plan-pay-in { display: grid; gap: 10px; }
-.plan-pay-label { margin: 0; font-weight: 650; font-size: .875rem; color: var(--ink); }
-.plan-pay-option { display: grid; gap: 6px; }
-.plan-pay-option-label { margin: 0; font-weight: 650; font-size: .875rem; color: var(--ink); }
-.rzp-sub-form { margin: 0; }
-.plan-pay-fallback { margin: 4px 0 0; font-size: .82rem; }
-.plan-pay-fallback a { color: var(--muted, var(--ink)); text-decoration: underline; text-underline-offset: 2px; }
+.plan-pay-in { display: grid; gap: 8px; }
+.plan-pay-note { margin: 0; color: var(--ink-3); font-size: .8125rem; line-height: 1.45; }
+.plan-pay-note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+.plan-pay-note a:hover { color: var(--ink); }
+/* Razorpay's widget renders in the page: keep its button and branding, drop its white card and plan
+   box (the card above already shows the plan; the box stays in the page, visually hidden, because
+   the button needs its radio ticked). */
+.rzp-sub-form { margin: 0; min-height: 44px; }
+.rzp-sub-form .razorpay-subscription-button { display: block; width: 100%; max-width: none; padding: 0; }
+.rzp-sub-form .subscription-button-widget { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--ink); }
+.rzp-sub-form .subscription-button-widget .item-label { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rzp-sub-form .SubscriptionButton.SubscriptionButton--dark { display: block; width: 100%; height: 44px; margin: 0; border: 0; border-radius: var(--r-control); background: var(--accent) !important; color: var(--on-accent); font-family: var(--font); font-size: 1rem; font-style: normal; font-weight: 600; box-shadow: none; }
+.rzp-sub-form .SubscriptionButton.SubscriptionButton--dark:hover { background: var(--accent-hover) !important; }
+.rzp-sub-form .SubscriptionButton.SubscriptionButton--dark:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rzp-sub-form .SubscriptionButton svg { display: none; }
+.rzp-sub-form .SubscriptionButton-rzpBranding { margin-top: 6px; text-align: center; opacity: .75; }
+.rzp-sub-form .SubscriptionButton-rzpBranding .powered-by-razorpay, .rzp-sub-form .SubscriptionButton-rzpBranding .powered-by-razorpay span { color: var(--ink-3); font-size: .6875rem; text-decoration: none; }
+.rzp-sub-form .powered-by-razorpay svg path[fill="#072654"] { fill: var(--ink-2); }

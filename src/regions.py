@@ -7,8 +7,9 @@ Regions:
   default — same copy as US (x-default / rest of world), unprefixed URLs
 
 Pricing (documented for the parent report):
-  India keeps the existing INR agency list, with the same approximate USD references,
-  plus an Individual Creator launch price of ₹5,999/month (₹11,999 struck through).
+  India keeps the existing INR agency list (no currency conversions are shown), plus an
+  Individual Creator launch price of ₹5,999/month (₹11,999 struck through) or ₹59,999/year,
+  paid online through Razorpay.
   US list is the GTM plan international rate of ~1.5× the published USD
   approximations, then rounded: pilot $0–250, Starter $450, Pro $1,050,
   Enterprise from $2,700 per month. The creator launch price uses a clean
@@ -28,7 +29,7 @@ REGIONS = ("default", "in", "us", "uk")
 
 # India Individual Creator Razorpay billing (shown on /in/pricing only).
 # Subscription button IDs come from the Razorpay dashboard (Live, Active).
-# The hosted one-month Payment Page is a small fallback under the embeds.
+# The hosted one-month Payment Page is a small "no autopay" link under the button.
 CREATOR_SUB_WIDGET_JS = "https://cdn.razorpay.com/static/widget/subscription-button.js"
 CREATOR_SUB_MONTHLY_BUTTON_ID = "pl_U7I2GvjPhNKID1"  # plan_U7I06snOVIN9th ₹5,999/mo
 CREATOR_SUB_YEARLY_BUTTON_ID = "pl_U7I4BpRcf8X1r0"  # plan_U7I0bIkkimpiSD ₹59,999/yr
@@ -48,32 +49,83 @@ def _rzp_subscription_form(button_id: str, plan: str) -> str:
     )
 
 
+CREATOR_IN_MONTHLY = "₹5,999"
+CREATOR_IN_MONTHLY_WAS = "₹11,999"
+CREATOR_IN_YEARLY = "₹59,999"
+CREATOR_IN_YEARLY_PER_MONTH = "₹5,000"
+
+
+def india_creator_price_block() -> str:
+    """Monthly | Yearly toggle and the matching price for the India Creator card.
+
+    Plain radio buttons: keyboard and screen-reader friendly, and the switch works without
+    JavaScript (styles.css shows the [data-billing] elements of the checked option with :has()).
+    """
+    return "\n              ".join(
+        [
+            '<fieldset class="billing-toggle">',
+            '  <legend class="sr-only">Billing period</legend>',
+            '  <input type="radio" name="creator-billing" id="billing-monthly" value="monthly" checked>',
+            '  <label for="billing-monthly">Monthly</label>',
+            '  <input type="radio" name="creator-billing" id="billing-yearly" value="yearly">',
+            '  <label for="billing-yearly">Yearly <span class="billing-save">2 months free</span></label>',
+            "</fieldset>",
+            '<p class="price" data-billing="monthly">',
+            f'  <span class="was"><span class="sr-only">Was </span><s>{CREATOR_IN_MONTHLY_WAS}</s></span>',
+            f'  <span class="amt">{CREATOR_IN_MONTHLY}</span>',
+            '  <span class="per">/ month</span>',
+            "</p>",
+            '<p class="price" data-billing="yearly">',
+            '  <span class="was">Billed once a year</span>',
+            f'  <span class="amt">{CREATOR_IN_YEARLY}</span>',
+            f'  <span class="per">/ year · {CREATOR_IN_YEARLY_PER_MONTH} a month</span>',
+            "</p>",
+        ]
+    )
+
+
 def india_creator_pay_cta() -> str:
-    """Monthly/Yearly Razorpay subscription embeds for the India Creator card."""
+    """The Razorpay subscription button for the billing period chosen on the India Creator card.
+
+    Both embeds are in the page; styles.css shows only the selected one and restyles Razorpay's
+    widget to match the card (its plan box is hidden: the card already shows the price, and
+    main.js ticks the widget's plan so "Subscribe" works on the first click).
+    """
     monthly_id = CREATOR_SUB_MONTHLY_BUTTON_ID.strip()
     yearly_id = CREATOR_SUB_YEARLY_BUTTON_ID.strip()
     if not monthly_id and not yearly_id:
         return ""
-    parts = ['<div class="plan-pay-in">', '<p class="plan-pay-label">Pay online</p>']
+    parts = ['<div class="plan-pay-in">']
     if monthly_id:
-        parts.append('<div class="plan-pay-option">')
-        parts.append('<p class="plan-pay-option-label">Monthly — ₹5,999/mo</p>')
-        parts.append(_rzp_subscription_form(monthly_id, "monthly"))
-        parts.append("</div>")
+        parts.append(f'<div class="plan-pay-option" data-billing="monthly">{_rzp_subscription_form(monthly_id, "monthly")}</div>')
     if yearly_id:
-        parts.append('<div class="plan-pay-option">')
-        parts.append('<p class="plan-pay-option-label">Yearly — ₹59,999/yr (2 months free)</p>')
-        parts.append(_rzp_subscription_form(yearly_id, "yearly"))
-        parts.append("</div>")
+        parts.append(f'<div class="plan-pay-option" data-billing="yearly">{_rzp_subscription_form(yearly_id, "yearly")}</div>')
     page = CREATOR_PAY_IN_MONTHLY_PAGE.strip()
     if page:
         href = html.escape(page, quote=True)
         parts.append(
-            f'<p class="plan-pay-fallback">Prefer not to set up autopay? <a href="{href}" target="_blank" rel="noopener" data-track="cta_pricing_creator_pay_one_month">Pay for one month</a></p>'
+            f'<p class="plan-pay-note">Prefer not to set up autopay? <a href="{href}" target="_blank" rel="noopener" '
+            'data-track="cta_pricing_creator_pay_one_month">Pay for one month</a></p>'
         )
-    parts.append('<p class="plan-pay-fallback">After you pay, we set up your workspace and email your login to the address you used at checkout.</p>')
+    parts.append(
+        '<p class="plan-pay-note">After you pay, your account is activated automatically: sign in at '
+        '<a href="https://app.caegis.club/" data-track="nav_sign_in">app.caegis.club</a> with Google or the link we '
+        "email you.</p>"
+    )
     parts.append("</div>")
     return "\n                ".join(parts)
+
+
+def _standard_creator_price(c: dict[str, str]) -> str:
+    return "\n              ".join(
+        [
+            '<p class="price">',
+            f'  <span class="was"><span class="sr-only">Was </span><s>{c["price_creator_was"]}</s></span>',
+            f'  <span class="amt">{c["price_creator_amt"]}</span>',
+            f'  <span class="per">{c["price_creator_per"]}</span>',
+            "</p>",
+        ]
+    )
 
 
 # Path prefix for each region. "default" is the x-default (US-style) at the root.
@@ -451,21 +503,21 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "price_creator_was": "₹11,999",
         "price_creator_amt": "₹5,999",
         "price_creator_per": "/ month",
-        "price_creator_alt": "Launch price · ≈ US$72 / month (approx.)",
+        "price_creator_alt": "",
         "price_creator_li3": "Policy and ad-disclosure checks, English + 5 Indian languages",
         "price_pilot_amt": "₹0–15,000",
-        "price_pilot_alt": "≈ US$0–180 (approx.)",
+        "price_pilot_alt": "",
         "price_starter_amt": "₹25,000",
-        "price_starter_alt": "≈ US$300 / month (approx.)",
+        "price_starter_alt": "",
         "price_starter_li3": "Policy &amp; ad-disclosure checks, English + 5 Indian languages",
         "price_pro_amt": "₹60,000",
-        "price_pro_alt": "≈ US$700 / month (approx.)",
+        "price_pro_alt": "",
         "price_ent_per": "from ₹1.5 lakh / month",
-        "price_ent_alt": "≈ from US$1,800 / month (approx.), annual",
+        "price_ent_alt": "Annual agreement",
         "pricing_lead": "Individual creators can pay online via Razorpay — Monthly at ₹5,999, or Yearly at ₹59,999 (2 months free). Agencies typically begin with a 30-day pilot on a dedicated instance; agency plans are by invoice once your proposal is agreed.",
         "creator_pay_cta": india_creator_pay_cta(),
         "pricing_faq_pay": "Individual creators can pay online via Razorpay (monthly or yearly). Agency plans are by invoice once your proposal is agreed.",
-        "pricing_notes": "<strong>Notes.</strong> Agency INR prices exclude GST; the Individual Creator price is the amount charged at checkout. Individual creators can pay online via Razorpay (Monthly — ₹5,999/mo or Yearly — ₹59,999/yr, 2 months free). Agency plans are by invoice once your proposal is agreed. USD figures are approximate conversions for reference only; US and UK agencies receive a USD or GBP quote in their proposal. Review volumes are indicative and agreed per proposal. Optional paid lookups (music identification, web image search) are off by default and discussed separately. Pricing may change while we’re in the pilot phase.",
+        "pricing_notes": "<strong>Notes.</strong> Agency INR prices exclude GST; the Individual Creator price is the amount charged at checkout. Individual creators can pay online via Razorpay (Monthly — ₹5,999/mo or Yearly — ₹59,999/yr, 2 months free). Agency plans are by invoice once your proposal is agreed. Review volumes are indicative and agreed per proposal. Optional paid lookups (music identification, web image search) are off by default and discussed separately. Pricing may change while we’re in the pilot phase.",
         "pricing_faq_rules_q": "Do you support US and UK rules?",
         "pricing_faq_rules_a": "Yes, as market packs: choose the US or the UK as one of a review’s audience markets and disclosure wording is also checked against FTC guidance (US) or ASA, CAP and CMA guidance (UK) and cited to those regulators’ pages, alongside platform-policy and community-guidelines checks, repost matching, the rights ledger and evidence packs.",
         "demo_lead": "Share a few details and we’ll reply within two working days to set up a 30-minute walkthrough or a 30-day pilot.",
@@ -574,6 +626,10 @@ def copy_for(region: str) -> dict[str, str]:
         raise KeyError(region)
     c.update(_checklist(region))
     c["market_cards"] = _market_cards(region, c)
+    c["creator_price_block"] = india_creator_price_block() if region == "in" else _standard_creator_price(c)
+    # Line under each price ("GBP list, confirmed in your proposal"); none where there is nothing to add.
+    for key in [k for k in c if k.startswith("price_") and k.endswith("_alt")]:
+        c[key] = f'<p class="price-note">{c[key]}</p>' if c[key] else ""
     src = _sources({"in": _SRC_IN, "uk": _SRC_UK}.get(region, _SRC_US))
     c.update(src)
     # Regulator card in "Why it matters": India cites the CCPA source [8]; the UK both ASA [7] and CMA [8]; US the FTC [7].
