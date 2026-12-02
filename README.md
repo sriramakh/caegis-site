@@ -60,7 +60,7 @@ every 15 minutes: it publishes a new `main` only if every change since `DEPLOYED
 (after which it resumes). Install or update the timer with `bash /opt/caegis/site/deploy/install-blog-autopublish.sh`;
 pause it with `systemctl disable --now caegis-blog-publish.timer`; logs: `journalctl -u caegis-blog-publish`.
 To take an article down, delete its two files (`content/blog/<slug>.md`, `src/blog/<slug>.html`) and push.
-Manual deploys must keep `DEPLOYED_COMMIT` (`git log -1 --format="%H %s"`) and must not delete the server-only
+Manual deploys must copy the whole tree (README step 2, not just the files a commit changed), keep `DEPLOYED_COMMIT` (`git log -1 --format="%H %s"`) and must not delete the server-only
 `src/static/assets/img/outreach/` images.
 
 ## Local preview and tests
