@@ -557,3 +557,8 @@ main:focus { outline: none; }
 .plan-actions { display: grid; gap: 10px; margin-top: 4px; }
 .plan-pay-in { display: grid; gap: 10px; }
 .plan-pay-label { margin: 0; font-weight: 650; font-size: .875rem; color: var(--ink); }
+.plan-pay-option { display: grid; gap: 6px; }
+.plan-pay-option-label { margin: 0; font-weight: 650; font-size: .875rem; color: var(--ink); }
+.rzp-sub-form { margin: 0; }
+.plan-pay-fallback { margin: 4px 0 0; font-size: .82rem; }
+.plan-pay-fallback a { color: var(--muted, var(--ink)); text-decoration: underline; text-underline-offset: 2px; }

@@ -26,28 +26,48 @@ import html
 
 REGIONS = ("default", "in", "us", "uk")
 
-# India Individual Creator Razorpay payment pages (shown on /in/pricing only). Yearly stays hidden
-# until CREATOR_PAY_IN_YEARLY is set (one-line swap).
-CREATOR_PAY_IN_MONTHLY = "https://rzp.io/rzp/caegis-creator-monthly"
-CREATOR_PAY_IN_YEARLY = ""  # e.g. "https://rzp.io/rzp/caegis-creator-yearly"
+# India Individual Creator Razorpay billing (shown on /in/pricing only).
+# Subscription button IDs come from the Razorpay dashboard (Live, Active).
+# The hosted one-month Payment Page is a small fallback under the embeds.
+CREATOR_SUB_WIDGET_JS = "https://cdn.razorpay.com/static/widget/subscription-button.js"
+CREATOR_SUB_MONTHLY_BUTTON_ID = "pl_U7H1hieJ2kHKpo"  # plan_U7GzeiBLmMybFL ₹5,999/mo
+CREATOR_SUB_YEARLY_BUTTON_ID = "pl_U7H2bQ2z7XENkH"  # plan_U7H00Ww0Xqm3kH ₹59,999/yr
+CREATOR_PAY_IN_MONTHLY_PAGE = "https://rzp.io/rzp/caegis-creator-monthly"
+
+
+def _rzp_subscription_form(button_id: str) -> str:
+    bid = html.escape(button_id, quote=True)
+    src = html.escape(CREATOR_SUB_WIDGET_JS, quote=True)
+    return (
+        f'<form class="rzp-sub-form">'
+        f'<script src="{src}" data-subscription_button_id="{bid}" '
+        f'data-button_theme="brand-color" async></script>'
+        f"</form>"
+    )
 
 
 def india_creator_pay_cta() -> str:
-    """Monthly/Yearly pay buttons for the India Individual Creator card only."""
-    monthly = CREATOR_PAY_IN_MONTHLY.strip()
-    yearly = CREATOR_PAY_IN_YEARLY.strip()
-    if not monthly and not yearly:
+    """Monthly/Yearly Razorpay subscription embeds for the India Creator card."""
+    monthly_id = CREATOR_SUB_MONTHLY_BUTTON_ID.strip()
+    yearly_id = CREATOR_SUB_YEARLY_BUTTON_ID.strip()
+    if not monthly_id and not yearly_id:
         return ""
     parts = ['<div class="plan-pay-in">', '<p class="plan-pay-label">Pay online</p>']
-    if monthly:
-        href = html.escape(monthly, quote=True)
+    if monthly_id:
+        parts.append('<div class="plan-pay-option">')
+        parts.append('<p class="plan-pay-option-label">Monthly — ₹5,999/mo</p>')
+        parts.append(_rzp_subscription_form(monthly_id))
+        parts.append("</div>")
+    if yearly_id:
+        parts.append('<div class="plan-pay-option">')
+        parts.append('<p class="plan-pay-option-label">Yearly — ₹59,999/yr (2 months free)</p>')
+        parts.append(_rzp_subscription_form(yearly_id))
+        parts.append("</div>")
+    page = CREATOR_PAY_IN_MONTHLY_PAGE.strip()
+    if page:
+        href = html.escape(page, quote=True)
         parts.append(
-            f'<a class="btn btn-primary btn-block" href="{href}" target="_blank" rel="noopener" data-track="cta_pricing_creator_pay_monthly">Monthly — ₹5,999/mo</a>'
-        )
-    if yearly:
-        href = html.escape(yearly, quote=True)
-        parts.append(
-            f'<a class="btn btn-outline btn-block" href="{href}" target="_blank" rel="noopener" data-track="cta_pricing_creator_pay_yearly">Yearly — ₹59,999/yr (2 months free)</a>'
+            f'<p class="plan-pay-fallback"><a href="{href}" target="_blank" rel="noopener">Pay one month only</a></p>'
         )
     parts.append("</div>")
     return "\n                ".join(parts)
@@ -439,10 +459,10 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "price_pro_alt": "≈ US$700 / month (approx.)",
         "price_ent_per": "from ₹1.5 lakh / month",
         "price_ent_alt": "≈ from US$1,800 / month (approx.), annual",
-        "pricing_lead": "Individual creators can pay online via Razorpay at the monthly launch price. Agencies typically begin with a 30-day pilot on a dedicated instance; agency plans are by invoice once your proposal is agreed.",
+        "pricing_lead": "Individual creators can pay online via Razorpay — Monthly at ₹5,999, or Yearly at ₹59,999 (2 months free). Agencies typically begin with a 30-day pilot on a dedicated instance; agency plans are by invoice once your proposal is agreed.",
         "creator_pay_cta": india_creator_pay_cta(),
-        "pricing_faq_pay": "Individual creators can pay online via Razorpay (monthly, or yearly when that option is listed). Agency plans are by invoice once your proposal is agreed.",
-        "pricing_notes": "<strong>Notes.</strong> INR prices exclude GST. Individual creators can pay online via Razorpay (Monthly — ₹5,999/mo; Yearly — ₹59,999/yr, 2 months free, when that option is listed). Agency plans are by invoice once your proposal is agreed. USD figures are approximate conversions for reference only; US and UK agencies receive a USD or GBP quote in their proposal. Review volumes are indicative and agreed per proposal. Optional paid lookups (music identification, web image search) are off by default and discussed separately. Pricing may change while we’re in the pilot phase.",
+        "pricing_faq_pay": "Individual creators can pay online via Razorpay (monthly or yearly). Agency plans are by invoice once your proposal is agreed.",
+        "pricing_notes": "<strong>Notes.</strong> INR prices exclude GST. Individual creators can pay online via Razorpay (Monthly — ₹5,999/mo or Yearly — ₹59,999/yr, 2 months free). Agency plans are by invoice once your proposal is agreed. USD figures are approximate conversions for reference only; US and UK agencies receive a USD or GBP quote in their proposal. Review volumes are indicative and agreed per proposal. Optional paid lookups (music identification, web image search) are off by default and discussed separately. Pricing may change while we’re in the pilot phase.",
         "pricing_faq_rules_q": "Do you support US and UK rules?",
         "pricing_faq_rules_a": "Yes, as market packs: choose the US or the UK as one of a review’s audience markets and disclosure wording is also checked against FTC guidance (US) or ASA, CAP and CMA guidance (UK) and cited to those regulators’ pages, alongside platform-policy and community-guidelines checks, repost matching, the rights ledger and evidence packs.",
         "demo_lead": "Share a few details and we’ll reply within two working days to set up a 30-minute walkthrough or a 30-day pilot.",

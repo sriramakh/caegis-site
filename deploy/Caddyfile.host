@@ -27,6 +27,19 @@
 	}
 }
 
+# Marketing site only: allow Razorpay checkout popups to talk to the opener.
+(caegis_marketing_headers) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()"
+		Cross-Origin-Opener-Policy "same-origin-allow-popups"
+		-Server
+	}
+}
+
 # Umami, first-party: /u/script.js and /u/api/send only. The dashboard is not reachable through these sites.
 (umami_proxy) {
 	uri strip_prefix /u
@@ -48,8 +61,8 @@ caegis.club {
 		}
 		format json
 	}
-	import caegis_security_headers
-	header Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN}; connect-src 'self' {$ANALYTICS_ORIGIN}; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+	import caegis_marketing_headers
+	header Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN} https://cdn.razorpay.com https://checkout.razorpay.com https://cdnjs.cloudflare.com 'unsafe-eval'; connect-src 'self' {$ANALYTICS_ORIGIN} https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com https://cdn.razorpay.com; img-src 'self' data: https://cdn.razorpay.com https://razorpay.com; style-src 'self' 'unsafe-inline' https://cdn.razorpay.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com https://cdn.razorpay.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.razorpay.com https://checkout.razorpay.com https://pages.razorpay.com https://rzp.io; object-src 'none'; upgrade-insecure-requests"
 	encode zstd gzip
 	root * /opt/caegis/site/public
 

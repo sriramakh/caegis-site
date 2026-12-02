@@ -88,6 +88,21 @@ must_contain("us/pricing.html", "Ad-disclosure checks against platform rules and
 must_contain("uk/pricing.html", "Ad-disclosure checks against platform rules and ASA, CAP and CMA guidance", "Yes, as a UK market pack")
 must_contain("in/pricing.html", "Yes, as market packs")
 
+must_contain(
+    "in/pricing.html",
+    "https://cdn.razorpay.com/static/widget/subscription-button.js",
+    'data-subscription_button_id="pl_U7H1hieJ2kHKpo"',
+    'data-subscription_button_id="pl_U7H2bQ2z7XENkH"',
+    "Monthly — ₹5,999/mo",
+    "Yearly — ₹59,999/yr (2 months free)",
+    "Pay one month only",
+    "https://rzp.io/rzp/caegis-creator-monthly",
+)
+for rel in ("pricing.html", "us/pricing.html", "uk/pricing.html"):
+    must_not(rel, re.compile(r"rzp\.io"), "Razorpay payment link must not appear outside India")
+    must_not(rel, re.compile(r"pl_U7H1hieJ2kHKpo|pl_U7H2bQ2z7XENkH"), "subscription button ids must not appear outside India")
+    must_not(rel, re.compile(r"subscription-button\.js"), "Razorpay widget must not appear outside India")
+
 # Features shipped with the creator release: on every home page, and true for every card under "in the product today"
 for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
     must_contain(rel, "Everything below is in the product today", "Market-aware disclosure", "Brand-brief checks",
