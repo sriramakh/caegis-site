@@ -30,8 +30,8 @@ REGIONS = ("default", "in", "us", "uk")
 # Subscription button IDs come from the Razorpay dashboard (Live, Active).
 # The hosted one-month Payment Page is a small fallback under the embeds.
 CREATOR_SUB_WIDGET_JS = "https://cdn.razorpay.com/static/widget/subscription-button.js"
-CREATOR_SUB_MONTHLY_BUTTON_ID = "pl_U7H1hieJ2kHKpo"  # plan_U7GzeiBLmMybFL ₹5,999/mo
-CREATOR_SUB_YEARLY_BUTTON_ID = "pl_U7H2bQ2z7XENkH"  # plan_U7H00Ww0Xqm3kH ₹59,999/yr
+CREATOR_SUB_MONTHLY_BUTTON_ID = "pl_U7I2GvjPhNKID1"  # plan_U7I06snOVIN9th ₹5,999/mo
+CREATOR_SUB_YEARLY_BUTTON_ID = "pl_U7I4BpRcf8X1r0"  # plan_U7I0bIkkimpiSD ₹59,999/yr
 CREATOR_PAY_IN_MONTHLY_PAGE = "https://rzp.io/rzp/caegis-creator-monthly"
 
 

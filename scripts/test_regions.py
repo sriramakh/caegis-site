@@ -91,8 +91,8 @@ must_contain("in/pricing.html", "Yes, as market packs")
 must_contain(
     "in/pricing.html",
     "https://cdn.razorpay.com/static/widget/subscription-button.js",
-    'data-subscription_button_id="pl_U7H1hieJ2kHKpo"',
-    'data-subscription_button_id="pl_U7H2bQ2z7XENkH"',
+    'data-subscription_button_id="pl_U7I2GvjPhNKID1"',
+    'data-subscription_button_id="pl_U7I4BpRcf8X1r0"',
     "Monthly — ₹5,999/mo",
     "Yearly — ₹59,999/yr (2 months free)",
     "Pay for one month",
@@ -102,7 +102,7 @@ must_contain(
 )
 for rel in ("pricing.html", "us/pricing.html", "uk/pricing.html"):
     must_not(rel, re.compile(r"rzp\.io"), "Razorpay payment link must not appear outside India")
-    must_not(rel, re.compile(r"pl_U7H1hieJ2kHKpo|pl_U7H2bQ2z7XENkH"), "subscription button ids must not appear outside India")
+    must_not(rel, re.compile(r"pl_U7I2GvjPhNKID1|pl_U7I4BpRcf8X1r0"), "subscription button ids must not appear outside India")
     must_not(rel, re.compile(r"subscription-button\.js"), "Razorpay widget must not appear outside India")
 
 # Features shipped with the creator release: on every home page, and true for every card under "in the product today"
