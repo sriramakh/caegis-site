@@ -35,11 +35,13 @@ CREATOR_SUB_YEARLY_BUTTON_ID = "pl_U7H2bQ2z7XENkH"  # plan_U7H00Ww0Xqm3kH ₹59,
 CREATOR_PAY_IN_MONTHLY_PAGE = "https://rzp.io/rzp/caegis-creator-monthly"
 
 
-def _rzp_subscription_form(button_id: str) -> str:
+def _rzp_subscription_form(button_id: str, plan: str) -> str:
+    """Razorpay's subscription-button embed. main.js ticks the widget's single plan as soon as it renders
+    (otherwise "Subscribe Now" does nothing until the visitor clicks the plan box) and counts Subscribe clicks."""
     bid = html.escape(button_id, quote=True)
     src = html.escape(CREATOR_SUB_WIDGET_JS, quote=True)
     return (
-        f'<form class="rzp-sub-form">'
+        f'<form class="rzp-sub-form" data-plan="{html.escape(plan, quote=True)}">'
         f'<script src="{src}" data-subscription_button_id="{bid}" '
         f'data-button_theme="brand-color" async></script>'
         f"</form>"
@@ -56,19 +58,20 @@ def india_creator_pay_cta() -> str:
     if monthly_id:
         parts.append('<div class="plan-pay-option">')
         parts.append('<p class="plan-pay-option-label">Monthly — ₹5,999/mo</p>')
-        parts.append(_rzp_subscription_form(monthly_id))
+        parts.append(_rzp_subscription_form(monthly_id, "monthly"))
         parts.append("</div>")
     if yearly_id:
         parts.append('<div class="plan-pay-option">')
         parts.append('<p class="plan-pay-option-label">Yearly — ₹59,999/yr (2 months free)</p>')
-        parts.append(_rzp_subscription_form(yearly_id))
+        parts.append(_rzp_subscription_form(yearly_id, "yearly"))
         parts.append("</div>")
     page = CREATOR_PAY_IN_MONTHLY_PAGE.strip()
     if page:
         href = html.escape(page, quote=True)
         parts.append(
-            f'<p class="plan-pay-fallback"><a href="{href}" target="_blank" rel="noopener">Pay one month only</a></p>'
+            f'<p class="plan-pay-fallback">Prefer not to set up autopay? <a href="{href}" target="_blank" rel="noopener" data-track="cta_pricing_creator_pay_one_month">Pay for one month</a></p>'
         )
+    parts.append('<p class="plan-pay-fallback">After you pay, we set up your workspace and email your login to the address you used at checkout.</p>')
     parts.append("</div>")
     return "\n                ".join(parts)
 
@@ -462,7 +465,7 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "pricing_lead": "Individual creators can pay online via Razorpay — Monthly at ₹5,999, or Yearly at ₹59,999 (2 months free). Agencies typically begin with a 30-day pilot on a dedicated instance; agency plans are by invoice once your proposal is agreed.",
         "creator_pay_cta": india_creator_pay_cta(),
         "pricing_faq_pay": "Individual creators can pay online via Razorpay (monthly or yearly). Agency plans are by invoice once your proposal is agreed.",
-        "pricing_notes": "<strong>Notes.</strong> INR prices exclude GST. Individual creators can pay online via Razorpay (Monthly — ₹5,999/mo or Yearly — ₹59,999/yr, 2 months free). Agency plans are by invoice once your proposal is agreed. USD figures are approximate conversions for reference only; US and UK agencies receive a USD or GBP quote in their proposal. Review volumes are indicative and agreed per proposal. Optional paid lookups (music identification, web image search) are off by default and discussed separately. Pricing may change while we’re in the pilot phase.",
+        "pricing_notes": "<strong>Notes.</strong> Agency INR prices exclude GST; the Individual Creator price is the amount charged at checkout. Individual creators can pay online via Razorpay (Monthly — ₹5,999/mo or Yearly — ₹59,999/yr, 2 months free). Agency plans are by invoice once your proposal is agreed. USD figures are approximate conversions for reference only; US and UK agencies receive a USD or GBP quote in their proposal. Review volumes are indicative and agreed per proposal. Optional paid lookups (music identification, web image search) are off by default and discussed separately. Pricing may change while we’re in the pilot phase.",
         "pricing_faq_rules_q": "Do you support US and UK rules?",
         "pricing_faq_rules_a": "Yes, as market packs: choose the US or the UK as one of a review’s audience markets and disclosure wording is also checked against FTC guidance (US) or ASA, CAP and CMA guidance (UK) and cited to those regulators’ pages, alongside platform-policy and community-guidelines checks, repost matching, the rights ledger and evidence packs.",
         "demo_lead": "Share a few details and we’ll reply within two working days to set up a 30-minute walkthrough or a 30-day pilot.",

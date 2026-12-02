@@ -44,6 +44,36 @@
     else track(name);
   });
 
+  // --- Razorpay subscription buttons (/in/pricing). Each widget offers a single plan, but its "Subscribe Now"
+  // does nothing until that plan is ticked, so tick it as soon as the widget renders (and again on click, in case
+  // the widget re-rendered). Subscribe clicks count as pricing CTA clicks.
+  (function () {
+    var forms = document.querySelectorAll(".rzp-sub-form");
+    if (!forms.length) return;
+    function select(form) {
+      var radio = form.querySelector('input[name="plan_id"]');
+      if (!radio) return false;
+      if (!radio.checked) {
+        var label = radio.closest("label");
+        if (label) label.click(); else radio.click();
+      }
+      return true;
+    }
+    Array.prototype.forEach.call(forms, function (form) {
+      if (select(form) || !window.MutationObserver) return;
+      var obs = new MutationObserver(function () { if (select(form)) obs.disconnect(); });
+      obs.observe(form, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); }, 30000);
+    });
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest(".rzp-sub-form button");
+      if (!btn) return;
+      var form = btn.closest(".rzp-sub-form");
+      select(form);
+      track("pricing_cta_click", { cta: "cta_pricing_creator_subscribe_" + (form.getAttribute("data-plan") || "plan") });
+    }, true);
+  })();
+
   // --- Mobile nav
   var toggle = document.querySelector("[data-nav-toggle]");
   var nav = document.querySelector("[data-nav]");

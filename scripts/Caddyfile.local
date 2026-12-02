@@ -4,7 +4,11 @@
 	auto_https off
 }
 :8080 {
-	header Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+	# Same split as production: only /in/pricing (Razorpay subscription buttons) gets the wider policy.
+	@razorpay_page path /in/pricing /in/pricing/
+	@standard_page not path /in/pricing /in/pricing/
+	header @standard_page Content-Security-Policy "default-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+	header @razorpay_page Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn.razorpay.com https://checkout.razorpay.com 'unsafe-eval'; connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com; img-src 'self' data: https://cdn.razorpay.com; style-src 'self' 'unsafe-inline' https://cdn.razorpay.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'"
 	header X-Content-Type-Options "nosniff"
 	encode zstd gzip
 	root * {$SITE_ROOT}
@@ -15,8 +19,8 @@
 		redir /index.html / 308
 		@html path_regexp html ^(/.+)\.html$
 		redir @html {re.html.1} 308
-		@oldblog path_regexp oldblog ^/blog(/.*)?$
-		redir @oldblog /in/blog{re.oldblog.1} 308
+		@oldinblog path_regexp oldinblog ^/blog/(asci-influencer-guidelines-checklist)/?$
+		redir @oldinblog /in/blog/{re.oldinblog.1} 308
 		try_files {path} {path}.html {path}/index.html
 		header /assets/* Cache-Control "public, max-age=604800"
 		header ?Cache-Control "public, max-age=300"

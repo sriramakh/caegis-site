@@ -27,7 +27,8 @@
 	}
 }
 
-# Marketing site only: allow Razorpay checkout popups to talk to the opener.
+# Marketing site: the same headers as caegis_security_headers minus Cross-Origin-Opener-Policy, which caegis.club sets
+# per page below (Razorpay Checkout on /in/pricing needs popups that can talk to the opener).
 (caegis_marketing_headers) {
 	header {
 		Strict-Transport-Security "max-age=31536000"
@@ -35,7 +36,6 @@
 		X-Frame-Options "DENY"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()"
-		Cross-Origin-Opener-Policy "same-origin-allow-popups"
 		-Server
 	}
 }
@@ -62,7 +62,19 @@ caegis.club {
 		format json
 	}
 	import caegis_marketing_headers
-	header Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN} https://cdn.razorpay.com https://checkout.razorpay.com https://cdnjs.cloudflare.com 'unsafe-eval'; connect-src 'self' {$ANALYTICS_ORIGIN} https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com https://cdn.razorpay.com; img-src 'self' data: https://cdn.razorpay.com https://razorpay.com; style-src 'self' 'unsafe-inline' https://cdn.razorpay.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com https://cdn.razorpay.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.razorpay.com https://checkout.razorpay.com https://pages.razorpay.com https://rzp.io; object-src 'none'; upgrade-insecure-requests"
+	# Every page gets the strict policy, except /in/pricing, which embeds Razorpay's subscription buttons and opens
+	# Razorpay Checkout. The widget evaluates code, injects inline styles and loads Google Fonts, so only that page
+	# allows them (tested 2026-12-03 with the live widget: renders and opens Checkout with exactly this policy).
+	@razorpay_page path /in/pricing /in/pricing/
+	@standard_page not path /in/pricing /in/pricing/
+	header @standard_page {
+		Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN}; connect-src 'self' {$ANALYTICS_ORIGIN}; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+		Cross-Origin-Opener-Policy "same-origin"
+	}
+	header @razorpay_page {
+		Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN} https://cdn.razorpay.com https://checkout.razorpay.com 'unsafe-eval'; connect-src 'self' {$ANALYTICS_ORIGIN} https://api.razorpay.com https://lumberjack.razorpay.com; img-src 'self' data: https://cdn.razorpay.com; style-src 'self' 'unsafe-inline' https://cdn.razorpay.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; upgrade-insecure-requests"
+		Cross-Origin-Opener-Policy "same-origin-allow-popups"
+	}
 	encode zstd gzip
 	root * /opt/caegis/site/public
 

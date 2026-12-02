@@ -95,7 +95,9 @@ must_contain(
     'data-subscription_button_id="pl_U7H2bQ2z7XENkH"',
     "Monthly — ₹5,999/mo",
     "Yearly — ₹59,999/yr (2 months free)",
-    "Pay one month only",
+    "Pay for one month",
+    'class="rzp-sub-form" data-plan="monthly"',
+    'class="rzp-sub-form" data-plan="yearly"',
     "https://rzp.io/rzp/caegis-creator-monthly",
 )
 for rel in ("pricing.html", "us/pricing.html", "uk/pricing.html"):
