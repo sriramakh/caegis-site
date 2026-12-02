@@ -16,7 +16,7 @@ Pricing (documented for the parent report):
   $129 struck through to $69/month (not the 1.5× agency markup).
   UK is that USD list converted at £1 = $1.25 and rounded: pilot £0–200,
   Starter £350, Pro £850, Enterprise from £2,200 per month. Creator is
-  £99 struck through to £55/month. All creator plans include up to 30
+  £99 struck through to £55/month. All creator plans include up to 100
   video reviews a month; extras are agreed in the proposal, as with other tiers.
 """
 

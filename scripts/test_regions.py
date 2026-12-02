@@ -71,10 +71,10 @@ if (PUBLIC / "blog" / "index.html").exists() and "<h1 id=\"blog-title\">Blog</h1
 for rel in ("index.html", "us/index.html", "uk/index.html"):
     must_contain(rel, "YouTube, Instagram and TikTok rules", "TikTok Community Guidelines", "90 rules", "Do you support TikTok?")
 must_contain("in/index.html", "blocked in India since June 2020", "90 rules", "official YouTube and Instagram rules")
-must_contain("in/pricing.html", "₹25,000", "₹60,000", "₹1.5 lakh", "₹11,999", "₹5,999", "Individual Creator", "Up to 30 video reviews a month")
-must_contain("us/pricing.html", "$450", "$1,050", "$2,700", "FTC", "$129", "$69", "Individual Creator", "Up to 30 video reviews a month")
+must_contain("in/pricing.html", "₹25,000", "₹60,000", "₹1.5 lakh", "₹11,999", "₹5,999", "Individual Creator", "Up to 100 video reviews a month")
+must_contain("us/pricing.html", "$450", "$1,050", "$2,700", "FTC", "$129", "$69", "Individual Creator", "Up to 100 video reviews a month")
 must_contain("pricing.html", "$450", "$1,050", "$2,700", "$129", "$69", "Individual Creator")
-must_contain("uk/pricing.html", "£350", "£850", "£2,200", "ASA/CAP", "£99", "£55", "Individual Creator", "Up to 30 video reviews a month")
+must_contain("uk/pricing.html", "£350", "£850", "£2,200", "ASA/CAP", "£99", "£55", "Individual Creator", "Up to 100 video reviews a month")
 must_contain("us/index.html", "FTC Endorsement Guides",
              "Disclosure wording checked against FTC guidance, cited to the FTC’s own pages",
              "a US pack of FTC guidance", "Checked against FTC guidance and platform rules for the audience markets you choose, cited")
