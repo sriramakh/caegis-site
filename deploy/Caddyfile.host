@@ -141,7 +141,7 @@ app.caegis.club {
 	# Everything needs a signed-in session (or the pilot's Basic login) except: analytics (/u/), the sign-in
 	# pages and their static assets, the sign-in API, the Razorpay webhook (verified by its signature) and
 	# the health probes. Signed-out page visits get a redirect to /login from the API's /auth/verify.
-	@needsauth not path /u/* /login /login/* /_next/static/* /favicon.ico /api/auth/* /api/billing/razorpay/webhook /api/health/live /api/health/ready
+	@needsauth not path /u/* /login /login/* /_next/static/* /favicon.ico /icon.svg /apple-icon.png /api/auth/* /api/billing/razorpay/webhook /api/health/live /api/health/ready
 	forward_auth @needsauth 127.0.0.1:8097 {
 		uri /auth/verify
 	}
