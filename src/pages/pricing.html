@@ -20,6 +20,7 @@
               {{c.price_creator_alt}}
               <p class="plan-desc">For individual creators who want their own videos checked before they go live.</p>
               <ul class="plan-list" role="list">
+                <li><strong>Try it free:</strong> your first 3 video reviews, no card needed</li>
                 <li>Up to 100 video reviews a month</li>
                 <li>A dedicated workspace with a single login</li>
                 <li>{{c.price_cg_li}}</li>
@@ -29,6 +30,7 @@
               </ul>
               <div class="plan-actions">
                 {{c.creator_pay_cta}}
+                <a class="btn {{c.trial_btn}} btn-block" href="https://app.caegis.club/" data-track="cta_trial_plan">Start free trial: 3 reviews</a>
                 <a class="btn btn-outline btn-block" href="{{prefix}}/demo?plan=creator" data-track="cta_pricing_creator">Talk to us</a>
               </div>
             </article>
@@ -113,6 +115,10 @@
           <h2 id="pfaq-title">Pricing questions</h2>
         </div>
         <div class="faq">
+          <details>
+            <summary>Is there a free trial?</summary>
+            <p>Yes, for individual creators. Sign up at <a href="https://app.caegis.club/" data-track="cta_trial_faq">app.caegis.club</a> with Google or your email and your first 3 video reviews are free, with no card needed. {{c.trial_upgrade}}</p>
+          </details>
           <details>
             <summary>What counts as a review?</summary>
             <p>One video analysed with its caption and hashtags — a Short, a Reel or a long-form video up to 30 minutes. Re-running a review after edits is part of the same piece of work; we agree the details in your proposal.</p>

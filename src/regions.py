@@ -110,7 +110,7 @@ def india_creator_pay_cta() -> str:
     parts.append(
         '<p class="plan-pay-note">After you pay, your account is activated automatically: sign in at '
         '<a href="https://app.caegis.club/" data-track="nav_sign_in">app.caegis.club</a> with Google or the link we '
-        "email you.</p>"
+        "email you. On the free trial? Pay with the same email and it upgrades straight away.</p>"
     )
     parts.append("</div>")
     return "\n                ".join(parts)
@@ -327,6 +327,8 @@ def _us() -> dict[str, str]:
         # Pricing
         "pricing_lead": "Individual creators can start on a monthly launch price. Agencies typically begin with a 30-day pilot on a dedicated instance. Plans are confirmed in a written proposal — there’s no self-serve checkout yet.",
         "creator_pay_cta": "",
+        "trial_btn": "btn-primary",
+        "trial_upgrade": "When you want the full plan, talk to us and we’ll move your account onto it.",
         "pricing_faq_pay": "By invoice, once your proposal is agreed. There is no card checkout on this site.",
         "price_cg_li": "YouTube, Instagram/Meta and TikTok community-guideline risk flags",
         "price_creator_was": "$129",
@@ -516,6 +518,8 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "price_ent_alt": "Annual agreement",
         "pricing_lead": "Individual creators can pay online via Razorpay — Monthly at ₹5,999, or Yearly at ₹59,999 (2 months free). Agencies typically begin with a 30-day pilot on a dedicated instance; agency plans are by invoice once your proposal is agreed.",
         "creator_pay_cta": india_creator_pay_cta(),
+        "trial_btn": "btn-outline",
+        "trial_upgrade": "When you want more, subscribe on the pricing page with the same email and your account upgrades straight away.",
         "pricing_faq_pay": "Individual creators can pay online via Razorpay (monthly or yearly). Agency plans are by invoice once your proposal is agreed.",
         "pricing_notes": "<strong>Notes.</strong> Agency INR prices exclude GST; the Individual Creator price is the amount charged at checkout. Individual creators can pay online via Razorpay (Monthly — ₹5,999/mo or Yearly — ₹59,999/yr, 2 months free). Agency plans are by invoice once your proposal is agreed. Review volumes are indicative and agreed per proposal. Optional paid lookups (music identification, web image search) are off by default and discussed separately. Pricing may change while we’re in the pilot phase.",
         "pricing_faq_rules_q": "Do you support US and UK rules?",

@@ -38,7 +38,8 @@
     if (!el) return;
     var name = el.getAttribute("data-track");
     if (name === "lead_submit" || name === "checklist_submit") return;  // sent after the server accepts the form
-    if (isPricingCta(name)) track("pricing_cta_click", { cta: name });
+    if (/^cta_trial_/.test(name)) track("trial_cta_click", { cta: name });
+    else if (isPricingCta(name)) track("pricing_cta_click", { cta: name });
     else if (name === "checklist_download") track("checklist_download", { file: (el.getAttribute("href") || "").split("/").pop() });
     else if (name === "nav_sign_in") track("app_sign_in_click", { cta: name });
     else track(name);

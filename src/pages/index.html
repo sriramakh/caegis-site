@@ -9,9 +9,9 @@
           <p class="hero-sub">For independent creators, and for the agencies and managers who post for them.</p>
           <div class="btn-row">
             <a class="btn btn-primary btn-lg" href="{{prefix}}/demo" data-track="cta_hero_pilot">Book a pilot <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-secondary btn-lg" href="{{prefix}}/pricing" data-track="cta_hero_pricing">See pricing</a>
+            <a class="btn btn-secondary btn-lg" href="https://app.caegis.club/" data-track="cta_trial_hero">Try 3 reviews free</a>
           </div>
-          <p class="hero-aside">Or start with the <a href="{{prefix}}/checklist" data-track="cta_hero_checklist">free 2026 disclosure checklist</a> (PDF).</p>
+          <p class="hero-aside">Free trial: your first 3 video reviews, no card needed. Or see <a href="{{prefix}}/pricing" data-track="cta_hero_pricing">pricing</a>, or start with the <a href="{{prefix}}/checklist" data-track="cta_hero_checklist">free 2026 disclosure checklist</a> (PDF).</p>
           <ul class="hero-points ticks" role="list">
             <li class="span-2">{{c.hero_point_disclosure}}</li>
             <li>Instant caption check, nothing stored</li>
@@ -332,7 +332,8 @@
           <h2 id="creators-title">Check your own videos before you hit Publish.</h2>
           <p class="sec-lead">Caegis has a creator workspace as well as an agency one. Run your {{c.creator_formats}} through the same checks agencies use, without a compliance team.</p>
           <p class="creator-price"><span class="was"><span class="sr-only">Was </span><s>{{c.price_creator_was}}</s></span> <span class="amt">{{c.price_creator_amt}}</span> <span class="per">{{c.price_creator_per}}</span> <span class="badge badge-accent">Launch price</span></p>
-          <div class="btn-row"><a class="btn btn-secondary" href="{{prefix}}/pricing" data-track="cta_creators_pricing">See the creator plan</a></div>
+          <p>Try it first: sign up with Google or your email and your first 3 video reviews are free. No card needed.</p>
+          <div class="btn-row"><a class="btn btn-primary" href="https://app.caegis.club/" data-track="cta_trial_creators">Start your free trial</a> <a class="btn btn-secondary" href="{{prefix}}/pricing" data-track="cta_creators_pricing">See the creator plan</a></div>
         </div>
         <ul class="ticks ticks-lg panel" role="list">
           <li>Paste a caption for an instant disclosure check, with a corrected caption if a label is unclear</li>
@@ -402,8 +403,8 @@
             <p class="pcard-badge">Launch price</p>
             <h3>Individual Creator</h3>
             <p class="pcard-price"><span class="was"><span class="sr-only">Was </span><s>{{c.price_creator_was}}</s></span> <span class="amt">{{c.price_creator_amt}}</span> <span class="per">{{c.price_creator_per}}</span></p>
-            <p class="pcard-desc">Your own videos, checked before they go live. Up to 100 video reviews a month.</p>
-            <a class="btn btn-secondary btn-block" href="{{prefix}}/demo?plan=creator" data-track="cta_home_price_creator">Talk to us</a>
+            <p class="pcard-desc">Your own videos, checked before they go live. Up to 100 video reviews a month. Try 3 reviews free first.</p>
+            <a class="btn btn-secondary btn-block" href="https://app.caegis.club/" data-track="cta_trial_home_card">Start free trial</a>
           </article>
           <article class="pcard pcard-accent">
             <p class="pcard-badge">Agencies start here</p>
@@ -477,6 +478,10 @@
             <summary>What happens to my video?</summary>
             <p>It is deleted automatically after 72 hours by default, and you can delete it any time. Large files are turned into a 1080p working copy with location metadata stripped. Only a fingerprint is kept for repost matching, and you control how long.</p>
           </details>
+          <details>
+            <summary>Can I try Caegis for free?</summary>
+            <p>Yes. Sign up at <a href="https://app.caegis.club/" data-track="cta_trial_faq">app.caegis.club</a> with Google or your email and your first 3 video reviews are free, with no card needed. {{c.trial_upgrade}} Agencies can also book a 30-day pilot.</p>
+          </details>
 {{c.faq_extra}}
           <details>
             <summary>Do you support TikTok?</summary>
@@ -516,8 +521,9 @@
         <p class="sec-lead">Review it first. Most fixes take ten seconds; most appeals take weeks. {{c.cta_band_p}}</p>
         <div class="btn-row btn-row-center">
           <a class="btn btn-primary btn-lg" href="{{prefix}}/demo" data-track="cta_band_pilot">Book a pilot <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-secondary btn-lg" href="{{prefix}}/pricing" data-track="cta_band_pricing">See pricing</a>
+          <a class="btn btn-secondary btn-lg" href="https://app.caegis.club/" data-track="cta_trial_band">Try 3 reviews free</a>
         </div>
+        <p class="hero-aside">Creators: no card needed for the free trial. <a href="{{prefix}}/pricing" data-track="cta_band_pricing">See pricing</a></p>
       </div>
     </section>
 
