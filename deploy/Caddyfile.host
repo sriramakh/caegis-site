@@ -129,7 +129,7 @@ www.caegis.club {
 
 # app.caegis.club — the CreatorShield app (agency pilot instance), live since 2026-11-30.
 # The app stack runs from /opt/caegis/creatorshield with deploy/creatorshield.hostcaddy.yml (DEPLOY.md, step 7):
-# API on 127.0.0.1:8097, frontend on 127.0.0.1:8098. Every request (pages, API, downloads) passes the API login first.
+# API on 127.0.0.1:8097, frontend on 127.0.0.1:8098. The site root (/) is a public landing page; other requests pass the API login first.
 app.caegis.club {
 	tls {$ACME_EMAIL}
 
@@ -138,10 +138,10 @@ app.caegis.club {
 		max_size 5121MB
 	}
 
-	# Everything needs a signed-in session (or the pilot's Basic login) except: analytics (/u/), the sign-in
-	# pages and their static assets, the sign-in API, the Razorpay webhook (verified by its signature) and
-	# the health probes. Signed-out page visits get a redirect to /login from the API's /auth/verify.
-	@needsauth not path /u/* /login /login/* /_next/static/* /favicon.ico /icon.svg /apple-icon.png /api/auth/* /api/billing/razorpay/webhook /api/health/live /api/health/ready
+	# Everything needs a signed-in session (or the pilot's Basic login) except: the public landing at /,
+	# analytics (/u/), the sign-in pages and their static assets, the sign-in API, the Razorpay webhook
+	# (verified by its signature) and the health probes.
+	@needsauth not path / /u/* /login /login/* /_next/static/* /favicon.ico /icon.svg /apple-icon.png /api/auth/* /api/billing/razorpay/webhook /api/health/live /api/health/ready
 	forward_auth @needsauth 127.0.0.1:8097 {
 		uri /auth/verify
 	}
@@ -160,6 +160,14 @@ app.caegis.club {
 		-Server
 	}
 
+	# Public HTML landing for signed-out visitors and reviewers. Exact / only; directory contains this
+	# file alone (not deploy/.env). Signed-in users still use /login and /dashboard as before.
+	@approot path /
+	handle @approot {
+		root * /opt/caegis/site/deploy/app-public-root
+		rewrite * /index.html
+		file_server
+	}
 	handle /u/* {
 		request_body {
 			max_size 16KB
