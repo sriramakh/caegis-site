@@ -35,6 +35,69 @@ CREATOR_SUB_MONTHLY_BUTTON_ID = "pl_U7I2GvjPhNKID1"  # plan_U7I06snOVIN9th ₹5,
 CREATOR_SUB_YEARLY_BUTTON_ID = "pl_U7I4BpRcf8X1r0"  # plan_U7I0bIkkimpiSD ₹59,999/yr
 CREATOR_PAY_IN_MONTHLY_PAGE = "https://rzp.io/rzp/caegis-creator-monthly"
 
+# US and UK Individual Creator billing through Paddle (merchant of record). Client token is the
+# public live_ token; checkout opens only on the approved domain caegis.club.
+PADDLE_CLIENT_TOKEN = "live_06de36c07b5a7b1a3513ac26937"
+PADDLE_PRICE_CREATOR = {
+    "default": "pri_01m94qhw5960tsjgt7g5f84scw",  # USD $69/mo (root /pricing, US-style)
+    "us": "pri_01m94qhw5960tsjgt7g5f84scw",
+    "uk": "pri_01m94qjd3qx6h3prajmarmc0ns",  # GBP £55/mo
+}
+PADDLE_JS = "https://cdn.paddle.com/paddle/v2/paddle.js"
+PADDLE_CHECKOUT_JS = "/assets/js/paddle-checkout.js?v=20261206"
+
+
+def paddle_enabled(region: str) -> bool:
+    return bool(PADDLE_CLIENT_TOKEN.strip() and PADDLE_PRICE_CREATOR.get(region, "").strip())
+
+
+def _paddle_scripts() -> str:
+    token = html.escape(PADDLE_CLIENT_TOKEN.strip(), quote=True)
+    return "\n                ".join(
+        [
+            f'<div id="paddle-boot" hidden data-paddle-token="{token}"></div>',
+            f'<script src="{PADDLE_JS}" defer></script>',
+            f'<script src="{PADDLE_CHECKOUT_JS}" defer></script>',
+        ]
+    )
+
+
+def paddle_homepage_boot(region: str) -> str:
+    """Load Paddle.js on the default payment link (https://caegis.club/) so ?_ptxn= opens checkout."""
+    if region != "default" or not PADDLE_CLIENT_TOKEN.strip():
+        return ""
+    return _paddle_scripts()
+
+
+def paddle_creator_pay_cta(region: str) -> str:
+    """Subscribe button for the US/UK (and root) Creator card; opens Paddle overlay checkout."""
+    if not paddle_enabled(region):
+        return ""
+    token = html.escape(PADDLE_CLIENT_TOKEN.strip(), quote=True)
+    price = html.escape(PADDLE_PRICE_CREATOR[region].strip(), quote=True)
+    amount = {"default": "$69", "us": "$69", "uk": "£55"}[region]
+    prefix = {"default": "", "us": "/us", "uk": "/uk"}[region]
+    success = html.escape(f"https://caegis.club{prefix}/payment-thanks", quote=True)
+    return "\n                ".join(
+        [
+            '<div class="plan-pay-in">',
+            f'<button type="button" class="btn btn-primary btn-block" data-paddle-token="{token}" '
+            f'data-paddle-price="{price}" data-paddle-success="{success}" '
+            f'data-track="cta_pricing_creator_subscribe">Subscribe: {amount}/month</button>',
+            "</div>",
+            _paddle_scripts(),
+        ]
+    )
+
+
+def apply_paddle_cta(c: dict[str, str], region: str) -> None:
+    """Add the Subscribe CTA on US/UK/root pricing only. India and all other wording stay as they are."""
+    c["paddle_boot"] = paddle_homepage_boot(region)
+    if region in ("default", "us", "uk") and paddle_enabled(region):
+        c["creator_pay_cta"] = paddle_creator_pay_cta(region)
+        c["trial_btn"] = "btn-outline"
+
+
 
 def _rzp_subscription_form(button_id: str, plan: str) -> str:
     """Razorpay's subscription-button embed. main.js ticks the widget's single plan as soon as it renders
@@ -639,6 +702,7 @@ def copy_for(region: str) -> dict[str, str]:
     # Regulator card in "Why it matters": India cites the CCPA source [8]; the UK both ASA [7] and CMA [8]; US the FTC [7].
     c["shift3_refs"] = {"in": src["ref8"], "uk": src["ref7"] + src["ref8"]}.get(region, src["ref7"])
     c["ref_s3"], c["ref_s4"] = (src["ref7"], src["ref8"]) if region == "in" else (src["ref9"], src["ref9"])
+    apply_paddle_cta(c, region)
     return c
 
 

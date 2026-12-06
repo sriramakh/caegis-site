@@ -107,6 +107,31 @@ for rel in ("pricing.html", "us/pricing.html", "uk/pricing.html"):
     must_not(rel, re.compile(r"rzp\.io"), "Razorpay payment link must not appear outside India")
     must_not(rel, re.compile(r"pl_U7I2GvjPhNKID1|pl_U7I4BpRcf8X1r0"), "subscription button ids must not appear outside India")
     must_not(rel, re.compile(r"subscription-button\.js"), "Razorpay widget must not appear outside India")
+
+must_contain(
+    "us/pricing.html",
+    "https://cdn.paddle.com/paddle/v2/paddle.js",
+    "pri_01m94qhw5960tsjgt7g5f84scw",
+    "Subscribe: $69/month",
+    "https://caegis.club/us/payment-thanks",
+)
+must_contain(
+    "pricing.html",
+    "https://cdn.paddle.com/paddle/v2/paddle.js",
+    "pri_01m94qhw5960tsjgt7g5f84scw",
+    "Subscribe: $69/month",
+)
+must_contain(
+    "uk/pricing.html",
+    "https://cdn.paddle.com/paddle/v2/paddle.js",
+    "pri_01m94qjd3qx6h3prajmarmc0ns",
+    "Subscribe: £55/month",
+    "https://caegis.club/uk/payment-thanks",
+)
+must_contain("index.html", "https://cdn.paddle.com/paddle/v2/paddle.js", 'id="paddle-boot"')
+must_not("in/pricing.html", re.compile(r"cdn\.paddle\.com|pri_01m94"), "Paddle must not appear on India pricing")
+must_not("in/index.html", re.compile(r"cdn\.paddle\.com"), "Paddle.js must not load on the India home page")
+must_contain("us/payment-thanks.html", "Payment received.", "https://app.caegis.club/login")
 # Prices are shown in the page's own currency only: no "≈ US$..." conversions, no empty price notes.
 for f in sorted(PUBLIC.rglob("*.html")):
     rel = f.relative_to(PUBLIC).as_posix()

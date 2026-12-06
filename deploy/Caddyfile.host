@@ -66,13 +66,19 @@ caegis.club {
 	# Razorpay Checkout. The widget evaluates code, injects inline styles and loads Google Fonts, so only that page
 	# allows them (tested 2026-12-03 with the live widget: renders and opens Checkout with exactly this policy).
 	@razorpay_page path /in/pricing /in/pricing/
-	@standard_page not path /in/pricing /in/pricing/
+	@paddle_page path / /pricing /pricing/ /us/pricing /us/pricing/ /uk/pricing /uk/pricing/
+	@standard_page not path /in/pricing /in/pricing/ / /pricing /pricing/ /us/pricing /us/pricing/ /uk/pricing /uk/pricing/
 	header @standard_page {
 		Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN}; connect-src 'self' {$ANALYTICS_ORIGIN}; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
 		Cross-Origin-Opener-Policy "same-origin"
 	}
 	header @razorpay_page {
 		Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN} https://cdn.razorpay.com https://checkout.razorpay.com 'unsafe-eval'; connect-src 'self' {$ANALYTICS_ORIGIN} https://api.razorpay.com https://lumberjack.razorpay.com; img-src 'self' data: https://cdn.razorpay.com; style-src 'self' 'unsafe-inline' https://cdn.razorpay.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; upgrade-insecure-requests"
+		Cross-Origin-Opener-Policy "same-origin-allow-popups"
+	}
+	# Paddle.js overlay checkout (approved domain caegis.club only): default payment link at /, plus US/UK pricing.
+	header @paddle_page {
+		Content-Security-Policy "default-src 'self'; script-src 'self' {$ANALYTICS_ORIGIN} https://cdn.paddle.com; connect-src 'self' {$ANALYTICS_ORIGIN} https://api.paddle.com https://checkout-service.paddle.com https://buy.paddle.com https://cdn.paddle.com; img-src 'self' data: https://cdn.paddle.com https://buy.paddle.com https://checkout.paddle.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com; font-src 'self' https://cdn.paddle.com; frame-src https://buy.paddle.com https://checkout.paddle.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://buy.paddle.com https://checkout.paddle.com; object-src 'none'; upgrade-insecure-requests"
 		Cross-Origin-Opener-Policy "same-origin-allow-popups"
 	}
 	encode zstd gzip
@@ -139,9 +145,9 @@ app.caegis.club {
 	}
 
 	# Everything needs a signed-in session (or the pilot's Basic login) except: the public landing at /,
-	# analytics (/u/), the sign-in pages and their static assets, the sign-in API, the Razorpay webhook
-	# (verified by its signature) and the health probes.
-	@needsauth not path / /u/* /login /login/* /_next/static/* /favicon.ico /icon.svg /apple-icon.png /api/auth/* /api/billing/razorpay/webhook /api/health/live /api/health/ready
+	# analytics (/u/), the sign-in pages and their static assets, the sign-in API, the Razorpay and Paddle webhooks
+	# (verified by their signatures) and the health probes.
+	@needsauth not path / /u/* /login /login/* /_next/static/* /favicon.ico /icon.svg /apple-icon.png /api/auth/* /api/billing/razorpay/webhook /api/billing/paddle/webhook /api/health/live /api/health/ready
 	forward_auth @needsauth 127.0.0.1:8097 {
 		uri /auth/verify
 	}
