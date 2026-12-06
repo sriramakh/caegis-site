@@ -262,6 +262,13 @@ if "xhtml:link" not in sm or 'hreflang="en-GB"' not in sm:
 for rel in ("privacy.html", "in/privacy.html", "us/privacy.html", "uk/privacy.html"):
     must_contain(rel, "db-ip.com", "CC BY 4.0")
 
+must_contain("sitemap.xml", "https://caegis.club/refund</loc>", "https://caegis.club/us/refund</loc>")
+must_contain("index.html", 'href="/refund">Refund policy</a>')
+must_contain("us/pricing.html", 'href="/us/refund">Refund policy</a>')
+for rel in ("refund.html", "us/refund.html", "uk/refund.html", "in/refund.html"):
+    must_not(rel, re.compile(r"<mark>|\[(?:LEGAL|REGISTERED|DATE)"), "legal placeholder")
+    must_contain(rel, "14 days", "hello@caegis.club", "Paddle.com", "Prices include tax", "Caegis Club (Srirama K H)")
+
 if ISSUES:
     print("FAIL")
     for i in ISSUES:
