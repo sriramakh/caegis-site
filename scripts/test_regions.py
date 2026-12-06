@@ -267,7 +267,11 @@ must_contain("index.html", 'href="/refund">Refund policy</a>')
 must_contain("us/pricing.html", 'href="/us/refund">Refund policy</a>')
 for rel in ("refund.html", "us/refund.html", "uk/refund.html", "in/refund.html"):
     must_not(rel, re.compile(r"<mark>|\[(?:LEGAL|REGISTERED|DATE)"), "legal placeholder")
-    must_contain(rel, "14 days", "hello@caegis.club", "Paddle.com", "Prices include tax", "Caegis Club (Srirama K H)")
+    must_contain(rel, "14 days", "hello@caegis.club", "Paddle.com", "Prices include tax", "Caegis Club (Srirama Srirama)")
+for rel in ("terms.html", "us/terms.html", "uk/terms.html", "in/terms.html"):
+    must_contain(rel, "Listed prices include applicable taxes", "Paddle.com is the Merchant of Record and collects and remits those taxes")
+    must_not(rel, re.compile(r"Prices exclude applicable taxes"), "old exclude-tax wording")
+
 
 if ISSUES:
     print("FAIL")
