@@ -102,6 +102,15 @@ def split_sections(body: str) -> dict[str, str]:
     return out
 
 
+def author_ld(byline: str, site: str) -> dict:
+    """Article author for JSON-LD, always the visible byline: "Name (Caegis)" is a person, anything else the team."""
+    org = {"@type": "Organization", "name": "Caegis", "url": site + "/"}
+    person = re.fullmatch(r"(.+?) \(Caegis\)", byline)
+    if person:
+        return {"@type": "Person", "name": person.group(1), "worksFor": org}
+    return {**org, "name": byline}
+
+
 def render(path: Path) -> Path:
     meta, body = front_matter(path.read_text(encoding="utf-8"))
     sections = split_sections(body)
@@ -144,7 +153,7 @@ def render(path: Path) -> Path:
         "inLanguage": mk["lang"],
         "datePublished": meta["date_published"],
         "dateModified": meta.get("date_reviewed", meta["date_published"]),
-        "author": {"@type": "Person", "name": "Srirama", "worksFor": {"@type": "Organization", "name": "Caegis", "url": site + "/"}},
+        "author": author_ld(meta["author"], site),
         "publisher": {"@type": "Organization", "name": "Caegis", "url": site + "/", "logo": {"@type": "ImageObject", "url": site + "/assets/img/logo-mark.png"}},
         "image": site + ("/assets/img/og-image-in.png" if market_of(meta["path"]) == "in" else "/assets/img/og-image.png"),
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
