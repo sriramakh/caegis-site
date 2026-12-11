@@ -373,7 +373,7 @@ def _us() -> dict[str, str]:
         "market_uk_p": "YouTube, Instagram &amp; TikTok policy checks, ad labels checked against ASA, CAP and CMA guidance, repost matching, rights ledger and evidence packs.",
         "market_uk_badge": "Available",
         # Compare
-        "compare_speech": "Transcribed in English, each issue timestamped",
+        "compare_speech": "Transcribed in English or Spanish, each issue timestamped",
         "compare_disclosure": "Checked against FTC guidance and platform rules for the audience markets you choose, cited",
         "compare_licences_th": "Licenses &amp; permissions",
         # Scenarios
@@ -503,7 +503,7 @@ def _in(base: dict[str, str]) -> dict[str, str]:
     c = dict(base)
     c.update({
         "meta_title_home": "Caegis — pre-publish compliance for creator agencies",
-        "meta_desc_home": "Caegis checks YouTube and Instagram videos before they go live: policy risks, missing ad disclosures, reused footage across clients. English, Hindi, Tamil, Telugu, Malayalam and Kannada, with disclosure checked against ASCI and Department of Consumer Affairs guidance, and timestamped findings and fixes.",
+        "meta_desc_home": "Caegis checks YouTube and Instagram videos before they go live: policy risks, missing ad disclosures, reused footage across clients. English, Spanish, Hindi, Tamil, Telugu, Malayalam and Kannada, with disclosure checked against ASCI and Department of Consumer Affairs guidance, and timestamped findings and fixes.",
         "meta_title_pricing": "Pricing — Caegis plans for individual creators and agencies",
         "meta_desc_pricing": "An individual creator plan at a launch price of ₹5,999 a month, plus a 30-day design-partner pilot and agency plans. Prices in INR with approximate USD equivalents. Book a demo to get a proposal.",
         "footer_blurb": "Pre-publish compliance for creators and creator agencies. Built in India for YouTube and Instagram.",
@@ -511,7 +511,7 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "footer_built_for": "India-first",
         "footer_affiliate": "YouTube and Instagram are trademarks of their respective owners. Caegis is not affiliated with or endorsed by Google, YouTube, Meta, Instagram or ASCI.",
         "hero_point_disclosure": "Disclosure checks against ASCI’s influencer guidelines and the Department of Consumer Affairs know-hows",
-        "hero_lang_point": "English, हिन्दी, தமிழ், తెలుగు, മലയാളം, ಕನ್ನಡ, up to 30 minutes",
+        "hero_lang_point": "English, Español, हिन्दी, தமிழ், తెలుగు, മലയാളം, ಕನ್ನಡ, up to 30 minutes",
         "hero_pill": "Pre-publication review for Shorts, Reels and long-form",
         "platforms": "YouTube and Instagram",
         "cg_platforms": "YouTube Community Guidelines and Instagram/Meta Community Standards",
@@ -534,7 +534,7 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "stat4_v": "₹50 lakh",
         "stat4_p": "maximum CCPA penalty for repeat misleading endorsements, plus a ban on endorsing of up to 3 years.",
         "problem_enforcement": "Platform systems match pixels and audio. They don’t read your licence email, your intent or your fair-use argument.",
-        "how_read": "Speech is transcribed in English, Hindi, Tamil, Telugu, Malayalam or Kannada, key frames are sampled scene by scene, and on-screen text, handles, watermarks and logos are read.",
+        "how_read": "Speech is transcribed in English, Spanish, Hindi, Tamil, Telugu, Malayalam or Kannada, key frames are sampled scene by scene, and on-screen text, handles, watermarks and logos are read.",
         "how_rules": "Deterministic checks plus an AI review that can only cite a versioned library of 90 rules written from official pages: YouTube, Instagram, Meta and TikTok policies plus an India pack (ASCI’s influencer and health &amp; wellness guidelines, the Department of Consumer Affairs “Endorsements Know-hows”, the CCPA’s 2022 misleading-ads guidelines and SEBI’s finfluencer circular), with US (FTC) and UK (ASA, CAP, CMA) packs when you also review for those audiences. Community-guidelines risk flags are raised from speech, on-screen text, captions and hashtags. Uncited findings are discarded.",
         "built_kicker": "India-first",
         "built_title": "Influencer-compliance tools are mostly built around US rules. Caegis starts with India.",
@@ -549,7 +549,7 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "market_us_badge": "Available",
         "market_uk_p": "Platform policy checks, ad labels checked against ASA, CAP and CMA guidance, repost matching, rights ledger and evidence packs.",
         "market_uk_badge": "Available",
-        "compare_speech": "Transcribed in English or five Indian languages, each issue timestamped",
+        "compare_speech": "Transcribed in English, Spanish or five Indian languages, each issue timestamped",
         "compare_disclosure": "Checked against ASCI and platform rules, cited",
         "compare_licences_th": "Licences &amp; permissions",
         "scn_buried": "ASCI says disclosure buried among hashtags doesn’t count.",
@@ -558,7 +558,7 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "faq_citations": "From a versioned library of 90 rules, each written from an official page that was read and dated: YouTube, Instagram, Meta and TikTok policies, plus advertising-regulator packs for India (ASCI, the Department of Consumer Affairs, the CCPA and SEBI), the US (FTC) and the UK (ASA, CAP and CMA) that apply to the audience markets you choose for a review. The AI can only cite rules in that library; anything it can’t tie to a rule is thrown away.",
         "faq_extra": """          <details>
             <summary>Which Indian languages do you support?</summary>
-            <p>Hindi, Tamil, Telugu, Malayalam and Kannada, as well as English: speech, captions and on-screen text, with evidence quoted in the original script. The rule-based keyword checks are written for English and Hindi; in the other languages the AI review covers claims and wording, and the word for “advertisement” is recognised as a disclosure label.</p>
+            <p>Hindi, Tamil, Telugu, Malayalam and Kannada, as well as English: speech, captions and on-screen text, with evidence quoted in the original script. The rule-based keyword checks are written for English and Hindi; in the other languages the AI review covers claims and wording, and the word for “advertisement” is recognised as a disclosure label. Spanish is supported too, with Spanish disclosure labels such as “publicidad” recognised.</p>
           </details>
           <details>
             <summary>We also post for US or UK audiences. Does it check their rules?</summary>
