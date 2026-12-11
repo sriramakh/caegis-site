@@ -16,7 +16,7 @@
   function apply(theme) {
     root.setAttribute("data-theme", theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f7f8f4" : "#0a0d12");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f9fafb" : "#081127");
     var buttons = document.querySelectorAll("[data-theme-toggle]");
     for (var i = 0; i < buttons.length; i++) {
       var next = theme === "light" ? "dark" : "light";

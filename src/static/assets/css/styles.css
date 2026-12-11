@@ -15,19 +15,19 @@
 /* ------------------------------------------------------------------ tokens: dark (default) */
 :root {
   color-scheme: dark;
-  --canvas: #0a0d12;
-  --band: #0c1016;            /* alternate section background */
-  --surface: #10151c;         /* cards */
-  --surface-2: #0b0f15;       /* inset blocks inside cards */
-  --surface-3: #161d27;       /* chips, hover fills */
-  --line: #1e2631;
-  --line-soft: #161c25;
-  --line-strong: #2f3947;
-  --line-hover: #46525f;
-  --ink: #e8ecf2;
-  --ink-2: #a3adbb;
-  --ink-3: #7f8a99;
-  --ink-dim: #6f7b8b;
+  --canvas: #081127;         /* deep navy */
+  --band: #0a1530;            /* alternate section background */
+  --surface: #0f1c3a;         /* cards */
+  --surface-2: #0b1631;       /* inset blocks inside cards */
+  --surface-3: #16254a;       /* chips, hover fills */
+  --line: #1d2c52;
+  --line-soft: #142145;
+  --line-strong: #2d3f6a;
+  --line-hover: #4a5e8c;
+  --ink: #e9eef7;
+  --ink-2: #a7b3cb;
+  --ink-3: #8191b0;
+  --ink-dim: #6c7c9e;
 
   --accent: #c8f560;          /* fills: primary buttons, marks */
   --accent-hover: #d9ff86;
@@ -36,7 +36,7 @@
   --accent-soft: rgb(200 245 96 / .12);
   --accent-wash: rgb(200 245 96 / .045);
   --accent-line: rgb(200 245 96 / .4);
-  --on-accent: #0a0d12;
+  --on-accent: #081127;
   --focus: #c8f560;
 
   --hot: #ff6b4a;  --hot-fg: #ff8a6e;  --hot-bg: rgb(255 107 74 / .14);  --hot-line: rgb(255 107 74 / .45);
@@ -49,13 +49,13 @@
   --medium-fg: var(--warn-fg); --medium-bg: var(--warn-bg); --medium-line: var(--warn-line); --medium-solid: var(--warn);
   --success-fg: var(--ok-fg); --success-bg: var(--ok-bg); --success-line: var(--ok-line); --success-solid: var(--ok);
 
-  --header-bg: rgb(10 13 18 / .82);
-  --grid-line: #141a23;
+  --header-bg: rgb(8 17 39 / .82);
+  --grid-line: #122042;
   --frame: #18212c; --frame-2: #1f2a37; --frame-3: #2a3545; --frame-4: #2f3b4c; --frame-floor: #141b24;
   --paper: #f3f1ea; --paper-ink: #14171c; --paper-ink-2: #5a5f68; --paper-line: #c9c5ba;
   --shadow-pop: 0 4px 16px rgb(0 0 0 / .4), 0 1px 2px rgb(0 0 0 / .3);
   --shadow-dialog: 0 16px 48px rgb(0 0 0 / .55), 0 2px 6px rgb(0 0 0 / .3);
-  --shadow-console: 0 40px 120px -40px rgb(0 0 0 / .8);
+  --shadow-console: 0 40px 120px -40px rgb(2 6 20 / .85);
 
 
   /* component roles (light theme overrides these) */
