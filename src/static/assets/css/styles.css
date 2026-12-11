@@ -1,12 +1,16 @@
 /* Caegis marketing site, 2026-12 redesign: near-black canvas, lime accent, display type, mono labels.
    Two themes from one set of tokens: dark (default) and light ([data-theme="light"], set by /assets/js/theme.js
-   from the visitor's choice or the device setting). Self-hosted Inter (SIL OFL, see /assets/fonts/LICENSE.txt).
+   from the visitor's choice or the device setting). Self-hosted Inter, Bricolage Grotesque and JetBrains Mono (SIL OFL, licences in /assets/fonts).
    No external fonts, no frameworks, no inline styles (the CSP is style-src 'self'). */
 
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/Inter-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/Inter-Medium.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/Inter-SemiBold.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/Inter-Bold.woff2") format("woff2"); }
+/* Bricolage Grotesque (display) and JetBrains Mono (labels): SIL OFL 1.1, Latin subsets made from the Google Fonts
+   sources; licences in /assets/fonts/LICENSE-BricolageGrotesque.txt and LICENSE-JetBrainsMono.txt. */
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("/assets/fonts/BricolageGrotesque-latin.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/assets/fonts/JetBrainsMono-latin.woff2") format("woff2"); }
 
 /* ------------------------------------------------------------------ tokens: dark (default) */
 :root {
@@ -280,7 +284,7 @@ main:focus { outline: none; }
 .pill { display: inline-flex; align-items: center; gap: .6rem; align-self: flex-start; margin: 0; padding: .4rem .9rem .4rem .7rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: .8125rem; font-weight: 500; line-height: 1.25rem; }
 .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: cg-blink 1.6s ease-in-out infinite; }
 :root[data-theme="light"] .pill-dot { background: var(--ok); }
-.hero h1 { margin: 0; font-size: clamp(3rem, 7.4vw, 6.5rem); line-height: .95; letter-spacing: -.045em; font-weight: 750; text-wrap: balance; }
+.hero h1 { margin: 0; font-size: clamp(3rem, 7.4vw, 6.5rem); line-height: .95; letter-spacing: -.035em; font-weight: 750; text-wrap: balance; }
 .h1-line { display: block; }
 .h1-dim { color: var(--ink-dim); }
 .h1-hot { color: var(--hot); }
@@ -396,7 +400,7 @@ main:focus { outline: none; }
 .stake { display: flex; flex-direction: column; gap: 22px; min-height: 280px; padding: 32px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
 .stake-fig { display: flex; flex-direction: column; gap: 10px; margin: 0; }
 .stake-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-.big { font-family: var(--display); font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 750; line-height: .95; letter-spacing: -.045em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.big { font-family: var(--display); font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 750; line-height: .95; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .big-sm { font-size: clamp(3rem, 5.4vw, 4.5rem); }
 .big .ref { font-size: .8rem; vertical-align: top; line-height: 1; }
 .stake-unit { font-family: var(--mono); font-size: .875rem; color: var(--ink-2); }
@@ -641,7 +645,7 @@ main:focus { outline: none; }
 .closing { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; padding: 56px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); }
 .closing .grid-bg { opacity: .7; }
 .closing-copy { position: relative; flex: 1 1 440px; }
-.closing-copy h2 { margin: 0; font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: .98; letter-spacing: -.04em; font-weight: 750; }
+.closing-copy h2 { margin: 0; font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: .98; letter-spacing: -.032em; font-weight: 750; }
 .closing-copy .sec-lead { margin-top: 1.25rem; }
 .paper { position: relative; flex: 0 1 320px; display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 14px; background: var(--paper); color: var(--paper-ink); transform: rotate(2deg); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .55); }
 :root[data-theme="light"] .paper { box-shadow: 0 30px 60px -24px rgb(16 21 27 / .35); border: 1px solid #e2ded2; }
