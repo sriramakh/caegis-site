@@ -146,7 +146,7 @@ for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
 
 # Landing structure shared with the app's landing page (creatorshield frontend LandingPage.tsx), on every home page
 for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
-    must_contain(rel, "Years to build.", "One upload to lose.", "Example report", 'id="why"', "After you post, the clock",
+    must_contain(rel, "Years to build.", "One upload to <span class=\"h1-hot\">lose.</span>", "Example report", 'id="why"', "After you post, the clock",
                  'id="stories"', "30 million followers deleted overnight", "Not every ban is your fault",
                  "What it cannot do:", "The ten-second fix", "Illustrative scenarios · not real accounts",
                  'id="how"', 'id="features"', "Cross-client repost catalogue", ">Agencies<", ">New<",
