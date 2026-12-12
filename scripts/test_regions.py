@@ -156,9 +156,11 @@ for rel in ("index.html", "in/index.html", "us/index.html", "uk/index.html"):
                  "What Caegis won’t promise", "Caegis vs. manual review", 'id="built-for"', '/checklist"',
                  'href="https://app.caegis.club/"')
     text = read(rel)
-    # Public CTAs go to the demo form or pricing; the login-only app gets a plain sign-in link, never a deep link
-    if '/demo"' not in text or re.search(r'href="https://app\.caegis\.club/[^"]', text):
-        ISSUES.append(f"{rel}: CTAs must point at /demo; link the app only as https://app.caegis.club/")
+    # Public CTAs go to the demo form or pricing. The app is login-only apart from its landing page, the sign-in
+    # page and the partner portal's sign-in and sign-up, so those are the only app links allowed here.
+    deep = r'href="https://app\.caegis\.club/(?!login"|partner/login"|partner/join")[^"]'
+    if '/demo"' not in text or re.search(deep, text):
+        ISSUES.append(f"{rel}: CTAs must point at /demo; link the app only at /, /login or /partner/(login|join)")
     # Every [n] source marker has a matching entry in the numbered Sources list
     refs = {int(n) for n in re.findall(r'aria-label="Source (\d+):', text)}
     listed = {int(n) for n in re.findall(r'<span class="src-n">(\d+)\.</span>', text)}
@@ -206,14 +208,18 @@ must_contain("in/demo.html", "Hindi + English")
 for rel in ("partners.html", "us/partners.html", "uk/partners.html", "in/partners.html"):
     must_contain(rel, "Club Member", "Club Gold", "Club Elite", "<strong>20%</strong>", "<strong>25%</strong>",
                  "<strong>30%</strong>", "1–99", "100–499", "500 and up", "first 12 months", "10% for as long as",
-                 "15% of each paid invoice", 'name="interest" value="partner"', "45 days after the month ends")
+                 "15% of each paid invoice", 'href="https://app.caegis.club/partner/join"', "45 days after the month ends")
 must_contain("in/partners.html", "after GST and payment fees", "₹49,000", "TDS", "ASCI", "Indian rupees", "₹2,000")
 must_contain("us/partners.html", "after sales tax and payment fees", "$650", "FTC Endorsement Guides", "$25")
 must_contain("partners.html", "$650", "US dollars")
 must_contain("uk/partners.html", "after VAT and payment fees", "£520", "CAP Code", "pounds sterling", "£20")
 for rel in ("index.html", "in/index.html", "uk/pricing.html"):
     must_contain(rel, "/partners\">Caegis Club partner programme</a>")
-must_contain("in/pricing.html", 'href="/in/partners">See the rates and apply</a>')
+must_contain("in/pricing.html", 'href="/in/partners">See the rates and join</a>')
+for rel in ("index.html", "in/index.html", "uk/pricing.html"):
+    must_contain(rel, 'href="https://app.caegis.club/login" data-track="nav_sign_in" aria-label="Creator sign-in">Creator</a>',
+                 'data-track="nav_partner_sign_in" aria-label="Partner sign-in or sign-up">Partner</a>',
+                 'data-track="nav_partner_sign_in">Partner sign-in or sign-up</a>')
 must_contain("sitemap.xml", "https://caegis.club/partners</loc>", "https://caegis.club/in/partners</loc>")
 must_not("us/pricing.html", re.compile(r"₹"))
 must_not("uk/pricing.html", re.compile(r"₹"))

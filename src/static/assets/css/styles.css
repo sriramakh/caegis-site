@@ -264,7 +264,7 @@ main:focus { outline: none; }
 :root[data-theme="light"] .theme-moon { display: block; }
 @media (prefers-color-scheme: light) { :root:not([data-theme]) .theme-sun { display: none; } :root:not([data-theme]) .theme-moon { display: block; } }
 .nav-toggle { display: none; color: var(--ink); }
-@media (max-width: 1200px) {
+@media (max-width: 1260px) {
   .nav-toggle { display: inline-flex; }
   .site-nav { position: absolute; top: var(--header-h); left: 0; right: 0; margin: 0; display: none; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-dialog); }
   .site-nav.open { display: block; }
@@ -923,3 +923,14 @@ main:focus { outline: none; }
 
 /* ------------------------------------------------------------------ partner programme */
 .partner-notes { margin-top: 24px; }
+/* Header sign-in: one compact control for creators and partners. */
+.signin-group { display: inline-flex; align-items: center; height: 32px; padding: 0 3px 0 10px; gap: 2px; border: 1px solid var(--line-strong); border-radius: var(--r-control); white-space: nowrap; }
+.signin-label { margin-right: 4px; color: var(--ink-3); font-size: .8125rem; }
+.signin-group a { padding: .25rem .55rem; border-radius: 6px; color: var(--ink); font-size: .8125rem; font-weight: 600; text-decoration: none; }
+.signin-group a:hover { background: var(--surface-3); }
+.site-nav a:not(.btn), .header-cta { white-space: nowrap; }
+@media (min-width: 1261px) {
+  .site-nav a:not(.btn) { padding-left: .5rem; padding-right: .5rem; }
+  .header-inner { gap: 12px; }
+}
+@media (max-width: 1260px) { .signin-group { display: none; } }

@@ -1,6 +1,25 @@
-/* Caegis site JS: mobile nav, privacy-friendly event hook, lead form. No cookies, no third parties. */
+/* Caegis site JS: mobile nav, privacy-friendly event hook, lead form, partner codes. No third parties. The only
+   cookie is cg_ref, set when someone follows a Caegis Club partner link (privacy policy, section 2). */
 (function () {
   "use strict";
+
+  // --- Caegis Club: a ?ref=CODE link remembers the partner for 90 days (last link wins), on caegis.club and
+  // app.caegis.club, so a trial or subscription that follows is credited to them. The code leaves the address bar.
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var ref = (params.get("ref") || "").toUpperCase();
+    if (/^[A-Z0-9]{4,20}$/.test(ref)) {
+      var host = window.location.hostname;
+      var domain = /(^|\.)caegis\.club$/.test(host) ? "; domain=caegis.club" : "";
+      var secure = window.location.protocol === "https:" ? "; secure" : "";
+      document.cookie = "cg_ref=" + ref + "; max-age=" + 90 * 86400 + "; path=/; samesite=lax" + domain + secure;
+    }
+    if (params.has("ref")) {
+      params.delete("ref");
+      var rest = params.toString();
+      history.replaceState(null, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash);
+    }
+  } catch (e) { /* old browsers: no partner credit from links */ }
 
   // --- Analytics hook: forwards to self-hosted Umami (or Plausible) when its script is loaded; otherwise a no-op.
   // Campaign tags in the current link (utm_source=email&utm_campaign=agency_in_dec) go with every event, so

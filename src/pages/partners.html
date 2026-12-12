@@ -6,8 +6,8 @@
         <h1 id="partners-title">Refer creators. Earn up to 30% of what they pay.</h1>
         <p class="lead">For agencies, talent managers, creator coaches and anyone creators trust. Share Caegis with the creators you work with and earn a share of every payment for their first year, then 10% for as long as they stay.</p>
         <div class="btn-row btn-row-center">
-          <a class="btn btn-primary btn-lg" href="#apply" data-track="cta_partner_apply_hero">Apply to join</a>
-          <a class="btn btn-ghost btn-lg" href="#rates">See the rates</a>
+          <a class="btn btn-primary btn-lg" href="https://app.caegis.club/partner/join" data-track="cta_partner_join_hero">Become a partner</a>
+          <a class="btn btn-ghost btn-lg" href="https://app.caegis.club/partner/login" data-track="cta_partner_sign_in_hero">Partner sign-in</a>
         </div>
       </div>
     </section>
@@ -44,13 +44,13 @@
       <div class="container">
         <div class="sec-head">
           <p class="eyebrow">02 — How it works</p>
-          <h2 id="partner-how-title">Four steps from application to payout.</h2>
+          <h2 id="partner-how-title">Four steps from sign-up to payout.</h2>
         </div>
         <ol class="steps" role="list">
-          <li class="card"><div class="step-top"><span class="step-n">01</span></div><h3>Apply</h3><p>Tell us who you work with and how you’d share Caegis. We reply within two working days.</p></li>
-          <li class="card"><div class="step-top"><span class="step-n">02</span></div><h3>Get your link</h3><p>Once approved, you get a personal referral link and a code to share with the creators you work with.</p></li>
+          <li class="card"><div class="step-top"><span class="step-n">01</span></div><h3>Join in a minute</h3><p>Sign up with Google or your email. Your partner account, link and code work as soon as you confirm your email.</p></li>
+          <li class="card"><div class="step-top"><span class="step-n">02</span></div><h3>Share your link</h3><p>Share your personal link, or ask creators to enter your code when they sign up. Someone who follows your link is remembered for 90 days.</p></li>
           <li class="card"><div class="step-top"><span class="step-n">03</span></div><h3>Creators sign up</h3><p>They start with the free trial: 3 video reviews, no card needed. You earn from their first payment.</p></li>
-          <li class="card"><div class="step-top"><span class="step-n">04</span></div><h3>Get paid monthly</h3><p>A statement each month of the accounts you referred, what they paid and what you earned, paid by bank transfer in {{c.partner_currency}}.</p></li>
+          <li class="card"><div class="step-top"><span class="step-n">04</span></div><h3>Get paid monthly</h3><p>Your dashboard shows every visit, sign-up and payment. Each month closes automatically with a statement, and we pay by bank transfer in {{c.partner_currency}}.</p></li>
         </ol>
       </div>
     </section>
@@ -78,7 +78,7 @@
       </div>
     </section>
 
-    <section class="section section-alt" aria-labelledby="partner-rules-title">
+    <section class="section section-alt" id="rules" aria-labelledby="partner-rules-title">
       <div class="container narrow">
         <div class="sec-head">
           <p class="eyebrow">04 — The rules</p>
@@ -91,7 +91,7 @@
           <li><strong>Don’t over-promise.</strong> Caegis lowers the risk of a video being removed or demonetised; it can’t guarantee that won’t happen. Please describe it that way.</li>
           <li><strong>Who gets the credit.</strong> An account belongs to the last partner link or code it used in the 90 days before it signed up.</li>
           <li><strong>Payments that clear.</strong> Commission is earned on payments we keep; refunds and chargebacks are taken off your next statement.</li>
-          <li><strong>Changes.</strong> We give 30 days’ notice before changing rates, and the full partner agreement comes with your approval.</li>
+          <li><strong>Changes.</strong> We give 30 days’ notice before changing rates or these rules. By joining you agree to them, and we may suspend partners who break them.</li>
         </ul>
       </div>
     </section>
@@ -112,11 +112,11 @@
           </details>
           <details>
             <summary>How do I see my referrals?</summary>
-            <p>You get a statement every month listing the accounts you referred, what each paid and your commission. A partner dashboard is on the way.</p>
+            <p>In your partner dashboard: link visits, sign-ups, which accounts are paying, this month’s estimate and every statement. Creators’ emails are partly hidden to protect their privacy. We also email you when someone signs up through you and when they first pay.</p>
           </details>
           <details>
             <summary>Who can join?</summary>
-            <p>{{c.partner_where}} We approve each application by hand, and look for people who work with creators and will share Caegis honestly.</p>
+            <p>{{c.partner_where}} Anyone who works with creators and will share Caegis honestly. Your account is active as soon as you confirm your email; we review new partners and suspend any who break the rules.</p>
           </details>
           <details>
             <summary>What happens after the first 12 months?</summary>
@@ -126,87 +126,15 @@
       </div>
     </section>
 
-    <section class="section section-alt demo-section" id="apply" aria-labelledby="apply-title">
-      <div class="container demo-grid">
-        <div class="demo-copy">
-          <p class="kicker">Apply to join</p>
-          <h2 id="apply-title">Become a Caegis Club partner.</h2>
-          <p class="lead">Tell us a little about who you work with. We read every application and reply within two working days.</p>
-          <p class="muted small">Questions first? Write to <a href="mailto:hello@caegis.club">hello@caegis.club</a>.</p>
+    <section class="cta-band" id="join" aria-labelledby="join-title">
+      <div class="container cta-inner">
+        <div>
+          <h2 id="join-title">Become a Caegis Club partner.</h2>
+          <p>Free to join, with your link and code ready in a minute. Questions first? Write to <a href="mailto:hello@caegis.club">hello@caegis.club</a>.</p>
         </div>
-        <div class="form-card">
-          <form class="lead-form" action="/api/lead" method="post" novalidate data-lead-form>
-            <input type="hidden" name="interest" value="partner">
-            <div class="field-row">
-              <div class="field">
-                <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120">
-              </div>
-              <div class="field">
-                <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" inputmode="email" data-error="Please enter a valid email.">
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="f-company">Brand, channel or business <span class="req" aria-hidden="true">*</span></label>
-                <input id="f-company" name="company" type="text" autocomplete="organization" required maxlength="160" data-error="Please enter your brand, channel or business name.">
-              </div>
-              <div class="field">
-                <label for="f-role">What best describes you?</label>
-                <select id="f-role" name="role">
-                  <option value="">Select…</option>
-                  <option>Agency or talent manager</option>
-                  <option>Creator coach or educator</option>
-                  <option>Community or newsletter</option>
-                  <option>Creator</option>
-                  <option>Consultant</option>
-                  <option>Other</option>
-                </select>
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="f-country">Country <span class="req" aria-hidden="true">*</span></label>
-                <select id="f-country" name="country" required>
-                  <option value="">Select…</option>
-{{c.demo_country_in_option}}                  <option value="US"{{c.demo_country_us_sel}}>United States</option>
-                  <option value="GB"{{c.demo_country_gb_sel}}>United Kingdom</option>
-                  <option value="OTHER">Other</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="f-creators">Creators you work with or reach</label>
-                <select id="f-creators" name="creators">
-                  <option value="">Select…</option>
-                  <option>1–10</option>
-                  <option>11–50</option>
-                  <option>51–200</option>
-                  <option>201–1,000</option>
-                  <option>More than 1,000</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="f-message">How would you tell creators about Caegis?</label>
-              <textarea id="f-message" name="message" rows="4" maxlength="4000" placeholder="For example: a lesson in my course, a post to my newsletter, or recommending it to the creators I manage."></textarea>
-            </div>
-            <div class="hp" aria-hidden="true">
-              <label for="f-website">Leave this field empty</label>
-              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <input type="hidden" name="source_page" value="{{prefix}}/partners" data-source-page>
-            <div class="field check">
-              <input id="f-consent" name="consent" type="checkbox" value="yes" required>
-              <label for="f-consent">I agree that Caegis may store these details and contact me about this application, as described in the <a href="{{prefix}}/privacy">privacy policy</a>. <span class="req" aria-hidden="true">*</span></label>
-            </div>
-            <div class="field check">
-              <input id="f-updates" name="updates" type="checkbox" value="yes">
-              <label for="f-updates">Also send me occasional product updates (optional, unsubscribe any time).</label>
-            </div>
-            <button class="btn btn-primary btn-lg btn-block" type="submit" data-track="partner_apply_submit">Send my application</button>
-            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
-          </form>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href="https://app.caegis.club/partner/join" data-track="cta_partner_join_band">Create your partner account</a>
+          <a class="btn btn-ghost btn-lg" href="https://app.caegis.club/partner/login" data-track="cta_partner_sign_in_band">Partner sign-in</a>
         </div>
       </div>
     </section>

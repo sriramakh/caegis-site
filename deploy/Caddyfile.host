@@ -84,6 +84,13 @@ caegis.club {
 	encode zstd gzip
 	root * /opt/caegis/site/public
 
+	# Caegis Club partner links (caegis.club/r/CODE): the app's API counts the visit, sets the referral cookie on
+	# caegis.club (so app.caegis.club sees it at sign-up) and redirects to the home page.
+	handle /r/* {
+		rewrite * /api/partners{uri}
+		reverse_proxy 127.0.0.1:8097
+	}
+
 	handle /api/* {
 		request_body {
 			max_size 32KB
@@ -145,9 +152,10 @@ app.caegis.club {
 	}
 
 	# Everything needs a signed-in session (or the pilot's Basic login) except: the public landing at /,
-	# analytics (/u/), the sign-in pages and their static assets, the sign-in API, the Razorpay and Paddle webhooks
-	# (verified by their signatures) and the health probes.
-	@needsauth not path / /u/* /login /login/* /_next/static/* /favicon.ico /icon.svg /apple-icon.png /api/auth/* /api/billing/razorpay/webhook /api/billing/paddle/webhook /api/health/live /api/health/ready
+	# analytics (/u/), the sign-in pages and their static assets, the sign-in API, the Caegis Club partner portal and
+	# its API (partners have their own sign-in, checked by the API), the Razorpay and Paddle webhooks (verified by their
+	# signatures) and the health probes.
+	@needsauth not path / /u/* /login /login/* /_next/static/* /favicon.ico /icon.svg /apple-icon.png /api/auth/* /partner /partner/* /api/partners/* /api/billing/razorpay/webhook /api/billing/paddle/webhook /api/health/live /api/health/ready
 	forward_auth @needsauth 127.0.0.1:8097 {
 		uri /auth/verify
 	}

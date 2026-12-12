@@ -44,7 +44,7 @@ PADDLE_PRICE_CREATOR = {
     "uk": "pri_01m94qjd3qx6h3prajmarmc0ns",  # GBP £55/mo
 }
 PADDLE_JS = "https://cdn.paddle.com/paddle/v2/paddle.js"
-PADDLE_CHECKOUT_JS = "/assets/js/paddle-checkout.js?v=20261206"
+PADDLE_CHECKOUT_JS = "/assets/js/paddle-checkout.js?v=20261212a"
 
 
 def paddle_enabled(region: str) -> bool:
