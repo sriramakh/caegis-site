@@ -558,7 +558,7 @@ def _in(base: dict[str, str]) -> dict[str, str]:
         "faq_citations": "From a versioned library of 90 rules, each written from an official page that was read and dated: YouTube, Instagram, Meta and TikTok policies, plus advertising-regulator packs for India (ASCI, the Department of Consumer Affairs, the CCPA and SEBI), the US (FTC) and the UK (ASA, CAP and CMA) that apply to the audience markets you choose for a review. The AI can only cite rules in that library; anything it can’t tie to a rule is thrown away.",
         "faq_extra": """          <details>
             <summary>Which Indian languages do you support?</summary>
-            <p>Hindi, Tamil, Telugu, Malayalam and Kannada, as well as English: speech, captions and on-screen text, with evidence quoted in the original script. The rule-based keyword checks are written for English and Hindi; in the other languages the AI review covers claims and wording, and the word for “advertisement” is recognised as a disclosure label. Spanish is supported too, with Spanish disclosure labels such as “publicidad” recognised.</p>
+            <p>Hindi, Tamil, Telugu, Malayalam and Kannada, as well as English: speech, captions and on-screen text, with evidence quoted in the original script. The rule-based keyword checks are written for English and Hindi; in the other languages the AI review covers claims and wording, and the word for “advertisement” is recognised as a disclosure label. Spanish is supported too, with its own keyword checks for claims, community-guideline wording and disclosure labels such as “publicidad”.</p>
           </details>
           <details>
             <summary>We also post for US or UK audiences. Does it check their rules?</summary>
