@@ -264,7 +264,7 @@ main:focus { outline: none; }
 :root[data-theme="light"] .theme-moon { display: block; }
 @media (prefers-color-scheme: light) { :root:not([data-theme]) .theme-sun { display: none; } :root:not([data-theme]) .theme-moon { display: block; } }
 .nav-toggle { display: none; color: var(--ink); }
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   .nav-toggle { display: inline-flex; }
   .site-nav { position: absolute; top: var(--header-h); left: 0; right: 0; margin: 0; display: none; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-dialog); }
   .site-nav.open { display: block; }
@@ -920,3 +920,6 @@ main:focus { outline: none; }
 .rzp-sub-form .SubscriptionButton-rzpBranding { margin-top: 6px; text-align: center; opacity: .75; }
 .rzp-sub-form .SubscriptionButton-rzpBranding .powered-by-razorpay, .rzp-sub-form .SubscriptionButton-rzpBranding .powered-by-razorpay span { color: var(--ink-3); font-size: .6875rem; text-decoration: none; }
 .rzp-sub-form .powered-by-razorpay svg path[fill="#072654"] { fill: var(--ink-2); }
+
+/* ------------------------------------------------------------------ partner programme */
+.partner-notes { margin-top: 24px; }

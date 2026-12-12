@@ -369,7 +369,7 @@ def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
             "{{curr_us}}": ' aria-current="true"' if highlight == "us" else "",
             "{{curr_uk}}": ' aria-current="true"' if highlight == "uk" else "",
         }
-        for key in ("home", "how", "features", "pricing", "faq", "demo"):
+        for key in ("home", "how", "features", "pricing", "faq", "demo", "partners"):
             mapping["{{nav_" + key + "}}"] = ""
         for ck, cv in copy.items():
             mapping["{{c." + ck + "}}"] = cv
@@ -477,7 +477,7 @@ def render(out_dir: Path) -> None:
                 "{{curr_us}}": ' aria-current="true"' if highlight == "us" else "",
                 "{{curr_uk}}": ' aria-current="true"' if highlight == "uk" else "",
             }
-            for key in ("home", "how", "features", "pricing", "faq", "demo"):
+            for key in ("home", "how", "features", "pricing", "faq", "demo", "partners"):
                 mapping["{{nav_" + key + "}}"] = ' aria-current="page"' if nav == key else ""
             for ck, cv in copy.items():
                 mapping["{{c." + ck + "}}"] = cv

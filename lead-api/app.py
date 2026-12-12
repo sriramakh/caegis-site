@@ -88,7 +88,7 @@ EMAIL_RE = re.compile(
     r"@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{1,59})$")
 INSECURE_SALTS = {"", "change-me", "changeme"}
 COUNTRIES = {"IN", "US", "GB", "OTHER"}
-INTERESTS = {"demo", "pilot", "creator", "starter", "pro", "enterprise", "checklist"}
+INTERESTS = {"demo", "pilot", "creator", "starter", "pro", "enterprise", "checklist", "partner"}
 # Lead magnet: "2026 Influencer Disclosure Checklist", one PDF per edition (files live in public/downloads/).
 EDITIONS = {"in", "us", "uk"}
 EDITION_COUNTRY = {"in": "IN", "us": "US", "uk": "GB"}
@@ -540,6 +540,9 @@ def _notify(lead: dict[str, Any]) -> None:
         if lead.get("interest") == "checklist":
             subject = (f"[Caegis] Checklist download ({str(lead.get('edition') or '').upper()} edition) — "
                        f"{lead.get('company') or lead.get('email')}")
+        elif lead.get("interest") == "partner":
+            subject = (f"[Caegis] Partner application — {lead.get('company')} ({lead.get('country')}, "
+                       f"{lead.get('role') or 'role not given'})")
         else:
             subject = (f"[Caegis] New {lead.get('interest') or 'demo'} request — "
                        f"{lead.get('company')} ({lead.get('country')})")

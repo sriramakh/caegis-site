@@ -74,6 +74,16 @@ def test_demo_lead_still_requires_name_and_company(api):
     assert row["interest"] == "pilot" and row["edition"] is None
 
 
+def test_partner_application_is_stored_as_partner(api):
+    _, client, tmp = api
+    r = client.post("/api/lead", json={**DEMO, "interest": "partner", "role": "Creator coach or educator",
+                                       "creators": "51–200", "message": "I run a course for 300 creators."}, headers=H)
+    assert r.status_code == 200 and r.json() == {"ok": True}
+    (row,) = rows(tmp)
+    assert row["interest"] == "partner" and row["role"] == "Creator coach or educator"
+    assert row["creators"] == "51–200"
+
+
 @pytest.mark.parametrize("edition,country,slug", [("in", "IN", "india"), ("us", "US", "us"), ("uk", "GB", "uk")])
 def test_checklist_lead_minimal_fields(api, edition, country, slug):
     _, client, tmp = api

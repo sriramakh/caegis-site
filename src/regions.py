@@ -681,6 +681,56 @@ def _market_cards(region: str, c: dict[str, str]) -> str:
     return "\n".join(cards[k] for k in order)
 
 
+def _partner(region: str) -> dict[str, str]:
+    """Caegis Club partner programme copy that changes by region (currency, tax, disclosure rules).
+
+    Commission is a share of what Caegis receives after tax and payment fees. Example earnings use the
+    creator plan's net amount (India ₹5,999 incl. GST less Razorpay ≈ ₹4,940; US $69 less Paddle ≈ $65;
+    UK £55 less Paddle ≈ £51.85), with every account in its first 12 months.
+    """
+    if region == "in":
+        return {
+            "partner_net": "after GST and payment fees",
+            "partner_ex_1": "about ₹49,000 a month",
+            "partner_ex_2": "about ₹1.85 lakh a month",
+            "partner_ex_3": "about ₹8.9 lakh a month",
+            "partner_per_creator": "about ₹990",
+            "partner_min": "₹2,000",
+            "partner_currency": "Indian rupees",
+            "partner_where": "Partners in India, the US and the UK.",
+            "partner_tax": "We deduct TDS where the law requires it and send you the certificate.",
+            "partner_rules_body": "ASCI’s influencer guidelines",
+            "partner_label": "“Ad”, “#ad” or “Paid partnership” at the start of the caption or video",
+        }
+    if region == "uk":
+        return {
+            "partner_net": "after VAT and payment fees",
+            "partner_ex_1": "about £520 a month",
+            "partner_ex_2": "about £1,940 a month",
+            "partner_ex_3": "about £9,330 a month",
+            "partner_per_creator": "about £10",
+            "partner_min": "£20",
+            "partner_currency": "pounds sterling",
+            "partner_where": "Partners in the UK, the US and the other countries we sell in.",
+            "partner_tax": "We’ll ask for the payment and tax details we need before your first payout.",
+            "partner_rules_body": "the CAP Code and CMA guidance",
+            "partner_label": "“Ad” up front, before anyone has to click “more”",
+        }
+    return {
+        "partner_net": "after sales tax and payment fees",
+        "partner_ex_1": "about $650 a month",
+        "partner_ex_2": "about $2,440 a month",
+        "partner_ex_3": "about $11,700 a month",
+        "partner_per_creator": "about $13",
+        "partner_min": "$25",
+        "partner_currency": "US dollars",
+        "partner_where": "Partners in the US, the UK and the other countries we sell in.",
+        "partner_tax": "We’ll ask for the payment and tax details we need before your first payout.",
+        "partner_rules_body": "the FTC Endorsement Guides",
+        "partner_label": "“#ad” or “Paid partnership” where people will see it without clicking “more”",
+    }
+
+
 def copy_for(region: str) -> dict[str, str]:
     us = _us()
     if region in ("us", "default"):
@@ -692,6 +742,7 @@ def copy_for(region: str) -> dict[str, str]:
     else:
         raise KeyError(region)
     c.update(_checklist(region))
+    c.update(_partner(region))
     c["market_cards"] = _market_cards(region, c)
     c["creator_price_block"] = india_creator_price_block() if region == "in" else _standard_creator_price(c)
     # Line under each price ("GBP list, confirmed in your proposal"); none where there is nothing to add.

@@ -202,6 +202,19 @@ for rel, bullet in PRICE_CG.items():
 must_contain("us/demo.html", "FTC #ad checks")
 must_contain("uk/demo.html", "ASA/CAP ad labels")
 must_contain("in/demo.html", "Hindi + English")
+# Caegis Club partner programme: same tiers everywhere, local currency, tax and disclosure rules.
+for rel in ("partners.html", "us/partners.html", "uk/partners.html", "in/partners.html"):
+    must_contain(rel, "Club Member", "Club Gold", "Club Elite", "<strong>20%</strong>", "<strong>25%</strong>",
+                 "<strong>30%</strong>", "1–99", "100–499", "500 and up", "first 12 months", "10% for as long as",
+                 "15% of each paid invoice", 'name="interest" value="partner"', "45 days after the month ends")
+must_contain("in/partners.html", "after GST and payment fees", "₹49,000", "TDS", "ASCI", "Indian rupees", "₹2,000")
+must_contain("us/partners.html", "after sales tax and payment fees", "$650", "FTC Endorsement Guides", "$25")
+must_contain("partners.html", "$650", "US dollars")
+must_contain("uk/partners.html", "after VAT and payment fees", "£520", "CAP Code", "pounds sterling", "£20")
+for rel in ("index.html", "in/index.html", "uk/pricing.html"):
+    must_contain(rel, "/partners\">Caegis Club partner programme</a>")
+must_contain("in/pricing.html", 'href="/in/partners">See the rates and apply</a>')
+must_contain("sitemap.xml", "https://caegis.club/partners</loc>", "https://caegis.club/in/partners</loc>")
 must_not("us/pricing.html", re.compile(r"₹"))
 must_not("uk/pricing.html", re.compile(r"₹"))
 must_not("pricing.html", re.compile(r"₹"))  # default is USD

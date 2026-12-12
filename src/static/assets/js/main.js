@@ -192,7 +192,7 @@
     ];
     checks.forEach(function (c) {
       var el = document.getElementById(c[0]);
-      if (el && !c[1](el.value)) { fieldError(el, c[2]); first = first || el; }
+      if (el && !c[1](el.value)) { fieldError(el, el.getAttribute("data-error") || c[2]); first = first || el; }
     });
     var consent = document.getElementById("f-consent");
     if (consent && !consent.checked) { fieldError(consent, "Please confirm so we can contact you."); first = first || consent; }
