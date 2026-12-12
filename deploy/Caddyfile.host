@@ -109,6 +109,16 @@ caegis.club {
 		redir /index.html / 308
 		@html path_regexp html ^(/.+)\.html$
 		redir @html {re.html.1} 308
+		# A trailing slash (/partners/, /pricing/) goes to the page without it, keeping any query string (UTM tags),
+		# unless the path is a folder with its own index (/blog/, /in/blog/).
+		@trailing {
+			path_regexp trailing ^(/.+)/$
+			not file {path}index.html
+		}
+		redir @trailing {re.trailing.1}{?query} 308
+		# Easy guesses at the partner page.
+		@partneralias path /partner /referral /referrals /refer /affiliate /affiliates /club
+		redir @partneralias /partners{?query} 308
 		# India articles lived at /blog/<slug> until 2026-11-28 and now live at /in/blog/<slug>: only those old URLs
 		# redirect. US and UK articles live at /blog/<slug> and are served as files. /blog itself redirects to the
 		# India blog only while there is no US/UK blog index (build.py writes /blog once a US/UK post is published).
