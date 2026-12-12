@@ -1,6 +1,6 @@
 /* Caegis marketing site, 2026-12 redesign: near-black canvas, lime accent, display type, mono labels.
    Two themes from one set of tokens: dark (default) and light ([data-theme="light"], set by /assets/js/theme.js
-   from the visitor's choice or the device setting). Self-hosted Inter, Bricolage Grotesque and JetBrains Mono (SIL OFL, licences in /assets/fonts).
+   only when the visitor picks it; everyone starts on dark). Self-hosted Inter, Bricolage Grotesque and JetBrains Mono (SIL OFL, licences in /assets/fonts).
    No external fonts, no frameworks, no inline styles (the CSP is style-src 'self'). */
 
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/Inter-Regular.woff2") format("woff2"); }
@@ -122,42 +122,6 @@
   --ok-solid: #65a30d; --on-ok: #ffffff;
   --paper: #fbfaf6; --paper-shadow: 0 28px 56px -24px rgb(16 24 40 / .3); --paper-line-2: #e7e3d8;
 }
-/* Without JavaScript, follow the device setting (same values). */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-    --canvas: #f9fafb; --band: #f2f4f7; --surface: #ffffff; --surface-2: #f9fafb; --surface-3: #f2f4f7;
-    --line: #e4e7ec; --line-soft: #eaecf0; --line-strong: #d0d5dd; --line-hover: #98a2b3;
-    --ink: #0c111d; --ink-2: #475467; --ink-3: #667085; --ink-dim: #a3abb8;
-    --accent: #c8f560; --accent-hover: #b6ea3a; --accent-ink: #4d7c0f; --accent-ink-hover: #365314;
-    --accent-soft: #ecfccb; --accent-wash: #fbfef4; --accent-line: #bef264; --on-accent: #1a2e05; --focus: #0c111d;
-    --hot: #e5482a;  --hot-fg: #c4320a; --hot-bg: #fff1ec; --hot-line: #fcc8b6;
-    --warn: #f5a524; --warn-fg: #a15c07; --warn-bg: #fff8e6; --warn-line: #f7d690;
-    --ok: #65a30d;   --ok-fg: #3f7a0b;  --ok-bg: #f0fbe1;   --ok-line: #c6e79d;
-    --header-bg: rgb(249 250 251 / .86); --grid-line: #eef0f3;
-    --shadow-pop: 0 4px 16px rgb(16 24 40 / .08), 0 1px 2px rgb(16 24 40 / .05);
-    --shadow-dialog: 0 20px 48px -12px rgb(16 24 40 / .14), 0 2px 6px rgb(16 24 40 / .05);
-    --shadow-console: 0 32px 80px -32px rgb(16 24 40 / .22), 0 2px 6px rgb(16 24 40 / .05);
-    --shadow-card: 0 1px 2px rgb(16 24 40 / .05);
-    --brand-mark: #0c111d; --shift-bg: #ffffff; --group-title: #475467;
-    --btn-bg: #0c111d; --btn-fg: #ffffff; --btn-hover: #1d2939; --btn-line: #0c111d; --btn-icon: #c8f560;
-    --btn2-bg: #ffffff; --btn2-hover: #f9fafb;
-    --badge-bg: #d9f99d; --badge-fg: #1a2e05;
-    --link: #0c111d; --link-hover: #0c111d; --link-line: #84cc16;
-    --eyebrow-fg: #1a2e05; --eyebrow-bg: #d9f99d; --eyebrow-pad: 3px 8px;
-    --num: #0c111d; --ref: #667085;
-    --icon-bg: #ecfccb; --icon-fg: #3f6212;
-    --live: #65a30d; --sweep: #65a30d;
-    --select-bg: #d9f99d; --select-fg: #0c111d;
-    --start-bg: #0c111d; --start-fg: #ffffff; --start-line: #0c111d; --start-icon: #c8f560;
-    --c1-bg: #ffffff; --c2-bg: #fff1ec; --c3-bg: #ffe2d8; --c3-line: #f8a58b;
-    --c4-bg: #e5482a; --c4-fg: #ffffff; --c4-strong: #ffffff;
-    --on-hot: #ffffff;
-    --ok-solid: #65a30d; --on-ok: #ffffff;
-    --paper: #fbfaf6; --paper-shadow: 0 28px 56px -24px rgb(16 24 40 / .3); --paper-line-2: #e7e3d8;
-  }
-}
-
 /* ------------------------------------------------------------------ base */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); background: var(--canvas); }
@@ -262,7 +226,6 @@ main:focus { outline: none; }
 .theme-moon { display: none; }
 :root[data-theme="light"] .theme-sun { display: none; }
 :root[data-theme="light"] .theme-moon { display: block; }
-@media (prefers-color-scheme: light) { :root:not([data-theme]) .theme-sun { display: none; } :root:not([data-theme]) .theme-moon { display: block; } }
 .nav-toggle { display: none; color: var(--ink); }
 @media (max-width: 1260px) {
   .nav-toggle { display: inline-flex; }

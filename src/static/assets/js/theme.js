@@ -1,17 +1,16 @@
 /* Caegis light/dark theme. Loaded synchronously in <head> so the page paints in the right theme first time.
-   The visitor's choice is kept in localStorage ("caegis_theme": "light" or "dark"); with no choice the site
-   follows the device setting (prefers-color-scheme). The header button switches theme and saves the choice. */
+   Everyone starts on the navy (dark) theme, whatever their device setting. A visitor who picks light with
+   the header button keeps it: the choice is saved in localStorage ("caegis_theme": "light" or "dark"). */
 (function () {
   "use strict";
   var KEY = "caegis_theme";
+  var DEFAULT = "dark";
   var root = document.documentElement;
-  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
 
   function saved() {
     try { var v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : null; } catch (e) { return null; }
   }
-  function system() { return media && media.matches ? "light" : "dark"; }
-  function current() { return root.getAttribute("data-theme") || system(); }
+  function current() { return root.getAttribute("data-theme") || DEFAULT; }
 
   function apply(theme) {
     root.setAttribute("data-theme", theme);
@@ -25,14 +24,7 @@
     }
   }
 
-  apply(saved() || system());
-
-  // Follow the device setting live, until the visitor picks a theme themselves.
-  if (media) {
-    var follow = function () { if (!saved()) apply(system()); };
-    if (media.addEventListener) media.addEventListener("change", follow);
-    else if (media.addListener) media.addListener(follow);
-  }
+  apply(saved() || DEFAULT);
 
   document.addEventListener("DOMContentLoaded", function () {
     apply(current());
