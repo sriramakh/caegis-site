@@ -163,9 +163,9 @@ app.caegis.club {
 
 	# Everything needs a signed-in session (or the pilot's Basic login) except: the public landing at /,
 	# analytics (/u/), the sign-in pages and their static assets, the sign-in API, the Caegis Club partner portal and
-	# its API (partners have their own sign-in, checked by the API), the Razorpay and Paddle webhooks (verified by their
-	# signatures) and the health probes.
-	@needsauth not path / /u/* /login /login/* /_next/static/* /favicon.ico /icon.svg /apple-icon.png /api/auth/* /partner /partner/* /api/partners/* /api/billing/razorpay/webhook /api/billing/paddle/webhook /api/health/live /api/health/ready
+	# its API (partners have their own sign-in, checked by the API), the newsletter's unsubscribe page and API (the token in
+	# the emailed link says who it is), the Razorpay and Paddle webhooks (verified by their signatures) and the health probes.
+	@needsauth not path / /u/* /login /login/* /_next/static/* /favicon.ico /icon.svg /apple-icon.png /api/auth/* /partner /partner/* /api/partners/* /newsletter/* /api/newsletter/* /api/billing/razorpay/webhook /api/billing/paddle/webhook /api/health/live /api/health/ready
 	forward_auth @needsauth 127.0.0.1:8097 {
 		uri /auth/verify
 	}

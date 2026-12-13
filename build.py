@@ -303,6 +303,42 @@ def blog_links(region: str, markets: set[str], current: bool = False) -> dict[st
             "{{footer_blog_li}}": f'<li><a href="{href}">Blog</a></li>'}
 
 
+def write_blog_feed(out_dir: Path, posts_by_market: dict[str, list[dict]]) -> None:
+    """/blog/feed.json: every published article, newest first (JSON Feed 1.1).
+
+    The app's weekly newsletter reads it; "_caegis.market" says which blog an article is on ("in" for
+    /in/blog, "global" for the US/UK /blog). Feed readers can use it too.
+    """
+    items = []
+    for market, posts in posts_by_market.items():
+        for meta in posts:
+            published = meta.get("date_published") or ""
+            items.append({
+                "id": SITE_URL + meta["path"],
+                "url": SITE_URL + meta["path"],
+                # Page metadata may hold HTML entities (&amp;); the feed carries plain text.
+                "title": html.unescape(meta.get("h1") or meta["title"]),
+                "summary": html.unescape(meta.get("lead") or meta["description"]),
+                "date_published": published,
+                "date_modified": meta.get("date_modified") or published,
+                "authors": [{"name": meta.get("author") or "The Caegis team"}],
+                "_caegis": {"market": "in" if market == BLOG_REGION else "global", "kicker": html.unescape(meta.get("kicker", ""))},
+            })
+    items.sort(key=lambda i: (i["date_published"], i["url"]), reverse=True)
+    feed = {
+        "version": "https://jsonfeed.org/version/1.1",
+        "title": "Caegis blog",
+        "home_page_url": SITE_URL + "/blog",
+        "feed_url": SITE_URL + "/blog/feed.json",
+        "description": "Ad disclosure and content rules for creators, brands and agencies.",
+        "language": "en",
+        "items": items[:60],
+    }
+    dest = out_dir / "blog" / "feed.json"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(feed, ensure_ascii=False, indent=1) + "\n", encoding=ENC)
+
+
 def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
     """Render src/blog/*.html once each, for the market its path names. Returns renders written."""
     blog_dir = SRC / "blog"
@@ -336,6 +372,7 @@ def build_blog(out_dir: Path, layout: str, sitemap: list) -> int:
         pages.append((page.name, meta, body, head_extra, draft, path, region))
         if not draft:
             posts_by_market[region].append({**meta, "path": path})
+    write_blog_feed(out_dir, posts_by_market)
     for market, posts in posts_by_market.items():
         if posts:
             index_meta, index_head, index_body = _blog_index(posts, market)
