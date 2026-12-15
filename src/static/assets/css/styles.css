@@ -902,4 +902,11 @@ main:focus { outline: none; }
 /* Partner walkthrough video (partners page) */
 .video-frame { margin: 0; }
 .video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-card); border: 1px solid var(--line); background: #070d1f; box-shadow: var(--shadow-card); }
+.video-frame .video-tall { display: none; aspect-ratio: 9 / 16; width: auto; max-width: 100%; margin: 0 auto;
+  height: min(calc(100vh - 96px), calc((100vw - 32px) * 16 / 9)); height: min(calc(100svh - 96px), calc((100vw - 32px) * 16 / 9)); }
+@media (max-width: 700px) {
+  .video-frame .video-wide { display: none; }
+  .video-frame .video-tall { display: block; }
+  .video-frame figcaption { text-align: center; }
+}
 .video-frame figcaption { margin-top: 12px; font-size: .875rem; color: var(--ink-3); }
