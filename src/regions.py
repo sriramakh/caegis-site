@@ -702,6 +702,7 @@ def _partner(region: str) -> dict[str, str]:
             "partner_tax": "We deduct TDS where the law requires it and send you the certificate.",
             "partner_rules_body": "ASCI’s influencer guidelines",
             "partner_label": "“Ad”, “#ad” or “Paid partnership” at the start of the caption or video",
+            "partner_video_note": "",
         }
     if region == "uk":
         return {
@@ -717,6 +718,7 @@ def _partner(region: str) -> dict[str, str]:
             "partner_tax": "We’ll ask for the payment and tax details we need before your first payout.",
             "partner_rules_body": "the CAP Code and CMA guidance",
             "partner_label": "“Ad” up front, before anyone has to click “more”",
+            "partner_video_note": " The example dashboard shows rupees; yours shows pounds sterling.",
         }
     return {
         "partner_net": "after sales tax and payment fees",
@@ -731,6 +733,7 @@ def _partner(region: str) -> dict[str, str]:
         "partner_tax": "We’ll ask for the payment and tax details we need before your first payout.",
         "partner_rules_body": "the FTC Endorsement Guides",
         "partner_label": "“#ad” or “Paid partnership” where people will see it without clicking “more”",
+        "partner_video_note": " The example dashboard shows rupees; yours shows US dollars.",
     }
 
 

@@ -898,3 +898,8 @@ main:focus { outline: none; }
   .header-inner { gap: 12px; }
 }
 @media (max-width: 1260px) { .signin-group { display: none; } }
+
+/* Partner walkthrough video (partners page) */
+.video-frame { margin: 0; }
+.video-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-card); border: 1px solid var(--line); background: #070d1f; box-shadow: var(--shadow-card); }
+.video-frame figcaption { margin-top: 12px; font-size: .875rem; color: var(--ink-3); }
