@@ -938,7 +938,7 @@ main:focus { outline: none; }
 
   /* the example post */
   .m-reel { position: relative; overflow: hidden; height: clamp(290px, calc(100svh - 316px), 520px); margin-top: 4px; border-radius: 24px; background: #101a33; color: #fff; isolation: isolate; box-shadow: 0 24px 60px -28px rgb(0 0 0 / .8); }
-  .m-film, .m-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .m-film, .m-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .m-film { z-index: -1; }
   .m-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(8 17 39 / .28), transparent 26%, transparent 40%, rgb(8 17 39 / .9) 82%); }
   .m-scan { position: absolute; left: 0; right: 0; top: 0; height: 90px; opacity: 0; background: linear-gradient(transparent, rgb(200 245 96 / .34)); border-bottom: 2px solid #c8f560; }
@@ -967,12 +967,17 @@ main:focus { outline: none; }
   .m-sec { padding: 44px 16px; border-top: 1px solid var(--line-soft); }
   .m-alt { background: var(--band); }
   .m-sec h2, .m-more-title { margin: 0 0 20px; font-size: 2rem; line-height: 1.05; letter-spacing: -.03em; }
-  .m-swipe { display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; list-style: none; scrollbar-width: none; }
+  /* one whole card at a time: the gap equals the side padding, so the next card starts exactly at the screen edge */
+  .m-swipe { display: flex; gap: 16px; margin: 0 -16px; padding: 0 16px 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 16px; list-style: none; scrollbar-width: none; }
   .m-swipe::-webkit-scrollbar { display: none; }
-  .m-card { position: relative; flex: 0 0 66%; max-width: 280px; aspect-ratio: 3 / 4.3; overflow: hidden; border-radius: 22px; scroll-snap-align: start; isolation: isolate; }
+  .m-card { position: relative; flex: 0 0 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; scroll-snap-align: start; scroll-snap-stop: always; isolation: isolate; }
+  @media (min-width: 520px) { .m-card { flex-basis: calc((100% - 16px) / 2); } }
   .m-card img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
-  .m-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 45%, rgb(8 17 39 / .88)); }
-  .m-card h3 { position: absolute; left: 16px; right: 16px; bottom: 16px; margin: 0; color: #fff; font-family: var(--display); font-size: 1.375rem; line-height: 1.12; }
+  .m-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 52%, rgb(8 17 39 / .9)); }
+  .m-card h3 { position: absolute; left: 18px; right: 18px; bottom: 18px; margin: 0; color: #fff; font-family: var(--display); font-size: 1.5rem; line-height: 1.12; }
+  .m-dots { display: flex; justify-content: center; gap: 7px; margin: 16px 0 0; }
+  .m-dots i { width: 8px; height: 8px; border-radius: 4px; background: var(--ink); opacity: .3; transition: width .2s, opacity .2s; }
+  .m-dots i.on { width: 22px; opacity: 1; }
   .m-tag { position: absolute; top: 14px; left: 14px; margin: 0; padding: .35rem .6rem; border-radius: 8px; background: #ff5a3c; color: #240803; font-size: .875rem; font-weight: 700; line-height: 1.2; }
 
   .m-steps { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
@@ -1061,7 +1066,7 @@ main:focus { outline: none; }
   .hero h1 { font-size: 2.15rem; }
   .m-reel { grid-column: 2; grid-row: 1 / span 2; height: max(226px, calc(100svh - 134px)); margin: 0; }
   .m-low { gap: 8px; } .m-cap { min-height: 0; font-size: .875rem; } .m-fix { min-height: 44px; }
-  .m-card { flex-basis: 220px; }
+  .m-card { flex-basis: calc((100% - 32px) / 3); }
   .m-bar { display: flex; align-items: center; justify-content: center; gap: 16px; padding-top: 6px; padding-bottom: 6px; }
   .m-bar .btn { width: auto; min-width: 260px; min-height: 44px; } .m-bar p { display: block; margin: 0; }
 }

@@ -27,13 +27,13 @@
     };
     var play = function () {
       if (!mq.matches || calm || saver) return;
-      if (!video.getAttribute("src")) video.src = "/assets/video/r-" + POSTS[at].film + ".mp4";
+      if (!video.getAttribute("src")) video.src = "/assets/video/p-" + POSTS[at].film + ".mp4";
       var p = video.play(); if (p && p.catch) p.catch(function () { /* autoplay blocked: the poster stays */ });
     };
     var rescan = function () { reel.classList.remove("scan"); void reel.offsetWidth; reel.classList.add("scan"); };
     var show = function (i) {
       var q = POSTS[i]; at = i; fixed = false;
-      video.removeAttribute("src"); video.poster = "/assets/img/m/r-" + q.film + ".webp"; video.load(); play();
+      video.removeAttribute("src"); video.poster = "/assets/img/m/p-" + q.film + ".webp"; video.load(); play();
       who.textContent = q.who; cap.textContent = "";
       q.bad.split("¦").forEach(function (t, k) { if (t) cap.appendChild(k % 2 ? mark(t, "hot") : document.createTextNode(t)); });
       verdict.textContent = "Fix before posting"; why.textContent = q.why; btn.textContent = "Tap to fix it"; state(false); rescan();
@@ -59,6 +59,25 @@
       }, { threshold: 0.2 }).observe(reel);
     } else play();
   }
+
+  // --- Swipe cards: whole cards only, with dots that follow the scroll
+  Array.prototype.forEach.call(document.querySelectorAll(".m-swipe"), function (list) {
+    var cards = list.children, n = cards.length, bar = document.createElement("p"), busy = false, moved = false;
+    if (n < 2) return;
+    bar.className = "m-dots"; bar.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < n; i++) bar.appendChild(document.createElement("i"));
+    list.parentNode.insertBefore(bar, list.nextSibling);
+    function sync() {
+      busy = false;
+      var step = cards[1].offsetLeft - cards[0].offsetLeft; if (step <= 0) return;
+      var shown = Math.max(1, Math.round(list.clientWidth / step)), first = Math.min(n - shown, Math.max(0, Math.round(list.scrollLeft / step)));
+      Array.prototype.forEach.call(bar.children, function (d, k) { d.classList.toggle("on", k >= first && k < first + shown); });
+      if (first > 0 && !moved) { moved = true; track("m_cards_swipe"); }
+    }
+    list.addEventListener("scroll", function () { if (!busy) { busy = true; window.requestAnimationFrame(sync); } }, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+  });
 
   // --- Film: one big play button, then the browser's own controls
   Array.prototype.forEach.call(document.querySelectorAll("[data-film]"), function (box) {
