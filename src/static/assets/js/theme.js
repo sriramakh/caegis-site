@@ -24,6 +24,7 @@
     }
   }
 
+  root.classList.add("js"); // lets the phone layout fold long sections only when they can be opened again
   apply(saved() || DEFAULT);
 
   document.addEventListener("DOMContentLoaded", function () {

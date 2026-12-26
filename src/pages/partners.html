@@ -9,10 +9,39 @@
           <a class="btn btn-primary btn-lg" href="https://app.caegis.club/partner/join" data-track="cta_partner_join_hero">Become a partner</a>
           <a class="btn btn-ghost btn-lg" href="https://app.caegis.club/partner/login" data-track="cta_partner_sign_in_hero">Partner sign-in</a>
         </div>
+        <p class="m-only m-sub">Share your link. Earn on every payment, for as long as they stay.</p>
+        <ol class="m-only m-tiers" role="list" aria-label="Your commission by number of paying accounts">
+          <li><b>20%</b><span>1–99 paying accounts</span></li>
+          <li><b>25%</b><span>100–499 accounts</span></li>
+          <li><b>30%</b><span>500 and up</span></li>
+        </ol>
+        <p class="m-only m-fine">Your share of what they pay in their first 12 months. After that, 10%. Free to join.</p>
       </div>
     </section>
 
-    <section class="section pt-0" id="watch" aria-labelledby="watch-title">
+    <!-- Phone version (hidden on larger screens) -->
+    <div class="m-only m-home">
+      <section class="m-sec m-alt" id="m-how" data-m-read aria-labelledby="m-how-title">
+        <h2 id="m-how-title">Four steps to paid</h2>
+        <ol class="m-steps" role="list">
+          <li><span aria-hidden="true">1</span><div><h3>Join in a minute</h3><p>Google or email. No approval wait.</p></div></li>
+          <li><span aria-hidden="true">2</span><div><h3>Share your link or code</h3><p>Always say it’s an ad.</p></div></li>
+          <li><span aria-hidden="true">3</span><div><h3>Creators try it free</h3><p>You earn from their first payment.</p></div></li>
+          <li><span aria-hidden="true">4</span><div><h3>Get paid monthly</h3><p>By bank transfer in {{c.partner_currency}}.</p></div></li>
+        </ol>
+      </section>
+      <section class="m-sec" aria-labelledby="m-film-title">
+        <h2 id="m-film-title">Watch how it works</h2>
+        <div class="m-player" data-film>
+          <video playsinline preload="none" poster="/assets/img/partner-tutorial-poster-9x16.jpg" aria-label="Partner walkthrough, 3 minutes. The words are on screen."><source src="/assets/video/caegis-club-partner-tutorial-9x16.mp4" type="video/mp4"></video>
+          <button class="m-play" type="button" data-film-play aria-label="Play the 3-minute walkthrough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        </div>
+        <p class="m-fine">3 minutes. The partner and creators shown are examples.</p>
+      </section>
+      <h2 class="m-more-title">The details</h2>
+    </div>
+
+    <section class="section pt-0 m-hide" id="watch" aria-labelledby="watch-title">
       <div class="container">
         <div class="sec-head">
           <p class="eyebrow">Watch — 3 minutes</p>
@@ -33,7 +62,8 @@
       </div>
     </section>
 
-    <section class="section" id="rates" aria-labelledby="rates-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="rates" data-acc>Rates and examples</button>
+    <section class="section m-fold" id="rates" aria-labelledby="rates-title">
       <div class="container">
         <div class="sec-head">
           <p class="eyebrow">01 — The rates</p>
@@ -61,7 +91,7 @@
       </div>
     </section>
 
-    <section class="section section-alt" aria-labelledby="partner-how-title">
+    <section class="section section-alt m-hide" aria-labelledby="partner-how-title">
       <div class="container">
         <div class="sec-head">
           <p class="eyebrow">02 — How it works</p>
@@ -76,7 +106,8 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="partner-who-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="who" data-acc>Who it’s for</button>
+    <section class="section m-fold" id="who" aria-labelledby="partner-who-title">
       <div class="container">
         <div class="sec-head">
           <p class="eyebrow">03 — Who it’s for</p>
@@ -99,7 +130,8 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="rules" aria-labelledby="partner-rules-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="rules" data-acc>Partner rules</button>
+    <section class="section section-alt m-fold" id="rules" aria-labelledby="partner-rules-title">
       <div class="container narrow">
         <div class="sec-head">
           <p class="eyebrow">04 — The rules</p>
@@ -117,7 +149,8 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="partner-faq-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="questions" data-acc>Questions</button>
+    <section class="section m-fold" id="questions" aria-labelledby="partner-faq-title">
       <div class="container narrow">
         <div class="sec-head">
           <h2 id="partner-faq-title">Partner questions</h2>
@@ -147,7 +180,7 @@
       </div>
     </section>
 
-    <section class="cta-band" id="join" aria-labelledby="join-title">
+    <section class="cta-band m-hide" id="join" aria-labelledby="join-title">
       <div class="container cta-inner">
         <div>
           <h2 id="join-title">Become a Caegis Club partner.</h2>
@@ -159,3 +192,6 @@
         </div>
       </div>
     </section>
+    <a class="m-only m-acc m-acc-link" href="https://app.caegis.club/partner/login" data-track="cta_partner_sign_in_m">Partner sign-in <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="m-only m-bar"><a class="btn btn-primary btn-lg btn-block" href="https://app.caegis.club/partner/join" data-track="cta_partner_join_m_bar">Become a partner <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p>Free to join</p></div>
+    <script defer src="/assets/js/mobile.js?v=20261226a"></script>

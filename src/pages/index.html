@@ -20,6 +20,23 @@
           </div>
         </div>
 
+        <p class="m-only m-sub">Check your video <strong>before</strong> you post it.</p>
+
+        <!-- Phone hero: three example posts to fix. The verdicts, reasons and fixes are what the app's caption check
+             returned for these exact captions (promo-video/social/c100-checks.js). Behaviour: /assets/js/mobile.js -->
+        <div class="m-only m-reel" data-reel role="group" aria-label="Try it: fix three example posts">
+          <div class="m-film" aria-hidden="true">
+            <video muted loop playsinline preload="none" poster="/assets/img/m/ostrelle.webp" data-reel-video></video>
+            <span class="m-scan"></span>
+          </div>
+          <div class="m-top"><p class="m-verdict is-bad" data-reel-verdict>Fix before posting</p><p class="m-count" aria-hidden="true"><i class="on"></i><i></i><i></i></p></div>
+          <div class="m-low">
+            <p class="m-why is-bad" data-reel-why aria-live="polite">No clear ad label</p>
+            <p class="m-cap"><b data-reel-who>nia.daily</b> <span data-reel-cap>My everyday bag 💚 use code NIA15 @ostrelle</span></p>
+            <button class="m-fix" type="button" data-reel-btn>Tap to fix it</button>
+          </div>
+        </div>
+
         <figure class="report" aria-labelledby="rp-cap">
           <div class="report-head">
             <div class="report-id">
@@ -97,7 +114,73 @@
       </div>
     </section>
 
-    <section class="section" id="stakes" aria-labelledby="stakes-title">
+    <!-- ================= Phone home page (hidden on larger screens; styles at the end of styles.css) ================= -->
+    <div class="m-only m-home">
+      <section class="m-sec" id="m-catches" aria-labelledby="m-catches-title">
+        <h2 id="m-catches-title">What it catches</h2>
+        <ul class="m-swipe" role="list" tabindex="0" aria-labelledby="m-catches-title">
+          <li class="m-card"><img src="/assets/img/m/c-label.webp" alt="" width="480" height="853" loading="lazy" decoding="async"><p class="m-tag">#ad</p><h3>The ad label nobody can see</h3></li>
+          <li class="m-card"><img src="/assets/img/m/c-claim.webp" alt="" width="480" height="853" loading="lazy" decoding="async"><p class="m-tag">“100% effective”</p><h3>Claims you can’t prove</h3></li>
+          <li class="m-card"><img src="/assets/img/m/c-logo.webp" alt="" width="480" height="853" loading="lazy" decoding="async"><p class="m-tag">@someone.else</p><h3>Other people’s logos and handles</h3></li>
+          <li class="m-card"><img src="/assets/img/m/c-brief.webp" alt="" width="480" height="853" loading="lazy" decoding="async"><p class="m-tag">Say “show home”</p><h3>The line your brand asked for</h3></li>
+          <li class="m-card"><img src="/assets/img/m/c-words.webp" alt="" width="480" height="853" loading="lazy" decoding="async"><p class="m-tag">0:12</p><h3>Risky words, to the second</h3></li>
+        </ul>
+      </section>
+
+      <section class="m-sec m-alt" id="m-how" aria-labelledby="m-how-title">
+        <h2 id="m-how-title">Three steps. Then post.</h2>
+        <ol class="m-steps" role="list">
+          <li><span aria-hidden="true">1</span><div><h3>Add your video</h3><p>With its caption.</p></div></li>
+          <li><span aria-hidden="true">2</span><div><h3>Get one verdict</h3><p class="m-pills"><b class="hot">Fix</b><b class="warn">Review</b><b class="ok">No issues found by these checks</b></p></div></li>
+          <li><span aria-hidden="true">3</span><div><h3>Fix what matters</h3><p>The second, the reason, the fix.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="m-sec" id="m-film" aria-labelledby="m-film-title">
+        <h2 id="m-film-title">See it in 49 seconds</h2>
+        <div class="m-player" data-film>
+          <video playsinline preload="none" poster="/assets/img/m/film.webp" aria-label="Caegis film: Years to build. One upload to lose. The words are on screen."><source src="/assets/video/caegis-film-9x16.mp4" type="video/mp4"></video>
+          <button class="m-play" type="button" data-film-play aria-label="Play the 49-second film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        </div>
+      </section>
+
+      <section class="m-sec m-stake" aria-labelledby="m-stake-title">
+        <p class="m-x" aria-hidden="true"><i></i><i></i><i></i></p>
+        <h2 id="m-stake-title">3 copyright strikes in 90 days can end a YouTube channel.</h2>
+        <p><a href="https://support.google.com/youtube/answer/2814000" rel="noopener" target="_blank">Source: YouTube Help</a></p>
+      </section>
+
+      <section class="m-sec m-alt" id="m-price" aria-labelledby="m-price-title">
+        <h2 id="m-price-title">Start free</h2>
+        <article class="m-plan m-plan-main">
+          <h3>Creators</h3>
+          <p class="m-amt"><b>3 reviews free</b></p>
+          <p>Then <s><span class="sr-only">was </span>{{c.price_creator_was}}</s> <strong>{{c.price_creator_amt}}</strong> {{c.price_creator_per}} for up to 100 reviews.</p>
+          <a class="btn btn-primary btn-lg btn-block" href="https://app.caegis.club/" data-track="cta_trial_m_price">Try 3 reviews free <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="m-plan">
+          <h3>Agencies</h3>
+          <p>One place to check every creator’s posts.</p>
+          <a class="btn btn-secondary btn-lg btn-block" href="{{prefix}}/demo?plan=pilot" data-track="cta_m_pilot">Book a pilot</a>
+        </article>
+        <p class="m-link"><a class="link-arrow" href="{{prefix}}/pricing" data-track="cta_m_all_pricing">All plans <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      </section>
+
+      <section class="m-sec" id="m-faq" aria-labelledby="m-faq-title">
+        <h2 id="m-faq-title">Quick answers</h2>
+        <div class="faq">
+          <details><summary>Will it stop every strike?</summary><p>No tool can. Platforms decide. Caegis shows you the problems it can see, before you post.</p></details>
+          <details><summary>What happens to my video?</summary><p>It’s deleted after 72 hours by default. You can delete it sooner.</p></details>
+          <details><summary>Do I need a card?</summary><p>No. Your first 3 video reviews are free.</p></details>
+          <details><summary>Is this legal advice?</summary><p>No. It’s automated guidance, with a link to the official rule.</p></details>
+        </div>
+      </section>
+
+      <h2 class="m-more-title" id="m-more">Want the details?</h2>
+    </div>
+
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="stakes why" data-acc>What one bad upload costs</button>
+    <section class="section m-fold" id="stakes" aria-labelledby="stakes-title">
       <div class="wrap">
         <div class="sec-head sec-head-row">
           <div>
@@ -133,7 +216,7 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="why" aria-labelledby="why-title">
+    <section class="section section-alt m-fold" id="why" aria-labelledby="why-title">
       <div class="wrap split-why">
         <div class="sec-head">
           <p class="eyebrow">02 — Why it matters</p>
@@ -172,7 +255,8 @@
       </div>
     </section>
 
-    <section class="section" id="stories" aria-labelledby="stories-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="stories" data-acc>Real takedown stories</button>
+    <section class="section m-fold" id="stories" aria-labelledby="stories-title">
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow">03 — Cautionary tales</p>
@@ -246,7 +330,8 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="how" aria-labelledby="how-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="how" data-acc>How a review works</button>
+    <section class="section section-alt m-fold" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow">04 — How it works</p>
@@ -275,7 +360,8 @@
       </div>
     </section>
 
-    <section class="section" id="features" aria-labelledby="features-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="features" data-acc>Every feature</button>
+    <section class="section m-fold" id="features" aria-labelledby="features-title">
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow">05 — Features</p>
@@ -375,7 +461,8 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="use-cases" aria-labelledby="uses-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="use-cases creators built-for" data-acc>Who it’s for</button>
+    <section class="section section-alt m-fold" id="use-cases" aria-labelledby="uses-title">
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow">06 — Who it’s for</p>
@@ -418,7 +505,7 @@
       </div>
     </section>
 
-    <section class="section" id="creators" aria-labelledby="creators-title">
+    <section class="section m-fold" id="creators" aria-labelledby="creators-title">
       <div class="wrap split">
         <div>
           <p class="eyebrow">For individual creators</p>
@@ -439,7 +526,7 @@
       </div>
     </section>
 
-    <section class="section section-alt region-band" id="built-for" aria-labelledby="built-title">
+    <section class="section section-alt region-band m-fold" id="built-for" aria-labelledby="built-title">
       <div class="wrap split">
         <div>
           <p class="eyebrow">{{c.built_kicker}}</p>
@@ -458,7 +545,8 @@
       </div>
     </section>
 
-    <section class="section" id="compare" aria-labelledby="compare-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="compare" data-acc>Caegis or manual review</button>
+    <section class="section m-fold" id="compare" aria-labelledby="compare-title">
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow">Caegis vs. manual review</p>
@@ -485,7 +573,7 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="pricing" aria-labelledby="pricing-title">
+    <section class="section section-alt m-hide" id="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <div class="sec-head">
           <p class="eyebrow">07 — Pricing</p>
@@ -530,7 +618,8 @@
       </div>
     </section>
 
-    <section class="section" id="faq" aria-labelledby="faq-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="faq" data-acc>All questions</button>
+    <section class="section m-fold" id="faq" aria-labelledby="faq-title">
       <div class="wrap split-faq">
         <div class="faq-side">
           <div class="sec-head">
@@ -597,7 +686,7 @@
       </div>
     </section>
 
-    <section class="final-cta" aria-labelledby="cta-title">
+    <section class="final-cta m-hide" aria-labelledby="cta-title">
       <div class="wrap">
         <div class="closing">
           <div class="grid-bg" aria-hidden="true"></div>
@@ -623,7 +712,8 @@
       </div>
     </section>
 
-    <section class="sources" id="sources" aria-labelledby="sources-title">
+    <button class="m-only m-acc" type="button" aria-expanded="false" aria-controls="sources" data-acc>Sources</button>
+    <section class="sources m-fold" id="sources" aria-labelledby="sources-title">
       <div class="wrap">
         <h2 id="sources-title">Sources</h2>
         <ol class="sources-list" role="list">
@@ -638,4 +728,7 @@
         <p class="sources-note">Case summaries are drawn from public reporting linked above; outcomes may have changed since publication. “What a review checks for” describes the checks the product runs today, not a claim about how any platform would have ruled. Scenarios in “The ten-second fix” and the example report are illustrative, not real accounts.</p>
       </div>
     </section>
+    <a class="m-only m-acc m-acc-link" href="{{prefix}}/checklist" data-track="cta_m_checklist">Free 2026 ad label checklist (PDF) <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="m-only m-bar"><a class="btn btn-primary btn-lg btn-block" href="https://app.caegis.club/" data-track="cta_trial_m_bar">Try 3 reviews free <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p>No card needed</p></div>
+    <script defer src="/assets/js/mobile.js?v=20261226a"></script>
 {{c.paddle_boot}}
