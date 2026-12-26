@@ -27,13 +27,13 @@
     };
     var play = function () {
       if (!mq.matches || calm || saver) return;
-      if (!video.getAttribute("src")) video.src = "/assets/video/m-" + POSTS[at].film + ".mp4";
+      if (!video.getAttribute("src")) video.src = "/assets/video/r-" + POSTS[at].film + ".mp4";
       var p = video.play(); if (p && p.catch) p.catch(function () { /* autoplay blocked: the poster stays */ });
     };
     var rescan = function () { reel.classList.remove("scan"); void reel.offsetWidth; reel.classList.add("scan"); };
     var show = function (i) {
       var q = POSTS[i]; at = i; fixed = false;
-      video.removeAttribute("src"); video.poster = "/assets/img/m/" + q.film + ".webp"; video.load(); play();
+      video.removeAttribute("src"); video.poster = "/assets/img/m/r-" + q.film + ".webp"; video.load(); play();
       who.textContent = q.who; cap.textContent = "";
       q.bad.split("¦").forEach(function (t, k) { if (t) cap.appendChild(k % 2 ? mark(t, "hot") : document.createTextNode(t)); });
       verdict.textContent = "Fix before posting"; why.textContent = q.why; btn.textContent = "Tap to fix it"; state(false); rescan();
